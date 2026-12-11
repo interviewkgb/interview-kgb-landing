@@ -45,25 +45,7 @@ export function SunTzuQuoteSection() {
                 className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.09)_0%,rgba(255,211,106,0.04)_45%,transparent_72%)]"
               />
 
-              <div className="relative overflow-hidden rounded-2xl border border-neutral-800/80 bg-black p-4 sm:p-5 shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
-                {/* Architectural corner ticks */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-neutral-700"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-neutral-700"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-neutral-700"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-neutral-700"
-                />
-
+              <div className="relative overflow-hidden rounded-2xl bg-black p-4 sm:p-5">
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-black">
                   <Image
                     src="/sun-tzu.png"

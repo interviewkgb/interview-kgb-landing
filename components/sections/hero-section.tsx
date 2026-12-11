@@ -34,12 +34,18 @@ export function HeroSection() {
 
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
-            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
-              Interview KGB investigates the people, engineering teams and
-              recruitment history behind your next opportunity. It combines real
-              candidate interview reports, public engineering signals and role
-              requirements to identify the questions and technical topics most
-              relevant to your interview.
+            <p className="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-2xl">
+              Interview KGB is a set of specialized AI agents and
+              machine-learning tools that investigate your target company, its
+              engineering teams, role requirements, and candidate-reported
+              interview experiences.
+            </p>
+            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl">
+              It connects and analyzes these signals to uncover recurring
+              patterns, identify the most relevant interview questions, and rank
+              technical topics by the strength of the available evidence—giving
+              you a structured intelligence summary showing what is most likely
+              to come up and what deserves your preparation time.
             </p>
             <p className="text-lg sm:text-xl font-semibold text-white">
               Stop guessing. Start investigating.
