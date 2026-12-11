@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
+/*
+! Design tokens — Interview KGB visual identity.
+
+Taken from the promotional animation and the product frontend:
+- dark dossier canvas (#050505 / #0a0a0a / #111111)
+- emerald accent for investigation, verification and intelligence (#10b981)
+- crimson accent for the problem / contrast (#f43f5e)
+- restrained gold highlight (#ffd36a)
+- neutral borders (#262626) and monospace metadata labels
+- Geist (sans) + Geist Mono (monospace) via next/font
+*/
+
+/* Custom theme tokens (Tailwind v4 CSS-based configuration). */
+@theme {
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #111111;
+  --color-border: #262626;
+  --color-border-hover: #404040;
+  --color-text-primary: #ededed;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-accent-emerald: #10b981;
+  --color-accent-emerald-dark: #064e3b;
+  --color-accent-emerald-soft: rgba(16, 185, 129, 0.10);
+  --color-accent-emerald-border: rgba(16, 185, 129, 0.25);
+  --color-accent-crimson: #f43f5e;
+  --color-accent-crimson-soft: rgba(244, 63, 94, 0.10);
+  --color-accent-crimson-border: rgba(244, 63, 94, 0.25);
+  --color-accent-gold: #ffd36a;
+  --color-accent-gold-soft: rgba(255, 211, 106, 0.10);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -12,15 +44,67 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Visible focus states for keyboard navigation. */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-emerald);
+  outline-offset: 2px;
+}
+
+/*
+* Section entrance transitions. Kept subtle and fully disabled under
+* prefers-reduced-motion: reduce.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Minimal, Vercel-style scrollbar. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
 }
