@@ -28,9 +28,9 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="flex flex-1">
+    <>
       <SiteHeader />
-      <section className="flex flex-1">
+      <main className="flex-1 w-full">
         <HeroSection />
         <ProblemSection />
         <DossierSection />
@@ -40,8 +40,8 @@ export default function Home() {
         <AudienceSection />
         <EarlyAccessSection />
         <FAQSection />
-      </section>
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

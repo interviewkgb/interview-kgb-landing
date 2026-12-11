@@ -42,17 +42,17 @@ export function ComparisonSection() {
           }
         />
 
-        <div className="mt-16 overflow-hidden rounded-xl border border-border bg-black/40">
+        <div className="mt-16 overflow-x-auto rounded-xl border border-border bg-black/40">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
               <tr>
                 <th
-                  className="h-12 px-6 font-mono text-xs font-semibold uppercase tracking-tighter text-text-muted border-b border-border/60 bg-black/20"
+                  className="h-12 px-4 sm:px-6 font-mono text-xs font-semibold uppercase tracking-tighter text-text-muted border-b border-border/60 bg-black/20"
                 >
                   Generic AI chatbot
                 </th>
                 <th
-                  className="h-12 px-6 font-mono text-xs font-semibold uppercase tracking-tighter text-accent-emerald border-b border-accent-emerald/40 bg-accent-emerald/5"
+                  className="h-12 px-4 sm:px-6 font-mono text-xs font-semibold uppercase tracking-tighter text-accent-emerald border-b border-accent-emerald/40 bg-accent-emerald/5"
                 >
                   Interview KGB
                 </th>
@@ -67,10 +67,10 @@ export function ComparisonSection() {
                     index % 2 === 1 && "bg-black/20"
                   )}
                 >
-                  <td className="p-6 text-text-secondary">
+                  <td className="p-4 sm:p-6 text-text-secondary">
                     {row.generic}
                   </td>
-                  <td className="p-6 text-text-primary font-medium">
+                  <td className="p-4 sm:p-6 text-text-primary font-medium">
                     {row.kgb}
                   </td>
                 </tr>

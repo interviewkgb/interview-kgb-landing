@@ -40,7 +40,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
         const result = await subscribeEarlyAccess(email);
 
         if (!result.ok) {
-          setStatus("idle");
+          setStatus("error");
           setError(result.error ?? "Something went wrong. Please try again.");
           return;
         }
@@ -50,7 +50,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
         setStatus("success");
         onSuccess?.(email);
       } catch {
-        setStatus("idle");
+        setStatus("error");
         setError("Something went wrong. Please try again.");
       }
     },

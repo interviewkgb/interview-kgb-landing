@@ -25,11 +25,11 @@ export function EarlyAccessSection() {
         />
 
         <div className="mt-12 grid lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-4 text-sm text-text-secondary leading-relaxed list-disc pl-6">
+          <ul className="space-y-4 text-sm text-text-secondary leading-relaxed list-disc pl-6">
             {BENEFITS.map((benefit, index) => (
               <li key={index}>{benefit}</li>
             ))}
-          </div>
+          </ul>
 
           <div className="flex flex-col gap-6">
             <EarlyAccessForm />

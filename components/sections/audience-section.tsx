@@ -25,11 +25,11 @@ export function AudienceSection() {
           }
         />
 
-        <div className="mt-16 space-y-4 text-sm text-text-secondary leading-relaxed list-disc pl-6">
+        <ul className="mt-16 space-y-4 text-sm text-text-secondary leading-relaxed list-disc pl-6">
           {AUDIENCE.map((item, index) => (
             <li key={index}>{item}</li>
           ))}
-        </div>
+        </ul>
 
         <div className="mt-16 border border-border rounded-xl bg-black/40 p-8 text-center md:p-12 md:text-left">
           <p className="text-lg md:text-xl font-bold text-text-primary italic">

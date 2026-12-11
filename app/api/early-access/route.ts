@@ -1,3 +1,19 @@
+/**
+ * Early-access subscription endpoint.
+ *
+ * PRODUCTION LIMITATION:
+ * This route currently persists subscriptions to `submissions.json` on the
+ * local filesystem via `fs.writeFileSync`. That works for local development
+ * only and is NOT reliable or production-ready on serverless platforms such
+ * as Vercel, where the deployment filesystem is read-only/ephemeral and
+ * concurrent invocations do not share local disk state.
+ *
+ * Recommended production replacements:
+ * 1. Persistent database (e.g., Neon Postgres or Upstash Redis) for durable,
+ *    deduplicated subscriber storage (`email`, `subscribed_at`, `source`).
+ * 2. Email/CRM provider API (e.g., Resend Audiences, Loops, ConvertKit, or
+ *    Mailchimp) to store subscribers and trigger launch/confirmation emails.
+ */
 import { NextResponse } from "next/server";
 import { writeFileSync, existsSync, mkdirSync, readFileSync } from "fs";
 import { join } from "path";

@@ -59,7 +59,7 @@ export function WorkflowSection() {
                 className="flex flex-col gap-4 rounded-xl border border-border bg-black/40 p-6 md:p-8"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex shrink-0 w-9 h-9 rounded border border-border bg-black/60 font-mono text-xs font-bold text-text-primary flex-shrink-0">
+                  <span className="flex shrink-0 w-9 h-9 items-center justify-center rounded border border-border bg-black/60 font-mono text-xs font-bold text-text-primary">
                     {step.number}
                   </span>
                   <span className="font-mono text-xs font-semibold uppercase tracking-tighter text-text-secondary">
