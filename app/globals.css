@@ -206,7 +206,7 @@ body {
   transform: none;
 }
 
-/* Cast shadow + subtle ambient emerald glow underneath the scroll */
+/* Cast shadow + subtle ambient warmth underneath the scroll */
 .scroll-ambient-shadow {
   position: absolute;
   left: var(--spindle-w);
@@ -216,12 +216,13 @@ body {
   border-radius: 9999px;
   background: radial-gradient(
     ellipse at 50% 60%,
-    rgba(16, 185, 129, 0.22) 0%,
-    rgba(0, 0, 0, 0.85) 62%,
+    rgba(16, 185, 129, 0.10) 0%,
+    rgba(74, 52, 25, 0.18) 30%,
+    rgba(0, 0, 0, 0.90) 62%,
     transparent 100%
   );
   transform: translate(6px, 12px);
-  opacity: 0.9;
+  opacity: 0.85;
   pointer-events: none;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
@@ -284,18 +285,18 @@ body {
       transparent 1px,
       transparent 19px
     ),
-    /* Primary upper-left light cylindrical shading */
+    /* Primary upper-left light cylindrical shading — clean off-white, very subtle warm */
     linear-gradient(
       180deg,
-      #6f5634 0%,
-      #bfa578 9%,
-      #efe0be 20%,
-      #fff8e8 28%,
-      #ebd8b1 43%,
-      #caa973 63%,
-      #8b6839 81%,
-      #463118 94%,
-      #654a27 100%
+      #524c42 0%,
+      #8a8478 9%,
+      #dcd6c6 20%,
+      #ece8df 28%,
+      #e0dcc8 43%,
+      #c8c2b4 63%,
+      #7a7266 81%,
+      #4a453c 94%,
+      #2e2a23 100%
     );
   box-shadow:
     inset 0 2px 3px rgba(255, 251, 240, 0.55),
@@ -322,10 +323,10 @@ body {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(45, 29, 12, 0.55) 0px,
-      rgba(45, 29, 12, 0.55) 1.5px,
-      rgba(238, 220, 183, 0.35) 1.5px,
-      rgba(238, 220, 183, 0.35) 3.5px
+      rgba(55, 52, 48, 0.50) 0px,
+      rgba(55, 52, 48, 0.50) 1.5px,
+      rgba(230, 226, 216, 0.32) 1.5px,
+      rgba(230, 226, 216, 0.32) 3.5px
     );
   opacity: 0.72;
 }
@@ -354,8 +355,8 @@ body {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(255, 248, 230, 0.42) 0%,
-    rgba(56, 36, 15, 0.52) 60%,
+    rgba(244, 241, 234, 0.40) 0%,
+    rgba(60, 58, 52, 0.45) 60%,
     transparent 100%
   );
   clip-path: polygon(
@@ -375,8 +376,8 @@ body {
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(255, 252, 240, 0.16) 45%,
-    rgba(52, 211, 153, 0.12) 52%,
+    rgba(234, 226, 208, 0.14) 45%,
+    rgba(16, 185, 129, 0.06) 52%,
     transparent 100%
   );
   transform: translateX(-140%);
@@ -411,15 +412,15 @@ body {
   width: 56px;
   transform: translateX(-50%);
   pointer-events: none;
-  border-inline: 1px solid rgba(212, 175, 106, 0.5);
+  border-inline: 1px solid rgba(16, 185, 129, 0.35);
   background: linear-gradient(
     180deg,
-    #241926 0%,
-    #4c3350 18%,
-    #68476d 29%,
-    #462e4a 55%,
-    #28192b 82%,
-    #160d18 100%
+    #0f1a12 0%,
+    #1a2e20 18%,
+    #244030 29%,
+    #1a2e20 55%,
+    #121e14 82%,
+    #0a120a 100%
   );
   box-shadow:
     -3px 0 8px rgba(18, 10, 5, 0.55),
@@ -445,8 +446,8 @@ body {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  border: 1px solid rgba(52, 211, 153, 0.65);
-  box-shadow: 0 0 16px 1px rgba(16, 185, 129, 0.34);
+  border: 1px solid rgba(52, 211, 153, 0.40);
+  box-shadow: 0 0 14px 1px rgba(16, 185, 129, 0.18);
   opacity: 0;
   pointer-events: none;
   animation: scroll-seal-breathe 2.6s ease-in-out infinite;
@@ -475,7 +476,7 @@ body {
     #34d399 45%,
     #059669 100%
   );
-  box-shadow: 0 0 7px 1px rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 5px 1px rgba(52, 211, 153, 0.45);
 }
 
 .scroll-pulse::before,
@@ -484,7 +485,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid rgba(52, 211, 153, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.55);
   opacity: 0;
   animation: scroll-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
@@ -600,54 +601,54 @@ body {
 /* Physical Hanging Parchment Sheet with Deckled / Torn Side Edges */
 .scroll-paper {
   position: relative;
-  background-color: #efe3c8;
+  background-color: #f4f1ea;
   background-image:
     var(--paper-grain),
-    /* Top throat occlusion shadow cast by the upper roller */
+    /* Top throat occlusion shadow cast by the upper roller — cooler, less brown */
     linear-gradient(
       180deg,
-      rgba(26, 16, 6, 0.62) 0px,
-      rgba(58, 38, 16, 0.24) 18px,
-      rgba(255, 250, 238, 0.32) 54px,
+      rgba(20, 20, 22, 0.45) 0px,
+      rgba(45, 45, 52, 0.18) 18px,
+      rgba(244, 241, 234, 0.38) 54px,
       transparent 110px
     ),
-    /* Bottom curl shadow where sheet meets lower rod */
+    /* Bottom curl shadow where sheet meets lower rod — cooler */
     linear-gradient(
       0deg,
-      rgba(38, 24, 10, 0.44) 0px,
-      rgba(82, 56, 26, 0.16) 22px,
+      rgba(30, 30, 36, 0.42) 0px,
+      rgba(60, 60, 72, 0.14) 22px,
       transparent 68px
     ),
-    /* Gentle horizontal S-curve drape & burnt-edge side vignette */
+    /* Gentle horizontal S-curve drape & soft side vignette — muted warm gray, less brown */
     linear-gradient(
       90deg,
-      rgba(96, 68, 34, 0.36) 0%,
-      rgba(165, 132, 82, 0.12) 4.5%,
-      rgba(255, 251, 240, 0.35) 24%,
-      rgba(235, 220, 190, 0.15) 56%,
-      rgba(252, 246, 232, 0.26) 80%,
-      rgba(160, 126, 76, 0.14) 95.5%,
-      rgba(92, 64, 31, 0.38) 100%
+      rgba(90, 85, 78, 0.28) 0%,
+      rgba(170, 165, 152, 0.10) 4.5%,
+      rgba(255, 253, 250, 0.40) 24%,
+      rgba(230, 226, 218, 0.14) 56%,
+      rgba(244, 241, 234, 0.30) 80%,
+      rgba(165, 158, 144, 0.12) 95.5%,
+      rgba(85, 80, 74, 0.30) 100%
     ),
-    /* Subtle aged mottling patches */
+    /* Very subtle aged mottling — warm gray instead of brown */
     radial-gradient(
       ellipse 44% 22% at 20% 24%,
-      rgba(156, 122, 68, 0.11) 0%,
+      rgba(150, 145, 135, 0.08) 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 40% 26% at 82% 66%,
-      rgba(142, 108, 58, 0.12) 0%,
+      rgba(140, 135, 125, 0.09) 0%,
       transparent 72%
     ),
-    /* Base warm aged vellum gradient */
+    /* Base clean off-white ivory vellum gradient */
     linear-gradient(
       180deg,
-      #e6d6b5 0%,
-      #f4ebd6 12%,
-      #f1e6ce 52%,
-      #ede0c4 88%,
-      #dcc8a0 100%
+      #efeade 0%,
+      #f4f1ea 12%,
+      #f2eee6 52%,
+      #ece9e0 88%,
+      #e6e2d9 100%
     );
   /* Subtle irregular deckled left and right edges */
   clip-path: polygon(
@@ -742,10 +743,10 @@ body {
 /* Restrained Emerald Glowing Rune / Intelligence Double Border */
 .scroll-rune-frame {
   position: relative;
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid rgba(16, 185, 129, 0.16);
   box-shadow:
-    0 0 14px rgba(16, 185, 129, 0.08),
-    inset 0 0 14px rgba(16, 185, 129, 0.06);
+    0 0 14px rgba(16, 185, 129, 0.04),
+    inset 0 0 14px rgba(16, 185, 129, 0.03);
 }
 
 .scroll-rune-frame::before {
@@ -776,15 +777,15 @@ body {
     var(--paper-grain),
     linear-gradient(
       180deg,
-      #5c4527 0%,
-      #c6ab7b 14%,
-      #f7ebd0 31%,
-      #dfc79b 54%,
-      #9a7542 79%,
-      #3f2b15 100%
+      #464036 0%,
+      #8a8478 14%,
+      #dcd6c6 31%,
+      #c8c2b4 54%,
+      #7a7266 79%,
+      #3a352e 100%
     );
   box-shadow:
-    inset 0 2px 3px rgba(255, 250, 236, 0.5),
+    inset 0 2px 3px rgba(234, 226, 208, 0.35),
     inset 0 -7px 11px rgba(25, 15, 6, 0.68),
     0 14px 28px rgba(0, 0, 0, 0.82);
 }

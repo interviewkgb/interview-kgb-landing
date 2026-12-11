@@ -155,23 +155,23 @@ function WaxSealMedallion() {
     >
       <defs>
         <radialGradient id="kgb-wax-outer" cx="32%" cy="28%" r="70%">
-          <stop offset="0%" stopColor="#b83b48" />
-          <stop offset="45%" stopColor="#7c1d28" />
-          <stop offset="82%" stopColor="#4c0e16" />
-          <stop offset="100%" stopColor="#2a060b" />
+          <stop offset="0%" stopColor="#3a2e1e" />
+          <stop offset="45%" stopColor="#2a2016" />
+          <stop offset="82%" stopColor="#1a120c" />
+          <stop offset="100%" stopColor="#0f0a06" />
         </radialGradient>
         <radialGradient id="kgb-wax-inner" cx="65%" cy="68%" r="68%">
-          <stop offset="0%" stopColor="#932633" />
-          <stop offset="65%" stopColor="#5d131c" />
-          <stop offset="100%" stopColor="#35080e" />
+          <stop offset="0%" stopColor="#302618" />
+          <stop offset="65%" stopColor="#221a10" />
+          <stop offset="100%" stopColor="#161008" />
         </radialGradient>
       </defs>
 
-      {/* Organic pressed wax outer rim */}
+      {/* Organic pressed wax outer rim — dark charcoal/bronze */}
       <path
         d="M22 2.5 C27.5 2, 32 4.8, 36.2 8.2 C40.1 11.4, 42 16.5, 41.4 22 C40.9 27.6, 39.4 33, 35.4 36.6 C31.4 40.2, 26.8 41.8, 21.6 41.4 C16.2 41, 10.8 39.5, 7.2 35.5 C3.6 31.5, 2.2 26.8, 2.6 21.5 C3 16.1, 4.9 10.7, 9 7.2 C13.1 3.7, 17.2 3, 22 2.5 Z"
         fill="url(#kgb-wax-outer)"
-        stroke="#2b070c"
+        stroke="#140e08"
         strokeWidth="0.9"
       />
 
@@ -181,28 +181,28 @@ function WaxSealMedallion() {
         cy="22"
         r="13.2"
         fill="url(#kgb-wax-inner)"
-        stroke="#b94b57"
-        strokeOpacity="0.45"
+        stroke="rgba(16, 185, 129, 0.25)"
+        strokeOpacity="0.5"
         strokeWidth="1"
       />
 
-      {/* Embossed 8-point intelligence compass star & gold ring */}
+      {/* Embossed 8-point intelligence compass star & emerald ring */}
       <circle
         cx="22"
         cy="22"
         r="10.4"
         fill="none"
-        stroke="#e0be82"
+        stroke="rgba(16, 185, 129, 0.45)"
         strokeOpacity="0.55"
         strokeWidth="0.75"
         strokeDasharray="2 1.5"
       />
       <path
         d="M22 12.5 L24.1 19.9 L31.5 22 L24.1 24.1 L22 31.5 L19.9 24.1 L12.5 22 L19.9 19.9 Z"
-        fill="#e5c388"
-        fillOpacity="0.88"
+        fill="#eae2d0"
+        fillOpacity="0.7"
       />
-      <circle cx="22" cy="22" r="2.1" fill="#4c0e16" />
+      <circle cx="22" cy="22" r="2.1" fill="#1a120c" />
     </svg>
   );
 }
@@ -480,7 +480,7 @@ export function MiniKgbSection() {
                               <button
                                 type="button"
                                 onClick={() => setIsOpen(false)}
-                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#6e542c]/45 bg-[#d9c8a4]/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#18120c] transition-colors hover:bg-[#cbb68b]"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#5c462a]/50 bg-[#6e542a]/70 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f3e7ce] transition-colors hover:bg-[#8a6d3b]/80 hover:border-[#5c462a]/80"
                               >
                                 <span>Roll up the guide</span>
                                 <span aria-hidden="true">↑</span>
@@ -503,10 +503,10 @@ export function MiniKgbSection() {
                               x2="1"
                               y2="1"
                             >
-                              <stop offset="0%" stopColor="#fdf6e7" />
-                              <stop offset="45%" stopColor="#d7c093" />
-                              <stop offset="85%" stopColor="#9d7b48" />
-                              <stop offset="100%" stopColor="#694e28" />
+                              <stop offset="0%" stopColor="#fdfbf7" />
+                              <stop offset="45%" stopColor="#eae6da" />
+                              <stop offset="85%" stopColor="#c9c2b4" />
+                              <stop offset="100%" stopColor="#9d9486" />
                             </linearGradient>
                           </defs>
                           {/* Cast shadow under the lifted curl */}
@@ -518,7 +518,7 @@ export function MiniKgbSection() {
                           <path
                             d="M 20 54 C 36 44, 48 32, 68 12 C 56 18, 40 22, 26 20 C 30 33, 28 44, 20 54 Z"
                             fill="url(#kgb-corner-curl)"
-                            stroke="#7b5e34"
+                            stroke="#8e8678"
                             strokeOpacity="0.45"
                             strokeWidth="0.8"
                           />
