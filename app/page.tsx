@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProblemSection } from "@/components/sections/problem-section";
+import { SunTzuQuoteSection } from "@/components/sections/sun-tzu-quote-section";
 import { ManualResearchSection } from "@/components/sections/manual-research-section";
 import { WorkflowSection } from "@/components/sections/workflow-section";
 import { DossierSection } from "@/components/sections/dossier-section";
@@ -34,6 +35,7 @@ export default function Home() {
       <main className="flex-1 w-full">
         <HeroSection />
         <ProblemSection />
+        <SunTzuQuoteSection />
         <ManualResearchSection />
         <WorkflowSection />
         <DossierSection />
