@@ -175,102 +175,383 @@ body {
 }
 
 /* ==========================================================================
- * Interactive MiniKGB Parchment Scroll
+ * Interactive MiniKGB Parchment Scroll (3D Skeuomorphic Intelligence Edition)
  * ========================================================================== */
 .mini-kgb-scroll {
-  --roller-cap-w: 18px;
-  --roller-h: 36px;
+  --spindle-w: 28px;
+  --top-roll-h: 56px;
+  --bottom-roll-h: 34px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   position: relative;
+  perspective: 1200px;
 }
 
 @media (min-width: 640px) {
   .mini-kgb-scroll {
-    --roller-cap-w: 26px;
-    --roller-h: 44px;
+    --spindle-w: 46px;
+    --top-roll-h: 70px;
+    --bottom-roll-h: 42px;
   }
 }
 
-.scroll-roller,
-.scroll-bottom-roller {
+.scroll-parallax-stage {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-kgb-scroll.is-open .scroll-parallax-stage {
+  transform: none;
+}
+
+/* Cast shadow + subtle ambient emerald glow underneath the scroll */
+.scroll-ambient-shadow {
+  position: absolute;
+  left: var(--spindle-w);
+  right: var(--spindle-w);
+  top: 14px;
+  height: var(--top-roll-h);
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(0, 0, 0, 0.85) 62%,
+    transparent 100%
+  );
+  transform: translate(6px, 12px);
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.scroll-trigger {
   position: relative;
-  display: block;
-  width: calc(100% - (var(--roller-cap-w) * 2));
-  margin-inline: auto;
-  height: var(--roller-h);
-  border-radius: 6px;
+  z-index: 20;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scroll-top-assembly {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-trigger:hover .scroll-top-assembly,
+.scroll-trigger:focus-visible .scroll-top-assembly {
+  transform: translateY(-2.5px);
+}
+
+/* Pre-rendered emerald rim glow layer (animates opacity only — 60fps) */
+.scroll-roller__rim-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  box-shadow:
+    0 0 24px rgba(16, 185, 129, 0.28),
+    inset 0 0 12px rgba(52, 211, 153, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-trigger:hover .scroll-roller__rim-glow,
+.scroll-trigger:focus-visible .scroll-roller__rim-glow {
+  opacity: 1;
+}
+
+/* Thick 3D Rolled-Parchment Cylinder Body */
+.scroll-roller__body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--top-roll-h);
+  border-radius: 9px;
+  transform-origin: center 80%;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  background-image:
+    var(--paper-grain),
+    /* Subtle vertical parchment fiber striations */
+    repeating-linear-gradient(
+      90deg,
+      rgba(74, 52, 25, 0.045) 0px,
+      rgba(74, 52, 25, 0.045) 1px,
+      transparent 1px,
+      transparent 19px
+    ),
+    /* Primary upper-left light cylindrical shading */
+    linear-gradient(
+      180deg,
+      #6f5634 0%,
+      #bfa578 9%,
+      #efe0be 20%,
+      #fff8e8 28%,
+      #ebd8b1 43%,
+      #caa973 63%,
+      #8b6839 81%,
+      #463118 94%,
+      #654a27 100%
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 251, 240, 0.55),
+    inset 0 -10px 16px rgba(28, 17, 7, 0.68),
+    inset 14px 0 18px -10px rgba(36, 23, 9, 0.55),
+    inset -14px 0 18px -10px rgba(36, 23, 9, 0.55),
+    0 16px 32px rgba(0, 0, 0, 0.82),
+    4px 8px 16px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+/* As paper leaves the roll, the top cylinder subtly slims down */
+.mini-kgb-scroll.is-open .scroll-roller__body {
+  transform: scaleY(0.91);
+}
+
+/* Coiled spiral paper end-rings inside left & right cylinder rims */
+.scroll-roller__spiral {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 14px;
+  pointer-events: none;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(92, 72, 42, 0.05) 0px,
-      rgba(92, 72, 42, 0.05) 1px,
-      transparent 1px,
-      transparent 28px
-    ),
-    linear-gradient(
-      180deg,
-      #8b7a58 0%,
-      #d7cab0 14%,
-      #f6efe0 36%,
-      #e6dbc2 62%,
-      #b5a37e 86%,
-      #6a5a3d 100%
+      rgba(45, 29, 12, 0.55) 0px,
+      rgba(45, 29, 12, 0.55) 1.5px,
+      rgba(238, 220, 183, 0.35) 1.5px,
+      rgba(238, 220, 183, 0.35) 3.5px
     );
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 6px rgba(45, 34, 18, 0.45),
-    0 14px 36px rgba(0, 0, 0, 0.85),
-    0 2px 8px rgba(0, 0, 0, 0.6);
-  transition: filter 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0.72;
 }
 
-/* Bronze/aged-brass protruding roller end caps */
-.scroll-roller::before,
-.scroll-roller::after,
-.scroll-bottom-roller::before,
-.scroll-bottom-roller::after {
-  content: "";
+.scroll-roller__spiral--left {
+  left: 0;
+  border-right: 1px solid rgba(58, 39, 18, 0.45);
+  mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 100%);
+}
+
+.scroll-roller__spiral--right {
+  right: 0;
+  border-left: 1px solid rgba(58, 39, 18, 0.45);
+  mask-image: linear-gradient(270deg, #000 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, #000 35%, transparent 100%);
+}
+
+/* Deckled outer paper wrap overlap seam along lower face of cylinder */
+.scroll-roller__seam {
   position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: var(--roller-cap-w);
+  left: 16px;
+  right: 16px;
+  bottom: 11px;
+  height: 5px;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
-    #3b2e1b 0%,
-    #9f814f 28%,
-    #cbb07c 44%,
-    #6e5735 76%,
-    #2b2113 100%
+    rgba(255, 248, 230, 0.42) 0%,
+    rgba(56, 36, 15, 0.52) 60%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    0% 25%, 6% 0%, 14% 40%, 23% 10%, 34% 45%, 46% 15%,
+    58% 50%, 69% 12%, 81% 42%, 92% 8%, 100% 35%,
+    100% 100%, 0% 100%
+  );
+  opacity: 0.75;
+}
+
+/* Occasional subtle specular light sweep across closed roller */
+.scroll-roller__sheen {
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 252, 240, 0.16) 45%,
+    rgba(52, 211, 153, 0.12) 52%,
+    transparent 100%
+  );
+  transform: translateX(-140%);
+  animation: scroll-roller-sheen 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mini-kgb-scroll.is-open .scroll-roller__sheen {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes scroll-roller-sheen {
+  0%, 62% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translateX(390%);
+    opacity: 0;
+  }
+}
+
+/* Muted plum-charcoal ribbon band wrapped vertically over cylinder */
+.scroll-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 56px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  border-inline: 1px solid rgba(212, 175, 106, 0.5);
+  background: linear-gradient(
+    180deg,
+    #241926 0%,
+    #4c3350 18%,
+    #68476d 29%,
+    #462e4a 55%,
+    #28192b 82%,
+    #160d18 100%
   );
   box-shadow:
-    inset 0 1px 1px rgba(255, 244, 214, 0.35),
-    0 6px 16px rgba(0, 0, 0, 0.75);
+    -3px 0 8px rgba(18, 10, 5, 0.55),
+    3px 0 8px rgba(18, 10, 5, 0.55);
 }
 
-.scroll-roller::before,
-.scroll-bottom-roller::before {
-  left: calc(var(--roller-cap-w) * -0.82);
-  border-radius: 9999px 3px 3px 9999px;
-  border-right: 1px solid rgba(30, 22, 12, 0.65);
-}
-
-.scroll-roller::after,
-.scroll-bottom-roller::after {
-  right: calc(var(--roller-cap-w) * -0.82);
-  border-radius: 3px 9999px 9999px 3px;
-  border-left: 1px solid rgba(30, 22, 12, 0.65);
-}
-
-.scroll-trigger:hover .scroll-roller,
-.scroll-trigger:focus-visible .scroll-roller {
-  filter: brightness(1.06);
+/* Integrated Dossier Clasp Badge on the Roller */
+.scroll-seal {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 22, 18, 0.96) 0%,
+    rgba(14, 12, 10, 0.98) 100%
+  );
+  border: 1px solid rgba(196, 160, 98, 0.52);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 6px rgba(45, 34, 18, 0.45),
-    0 16px 42px rgba(0, 0, 0, 0.9),
-    0 0 22px rgba(16, 185, 129, 0.16);
+    inset 0 1px 0 rgba(255, 240, 205, 0.22),
+    0 6px 16px rgba(0, 0, 0, 0.72);
 }
 
+/* Compositor-only breathing emerald aura on the seal */
+.scroll-seal__glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  box-shadow: 0 0 16px 1px rgba(16, 185, 129, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  animation: scroll-seal-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes scroll-seal-breathe {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+/* Emerald "sonar ping" on the seal — pure transform + opacity */
+.scroll-pulse {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #a7f3d0 0%,
+    #34d399 45%,
+    #059669 100%
+  );
+  box-shadow: 0 0 7px 1px rgba(52, 211, 153, 0.7);
+}
+
+.scroll-pulse::before,
+.scroll-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(52, 211, 153, 0.85);
+  opacity: 0;
+  animation: scroll-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.scroll-pulse::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes scroll-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  80%, 100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Gentle downward unfolding cue on chevron when closed */
+.scroll-cue-arrow {
+  display: inline-block;
+  animation: scroll-cue-bob 1.9s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+/* Once open: stop pinging & breathing */
+.mini-kgb-scroll.is-open .scroll-seal__glow,
+.mini-kgb-scroll.is-open .scroll-pulse::before,
+.mini-kgb-scroll.is-open .scroll-pulse::after,
+.mini-kgb-scroll.is-open .scroll-cue-arrow {
+  animation: none;
+}
+
+.mini-kgb-scroll.is-open .scroll-seal__glow {
+  opacity: 0.35;
+}
+
+/* Fluted Dark-Steel & Bronze Conical Spindle Finials */
+.scroll-spindle {
+  width: var(--spindle-w);
+  height: calc(var(--top-roll-h) * 0.82);
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.78));
+}
+
+.scroll-spindle--bottom {
+  width: calc(var(--spindle-w) * 0.84);
+  height: calc(var(--bottom-roll-h) * 0.92);
+}
+
+/* ==========================================================================
+ * Unrolling Grid Mechanics & Hanging Draped Parchment Sheet
+ * ========================================================================== */
 .scroll-reveal {
+  position: relative;
+  z-index: 10;
+  margin-top: -10px;
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -278,107 +559,253 @@ body {
 
 .mini-kgb-scroll.is-open .scroll-reveal {
   grid-template-rows: 1fr;
-  transition-duration: 1.15s;
+  transition-duration: 1.12s;
 }
 
 .scroll-reveal-inner {
   min-height: 0;
   overflow: hidden;
+  padding-bottom: 24px;
 }
 
-.scroll-paper {
-  width: calc(100% - (var(--roller-cap-w) * 2) - 12px);
-  margin-inline: auto;
-  background:
-    radial-gradient(
-      circle at 18% 12%,
-      rgba(166, 138, 86, 0.08) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      circle at 84% 78%,
-      rgba(140, 114, 68, 0.08) 0%,
-      transparent 52%
-    ),
-    linear-gradient(
-      180deg,
-      #cfc1a1 0%,
-      #f2ead8 32px,
-      #f6f0e3 50%,
-      #f1e8d5 calc(100% - 32px),
-      #c9ba98 100%
-    );
-  border-inline: 1px solid rgba(139, 115, 75, 0.35);
-  box-shadow:
-    inset 0 14px 20px -12px rgba(42, 31, 15, 0.45),
-    inset 0 -14px 20px -12px rgba(42, 31, 15, 0.45),
-    0 24px 70px rgba(0, 0, 0, 0.75);
+/* Separate vertical wipe mask so .scroll-paper keeps its deckled polygon edges */
+.scroll-unroll-mask {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mini-kgb-scroll.is-open .scroll-paper {
-  clip-path: inset(0 0 0 0);
-  transition-duration: 1.15s;
+.mini-kgb-scroll.is-open .scroll-unroll-mask {
+  clip-path: inset(0 0 -24px 0);
+  transition-duration: 1.12s;
 }
 
-@keyframes scroll-pulse {
+.scroll-paper-stage {
+  transform-origin: top center;
+  transform: rotateX(-2.5deg) translateY(-6px);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-kgb-scroll.is-open .scroll-paper-stage {
+  transform: rotateX(0deg) translateY(0);
+  transition-duration: 1.12s;
+}
+
+/* Outer drop-shadow wrapper around deckled paper */
+.scroll-paper-shadow {
+  width: calc(100% - (var(--spindle-w) * 2) - 8px);
+  margin-inline: auto;
+  filter: drop-shadow(6px 22px 34px rgba(0, 0, 0, 0.86));
+}
+
+/* Physical Hanging Parchment Sheet with Deckled / Torn Side Edges */
+.scroll-paper {
+  position: relative;
+  background-color: #efe3c8;
+  background-image:
+    var(--paper-grain),
+    /* Top throat occlusion shadow cast by the upper roller */
+    linear-gradient(
+      180deg,
+      rgba(26, 16, 6, 0.62) 0px,
+      rgba(58, 38, 16, 0.24) 18px,
+      rgba(255, 250, 238, 0.32) 54px,
+      transparent 110px
+    ),
+    /* Bottom curl shadow where sheet meets lower rod */
+    linear-gradient(
+      0deg,
+      rgba(38, 24, 10, 0.44) 0px,
+      rgba(82, 56, 26, 0.16) 22px,
+      transparent 68px
+    ),
+    /* Gentle horizontal S-curve drape & burnt-edge side vignette */
+    linear-gradient(
+      90deg,
+      rgba(96, 68, 34, 0.36) 0%,
+      rgba(165, 132, 82, 0.12) 4.5%,
+      rgba(255, 251, 240, 0.35) 24%,
+      rgba(235, 220, 190, 0.15) 56%,
+      rgba(252, 246, 232, 0.26) 80%,
+      rgba(160, 126, 76, 0.14) 95.5%,
+      rgba(92, 64, 31, 0.38) 100%
+    ),
+    /* Subtle aged mottling patches */
+    radial-gradient(
+      ellipse 44% 22% at 20% 24%,
+      rgba(156, 122, 68, 0.11) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 26% at 82% 66%,
+      rgba(142, 108, 58, 0.12) 0%,
+      transparent 72%
+    ),
+    /* Base warm aged vellum gradient */
+    linear-gradient(
+      180deg,
+      #e6d6b5 0%,
+      #f4ebd6 12%,
+      #f1e6ce 52%,
+      #ede0c4 88%,
+      #dcc8a0 100%
+    );
+  /* Subtle irregular deckled left and right edges */
+  clip-path: polygon(
+    0.4% 0%,
+    99.6% 0%,
+    100% 6%,
+    99.4% 13%,
+    99.9% 21%,
+    99.3% 28%,
+    99.8% 36%,
+    99.5% 45%,
+    100% 53%,
+    99.3% 61%,
+    99.8% 70%,
+    99.4% 79%,
+    99.9% 88%,
+    99.5% 95%,
+    99.7% 100%,
+    0.3% 100%,
+    0.6% 94%,
+    0.1% 86%,
+    0.7% 77%,
+    0.2% 68%,
+    0.6% 59%,
+    0% 51%,
+    0.6% 42%,
+    0.2% 33%,
+    0.7% 24%,
+    0.1% 15%,
+    0.6% 7%
+  );
+}
+
+/* Faint horizontal fold creases across the hanging parchment */
+.scroll-paper__creases {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      transparent calc(33% - 1px),
+      rgba(104, 77, 41, 0.14) 33%,
+      rgba(255, 252, 244, 0.45) calc(33% + 1.5px),
+      transparent calc(33% + 3px)
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(67% - 1px),
+      rgba(104, 77, 41, 0.13) 67%,
+      rgba(255, 252, 244, 0.42) calc(67% + 1.5px),
+      transparent calc(67% + 3px)
+    );
+}
+
+/* Light sweep passing down the paper during unrolling */
+.scroll-paper__sweep {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 253, 245, 0.34) 48%,
+    rgba(52, 211, 153, 0.08) 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.mini-kgb-scroll.is-open .scroll-paper__sweep {
+  animation: scroll-unroll-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scroll-unroll-sweep {
   0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    opacity: 0;
+    transform: translateY(-60%);
   }
-  70% {
-    box-shadow: 0 0 0 11px rgba(16, 185, 129, 0);
+  25% {
+    opacity: 0.95;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    opacity: 0;
+    transform: translateY(520%);
   }
 }
 
-@keyframes scroll-chevron-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(3px);
-  }
+/* Restrained Emerald Glowing Rune / Intelligence Double Border */
+.scroll-rune-frame {
+  position: relative;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  box-shadow:
+    0 0 14px rgba(16, 185, 129, 0.08),
+    inset 0 0 14px rgba(16, 185, 129, 0.06);
 }
 
-.scroll-pulse {
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-  animation: scroll-pulse 1.8s infinite;
+.scroll-rune-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(122, 94, 52, 0.28);
+  pointer-events: none;
 }
 
-.mini-kgb-scroll.is-open .scroll-pulse {
-  animation: none;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+/* Lower Weighted Rod traveling with the bottom edge of the sheet */
+.scroll-bottom-assembly {
+  position: relative;
+  z-index: 15;
+  margin-top: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
-.scroll-chevron {
-  display: inline-block;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: scroll-chevron-bob 1.8s ease-in-out infinite;
-}
-
-.mini-kgb-scroll.is-open .scroll-chevron {
-  animation: none;
-  transform: rotate(180deg);
+.scroll-bottom-roller__body {
+  position: relative;
+  width: calc(100% - (var(--spindle-w) * 1.68));
+  height: var(--bottom-roll-h);
+  border-radius: 7px;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(
+      180deg,
+      #5c4527 0%,
+      #c6ab7b 14%,
+      #f7ebd0 31%,
+      #dfc79b 54%,
+      #9a7542 79%,
+      #3f2b15 100%
+    );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 250, 236, 0.5),
+    inset 0 -7px 11px rgba(25, 15, 6, 0.68),
+    0 14px 28px rgba(0, 0, 0, 0.82);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-parallax-stage,
+  .scroll-top-assembly,
+  .scroll-roller__body,
+  .scroll-roller__rim-glow,
   .scroll-reveal,
-  .scroll-paper,
-  .scroll-chevron,
-  .scroll-roller {
+  .scroll-unroll-mask,
+  .scroll-paper-stage {
     transition: none;
   }
 
-  .scroll-pulse,
-  .scroll-chevron {
+  .scroll-roller__sheen,
+  .scroll-seal__glow,
+  .scroll-pulse::before,
+  .scroll-pulse::after,
+  .scroll-cue-arrow,
+  .mini-kgb-scroll.is-open .scroll-paper__sweep {
     animation: none;
   }
 }
