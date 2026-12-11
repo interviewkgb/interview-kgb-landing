@@ -5,6 +5,7 @@ import {
   DOSSIER_MODULES,
   DOSSIER_SAMPLE_META,
   DOSSIER_SAMPLE_QUESTIONS,
+  DOSSIER_SCORE_DISCLOSURE,
   DOSSIER_VERIFIED_SOURCES,
 } from "@/data/dossier";
 import { DossierFrame } from "@/components/visual/dossier-frame";
@@ -15,17 +16,12 @@ import { DossierFinding } from "./dossier-finding";
 type DossierTab = "all" | "modules" | "questions" | "sources";
 
 const TABS: Array<{ id: DossierTab; label: string }> = [
-  { id: "all", label: "Full Dossier" },
-  { id: "modules", label: "5 Intelligence Modules" },
-  { id: "questions", label: "Ranked Questions" },
-  { id: "sources", label: "Verified Sources [1–6]" },
+  { id: "all", label: "Full Briefing" },
+  { id: "modules", label: "5 Dossier Sections" },
+  { id: "questions", label: "Example Question Ranking" },
+  { id: "sources", label: "Supporting Sources [1–6]" },
 ];
 
-/**
- * Flagship product demonstration combining the real UI patterns of
- * rp-interviews-investigator (ReportSummary, CompanyIntel, QuestionCard,
- * CandidateStrategyBrief Verified Sources, and segmented controls).
- */
 export function DossierPreview() {
   const [activeTab, setActiveTab] = useState<DossierTab>("all");
 
@@ -38,7 +34,7 @@ export function DossierPreview() {
       <DossierHeader />
 
       <div className="space-y-8 p-4 sm:p-7">
-        {/* Executive Summary Card (matches ReportSummary.tsx) + View Switcher */}
+        {/* Executive Summary Card + Segmented View Switcher */}
         <div className="space-y-5">
           <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -46,7 +42,7 @@ export function DossierPreview() {
                 Executive Summary (Version {DOSSIER_SAMPLE_META.version})
               </h3>
               <span className="font-mono text-[11px] text-emerald-400">
-                5 modules · 6 cited source groups
+                5 briefing sections · 6 source groups
               </span>
             </div>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-neutral-100">
@@ -54,10 +50,9 @@ export function DossierPreview() {
             </p>
           </div>
 
-          {/* Segmented View Bar matching ResultsView.tsx / ReportSummary.tsx */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-              Inspect dossier sections:
+              Inspect briefing sections:
             </span>
             <div
               role="tablist"
@@ -87,15 +82,15 @@ export function DossierPreview() {
           </div>
         </div>
 
-        {/* 5 Dossier Intelligence Modules */}
+        {/* 5 Dossier Intelligence Sections */}
         {showModules && (
           <div>
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-base font-semibold text-white">
-                Structured Intelligence Modules
+                Company-Specific Dossier Structure
               </h3>
               <span className="font-mono text-xs text-neutral-500">
-                Every finding classified by evidence grounding
+                Documented vs. inferred findings clearly labeled
               </span>
             </div>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -106,16 +101,16 @@ export function DossierPreview() {
           </div>
         )}
 
-        {/* Ranked Interview Questions (matches ResultsView.tsx + QuestionCard.tsx) */}
+        {/* Example Question Ranking */}
         {showQuestions && (
           <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-semibold text-white">
-                  Ranked Interview Questions &amp; Preparation Prompts
+                  Example Question Ranking
                 </h3>
                 <p className="mt-0.5 text-xs text-neutral-400">
-                  Sample preview of top evidence-backed questions with source reasoning.
+                  Prioritized according to alignment with available research evidence.
                 </p>
               </div>
               <div
@@ -138,15 +133,15 @@ export function DossierPreview() {
           </div>
         )}
 
-        {/* Verified Sources Trail (matches CandidateStrategyBrief.tsx & 6-interview-kgb.tsx) */}
+        {/* Source-Linked Evidence Trail */}
         {showSources && (
           <div className="border-t border-neutral-800/80 pt-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                Research Trail · Citations [1]–[{DOSSIER_VERIFIED_SOURCES.length}]
+                Source-Linked Evidence · Citations [1]–[{DOSSIER_VERIFIED_SOURCES.length}]
               </h3>
               <span className="font-mono text-[11px] text-neutral-500">
-                Identifiable source attribution
+                Inspect where each finding came from
               </span>
             </div>
             <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -173,14 +168,10 @@ export function DossierPreview() {
         )}
       </div>
 
-      {/* Dossier Transparency Footer */}
+      {/* Illustrative Score & Grounding Disclosure */}
       <div className="border-t border-neutral-800/80 bg-black/80 px-4 py-4 sm:px-7">
-        <p className="font-mono text-xs text-neutral-500 leading-relaxed">
-          SAMPLE CASE — ILLUSTRATIVE DATA ONLY. Grounding badges distinguish{" "}
-          <span className="text-emerald-400">Direct Evidence</span>,{" "}
-          <span className="text-sky-300">Inferred</span> findings and{" "}
-          <span className="text-neutral-300">General Knowledge</span>; actual
-          dossiers depend on public source availability for your target company.
+        <p className="font-mono text-xs text-neutral-400 leading-relaxed">
+          {DOSSIER_SCORE_DISCLOSURE}
         </p>
       </div>
     </DossierFrame>

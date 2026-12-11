@@ -26,23 +26,13 @@ export function DossierModule({ module }: DossierModuleProps) {
           <EvidenceBadge grounding={module.grounding} />
         </div>
 
-        <p className="mt-2.5 text-xs text-neutral-400 leading-relaxed">
+        <p className="mt-3 text-sm text-neutral-300 leading-relaxed">
           {module.description}
         </p>
-
-        {/* Sample finding block inside the module */}
-        <div className="mt-3.5 rounded-lg border border-neutral-800/80 bg-black/60 p-3.5">
-          <p className="text-xs font-semibold text-neutral-100">
-            {module.findingTitle}
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-neutral-300">
-            {module.findingSummary}
-          </p>
-        </div>
       </div>
 
       {module.sources.length > 0 && (
-        <div className="mt-3.5 border-t border-neutral-800/60 pt-3">
+        <div className="mt-4 border-t border-neutral-800/60 pt-3">
           <SourceReference
             label="Sources:"
             sources={module.sources}

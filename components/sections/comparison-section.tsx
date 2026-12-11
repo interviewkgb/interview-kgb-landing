@@ -5,28 +5,23 @@ import { Reveal } from "@/components/ui/reveal";
 const COMPARISON_ROWS = [
   {
     index: "01",
-    generic: "General interview suggestions",
-    kgb: "Company-specific research",
+    generic: "Broad interview questions.",
+    kgb: "Company-specific research.",
   },
   {
     index: "02",
-    generic: "Common technical questions",
-    kgb: "Documented candidate experiences",
+    generic: "Common technical topics.",
+    kgb: "Candidate-reported interview experiences.",
   },
   {
     index: "03",
-    generic: "Broad preparation advice",
-    kgb: "Role-specific investigation",
+    generic: "Generic preparation lists.",
+    kgb: "Hiring team and engineering footprint analysis.",
   },
   {
     index: "04",
-    generic: "Scattered conversational output",
-    kgb: "Structured intelligence dossier",
-  },
-  {
-    index: "05",
-    generic: "Requires manual research and organization",
-    kgb: "Research organized around your upcoming interview",
+    generic: "Manual research across multiple sources.",
+    kgb: "Ranked, source-supported preparation topics.",
   },
 ];
 
@@ -40,34 +35,35 @@ export function ComparisonSection() {
         <div className="max-w-3xl">
           <SectionIndex
             index="04"
-            label="The Difference"
+            label="Generic AI vs. Interview KGB"
             tone="emerald"
             meta="Prompting vs. Investigation"
           />
           <h2 className="heading-section mt-5 font-bold text-white">
-            ChatGPT generates suggestions.{" "}
+            ChatGPT gives you questions.{" "}
             <span className="text-emerald-400">
-              Interview KGB investigates the evidence.
+              Interview KGB investigates the company.
             </span>
           </h2>
           <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed">
-            General-purpose AI can help you generate questions and practice
-            answers. But preparing for a specific company requires more than
-            asking for a generic Senior Software Engineer interview checklist.
+            Generic AI can produce plausible interview questions for almost any
+            role. But knowing the company, the engineering team and the
+            recruitment history gives your preparation a more specific
+            foundation.
           </p>
         </div>
 
         {/* Side-by-side architectural contrast */}
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {/* Generic preparation column (Crimson / Neutral friction accent) */}
+          {/* Generic AI column */}
           <div className="overflow-hidden rounded-2xl border border-neutral-800/90 bg-[#070709]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/80 bg-rose-500/[0.04] px-6 py-4">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-300">
-                  Generic AI Chatbot &amp; Manual Tabs
+                  Generic AI
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-500">
-                  Unverified prompts without company-specific evidence
+                  Plausible suggestions without company-specific evidence
                 </p>
               </div>
               <StatusIndicator status="conflict" label="ungrounded" />
@@ -91,7 +87,7 @@ export function ComparisonSection() {
             </ul>
           </div>
 
-          {/* Interview KGB column (Emerald structured dossier accent) */}
+          {/* Interview KGB column */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-neutral-950/90 shadow-[0_0_50px_rgba(16,185,129,0.07)]">
             <div
               aria-hidden="true"
@@ -103,7 +99,7 @@ export function ComparisonSection() {
                   Interview KGB
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-400">
-                  Source-attributed company &amp; role investigation
+                  Source-supported company &amp; engineering team investigation
                 </p>
               </div>
               <StatusIndicator status="completed" label="evidence-backed" />
@@ -129,10 +125,9 @@ export function ComparisonSection() {
         </div>
 
         <p className="mt-10 text-base sm:text-lg font-medium text-neutral-300">
-          The objective isn&apos;t to replace AI.{" "}
+          The goal isn&apos;t to replace AI.{" "}
           <span className="text-white">
-            It&apos;s to make interview preparation more informed, structured
-            and specific.
+            It&apos;s to give your preparation a better research foundation.
           </span>
         </p>
       </div>

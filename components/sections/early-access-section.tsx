@@ -4,10 +4,10 @@ import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
 
 const BENEFITS = [
-  "Receive your Kickstarter launch notification.",
-  "Get access to the exclusive Founder's Early-Bird offer.",
-  "Receive product development updates.",
-  "Get priority invitations to upcoming beta testing opportunities.",
+  "Your Kickstarter launch notification.",
+  "Access to the exclusive Founder's Early-Bird offer.",
+  "Product development updates.",
+  "Priority beta-testing invitations.",
 ];
 
 export function EarlyAccessSection() {
@@ -29,7 +29,7 @@ export function EarlyAccessSection() {
             <div className="lg:col-span-7">
               <SectionIndex
                 index="07"
-                label="Early Access"
+                label="Founder's Early Access"
                 tone="emerald"
                 meta="Kickstarter Pre-Launch"
               />
@@ -40,8 +40,8 @@ export function EarlyAccessSection() {
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We&apos;re preparing Interview KGB for its Kickstarter launch.
-                Join the Founder&apos;s Early-Access List to:
+                Interview KGB is preparing for its Kickstarter launch. Join the
+                Founder&apos;s Early-Access List to receive:
               </p>
 
               <ul className="mt-6 space-y-3">
@@ -76,8 +76,8 @@ export function EarlyAccessSection() {
                 <EarlyAccessForm />
 
                 <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
-                  No payment required to join the pre-launch list. Joining does
-                  not automatically reserve a Kickstarter reward.
+                  No payment required. Joining the list does not automatically
+                  reserve a Kickstarter reward.
                 </p>
               </div>
             </div>

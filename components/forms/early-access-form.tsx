@@ -110,7 +110,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
         <span>
           {status === "submitting"
             ? "Joining…"
-            : "Join the Founder's Early-Access List"}
+            : "Get Founder's Early Access"}
         </span>
         {status !== "submitting" && <span aria-hidden="true">→</span>}
       </Button>

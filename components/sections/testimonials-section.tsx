@@ -19,17 +19,15 @@ export function TestimonialsSection() {
               meta="Mentoring Origins"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
-              Built on years of working with{" "}
-              <span className="text-emerald-400">software engineers.</span>
+              Years of helping engineers prepare for{" "}
+              <span className="text-emerald-400">the interview game.</span>
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-              Interview KGB builds on practical experience helping developers
-              understand recruitment processes, prepare for technical interviews
-              and recognize what hiring teams evaluate. Here&apos;s what
-              engineers who worked with us through Rockstar Programmer mentoring
-              have shared.
+              Interview KGB builds on practical experience helping software
+              engineers understand recruitment processes, prepare for technical
+              interviews and approach hiring decisions strategically.
             </p>
           </div>
         </div>

@@ -6,39 +6,39 @@ export interface FAQ {
 
 export const FAQS: FAQ[] = [
   {
-    id: "faq-who-is-it-for",
-    question: "Who is Interview KGB designed for?",
+    id: "faq-identify-questions",
+    question: "How does Interview KGB identify relevant interview questions?",
     answer:
-      "Primarily mid-to-senior software engineers preparing for technical interviews at international companies.",
+      "It combines candidate-reported interview experiences, public engineering signals and the requirements of your target role to identify relevant topics and formulate targeted questions.",
   },
   {
-    id: "faq-actual-questions",
-    question: "Does Interview KGB provide actual interview questions?",
+    id: "faq-match-percentage",
+    question: "What does the match percentage mean?",
     answer:
-      "It can surface questions documented in candidate experiences where available. It also identifies potential questions and technical topics based on research. These are different types of findings and should not be confused.",
+      "It represents how closely a suggested question aligns with the available research signals. It should not be interpreted as a guaranteed probability of being asked.",
   },
   {
-    id: "faq-predict-questions",
-    question: "Can it predict exactly what my interviewer will ask?",
+    id: "faq-real-experiences",
+    question: "Does it use real interview experiences?",
     answer:
-      "No. Interview formats and questions vary. Interview KGB provides research and preparation guidance, not guaranteed predictions.",
-  },
-  {
-    id: "faq-vs-chatgpt",
-    question: "How is it different from asking ChatGPT?",
-    answer:
-      "Interview KGB organizes company-specific research, candidate experiences and public technical information into a structured investigation. Its value is in the research process and evidence-based briefing, not simply generating questions.",
+      "It investigates publicly available candidate reports and discussions where relevant information exists. It distinguishes documented experiences from research-based inferences.",
   },
   {
     id: "faq-guarantee",
-    question: "Does it guarantee that I'll pass my interview?",
+    question: "Does Interview KGB guarantee that I'll pass?",
     answer:
-      "No. It helps you understand the company and prepare more strategically. Your performance and the hiring decision remain outside its control.",
+      "No. It helps you understand the company and prepare with more relevant information. Interview performance and hiring decisions remain outside its control.",
+  },
+  {
+    id: "faq-vs-chatgpt",
+    question: "How is it different from ChatGPT?",
+    answer:
+      "Interview KGB combines a structured company research process, candidate experiences, engineering signals and job requirements into an organized intelligence dossier.",
   },
   {
     id: "faq-launch",
     question: "When will Interview KGB launch?",
     answer:
-      "We're preparing our Kickstarter campaign. Join the early-access list to receive the launch notification.",
+      "We're preparing our Kickstarter campaign. Join the Founder's Early-Access List for launch notifications and early-bird information.",
   },
 ];

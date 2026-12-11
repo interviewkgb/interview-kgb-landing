@@ -2,12 +2,8 @@
  * Testimonials from Rockstar Programmer mentoring clients.
  *
  * NOTE: these describe Rockstar Programmer mentoring experiences — they are
- * not reviews of Interview KGB itself. A disclosure is rendered below the
+ * not direct reviews of Interview KGB itself. A disclosure is rendered below the
  * videos on the page.
- *
- * Video sources are intentionally not hard-coded: no testimonial video files
- * exist in the project. The TestimonialVideo component accepts a configurable
- * `src` so the real media can be wired in without touching this file.
  */
 export interface Testimonial {
   id: string;
@@ -45,4 +41,4 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const TESTIMONIAL_DISCLOSURE =
-  "These testimonials are from Rockstar Programmer mentoring clients and describe their interview preparation and career experiences. They are not reviews of Interview KGB itself.";
+  "These testimonials describe experiences with Rockstar Programmer mentoring and interview preparation. They are not direct reviews of Interview KGB.";

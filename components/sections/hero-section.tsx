@@ -3,6 +3,12 @@ import { IntelligenceLabel } from "@/components/brand/intelligence-label";
 import { GridBackground } from "@/components/visual/grid-background";
 import { PromoVideoPlaceholder } from "@/components/ui/promo-video-placeholder";
 
+const PROOF_POINTS = [
+  "Candidate-reported interview experiences.",
+  "Hiring team and engineering footprint research.",
+  "Ranked questions with supporting evidence.",
+];
+
 export function HeroSection() {
   return (
     <section
@@ -12,29 +18,43 @@ export function HeroSection() {
       <GridBackground tone="emerald" size={64} withSpotlight />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Asymmetric editorial headline & promise */}
         <div className="max-w-5xl">
           <IntelligenceLabel tone="emerald">
-            Interview Intelligence for Software Engineers
+            Interview Intelligence Engine · Founder&apos;s Early Access
           </IntelligenceLabel>
 
           <h1 className="heading-hero mt-6 font-bold text-white">
-            Stop walking into{" "}
-            <span className="text-emerald-400">interviews blind.</span>
+            Know what to prepare{" "}
+            <span className="text-emerald-400">
+              before you walk into the interview.
+            </span>
           </h1>
         </div>
 
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
-            <p className="text-lg sm:text-xl font-medium text-neutral-200 leading-relaxed max-w-2xl">
-              You know how to build software. But do you know what your next
-              employer is actually going to test?
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+              Interview KGB investigates the people, engineering teams and
+              recruitment history behind your next opportunity. It combines real
+              candidate interview reports, public engineering signals and role
+              requirements to identify the questions and technical topics most
+              relevant to your interview.
             </p>
-            <p className="text-base sm:text-lg text-neutral-400 leading-relaxed max-w-2xl">
-              Interview KGB investigates companies, engineering teams, job
-              requirements and documented interview experiences to help you
-              prepare with intelligence instead of guesswork.
+            <p className="text-lg sm:text-xl font-semibold text-white">
+              Stop guessing. Start investigating.
             </p>
+
+            <ul className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-300">
+              {PROOF_POINTS.map((point) => (
+                <li key={point} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
@@ -53,10 +73,6 @@ export function HeroSection() {
                 Inspect Sample Dossier
               </Link>
             </div>
-            <p className="text-xs text-neutral-500 lg:text-right max-w-md">
-              Join the pre-launch list for the Kickstarter launch notification
-              and exclusive Founder&apos;s Early-Bird offer.
-            </p>
           </div>
         </div>
 

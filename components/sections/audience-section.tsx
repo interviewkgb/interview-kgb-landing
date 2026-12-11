@@ -2,11 +2,11 @@ import { SectionIndex } from "@/components/brand/section-index";
 import { Reveal } from "@/components/ui/reveal";
 
 const AUDIENCE = [
-  "Experienced engineers pursuing international opportunities.",
-  "Senior developers preparing for technical and architectural interviews.",
-  "Full-stack and backend engineers targeting modern engineering teams.",
-  "Engineers moving toward Staff, Principal or technical leadership positions.",
-  "Candidates who want to understand a company's expectations before investing hours in preparation.",
+  "Mid-to-senior software engineers.",
+  "Backend, frontend and full-stack developers.",
+  "Engineers targeting international companies.",
+  "Staff and Principal candidates preparing for higher-level technical interviews.",
+  "Experienced developers who want to replace random preparation with targeted research.",
 ];
 
 export function AudienceSection() {
@@ -29,27 +29,26 @@ export function AudienceSection() {
               Built for engineers who already know how to build software.
             </h2>
             <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed">
-              Interview KGB is designed primarily for mid-to-senior software
-              engineers who want to prepare strategically for competitive hiring
-              processes.
+              Interview KGB is designed for experienced software engineers
+              preparing for competitive hiring processes.
             </p>
 
             <div className="mt-8 border-l-2 border-emerald-400 pl-5">
-              <p className="text-lg font-semibold text-white leading-snug">
+              <p className="text-base sm:text-lg text-neutral-300 leading-snug">
                 Not another beginner coding course. Not another generic question
                 bank.
               </p>
-              <p className="mt-2 text-base text-neutral-400">
-                An intelligence tool for people who take their careers
+              <p className="mt-2 text-lg font-semibold text-white">
+                Interview intelligence for engineers who take their careers
                 seriously.
               </p>
             </div>
           </div>
 
-          {/* Right clean editorial index — zero decorative dashboard clutter */}
+          {/* Right clean editorial index */}
           <div className="lg:col-span-7">
             <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Especially useful for
+              Built for
             </p>
             <ul className="divide-y divide-neutral-800/80 border-y border-neutral-800/80">
               {AUDIENCE.map((item, index) => (

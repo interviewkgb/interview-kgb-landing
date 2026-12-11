@@ -3,29 +3,6 @@ import { ChaosPanel } from "@/components/visual/chaos-panel";
 import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
 
-const PROBLEMS = [
-  {
-    number: "01",
-    text: "You don't know what the interview rounds will actually look like.",
-  },
-  {
-    number: "02",
-    text: "You don't know which technical topics the engineering team cares about.",
-  },
-  {
-    number: "03",
-    text: "You don't know what previous candidates were asked.",
-  },
-  {
-    number: "04",
-    text: "You don't know whether to focus on algorithms, system design, architecture or practical coding.",
-  },
-  {
-    number: "05",
-    text: "You don't know what distinguishes a Senior Engineer from a Staff-level candidate at a particular company.",
-  },
-];
-
 export function ProblemSection() {
   return (
     <Reveal
@@ -46,43 +23,31 @@ export function ProblemSection() {
             />
 
             <h2 className="heading-section mt-5 font-bold text-white">
-              You&apos;re preparing for an interview.{" "}
+              You&apos;re practicing answers.{" "}
               <span className="text-neutral-400">
-                But what exactly are you preparing for?
+                But are you practicing for the right questions?
               </span>
             </h2>
 
-            <p className="mt-5 text-base sm:text-lg text-neutral-300 leading-relaxed">
-              You&apos;ve spent years building software, solving production
-              problems and developing your technical expertise. Yet the
-              recruitment process often feels like a completely different game.
-            </p>
+            <div className="mt-6 space-y-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
+              <p>
+                You have 40 browser tabs open. One Glassdoor review says System
+                Design. Reddit says LeetCode. ChatGPT gives you another generic
+                list of 50 questions.
+              </p>
+              <p className="text-neutral-400">
+                You spend your evenings preparing, but you still don&apos;t know
+                what the actual engineering team cares about.
+              </p>
+              <p className="text-neutral-400">
+                The problem isn&apos;t necessarily your technical ability.
+              </p>
+            </div>
 
-            <ul className="mt-8 divide-y divide-neutral-800/70 border-y border-neutral-800/70">
-              {PROBLEMS.map((problem) => (
-                <li
-                  key={problem.number}
-                  className="flex items-start gap-3.5 py-3.5"
-                >
-                  <span className="mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded border border-rose-500/25 bg-rose-500/10 font-mono text-[11px] font-semibold text-rose-400">
-                    {problem.number}
-                  </span>
-                  <p className="text-sm leading-relaxed text-neutral-300">
-                    {problem.text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-6 text-sm leading-relaxed text-neutral-400">
-              So you do what everyone else does: search Google, ask ChatGPT,
-              browse Glassdoor, read Reddit. Hours disappear into scattered
-              information, generic advice and conflicting opinions.
-            </p>
-
-            <div className="mt-6 rounded-xl border-l-2 border-l-rose-500 border border-neutral-800/80 bg-neutral-950/80 p-5">
-              <p className="text-base sm:text-lg font-semibold text-white">
-                You shouldn&apos;t have to guess what to prepare for.
+            <div className="mt-8 rounded-xl border-l-2 border-l-rose-500 border border-neutral-800/80 bg-neutral-950/80 p-5 sm:p-6">
+              <p className="text-base sm:text-lg font-semibold text-white leading-snug">
+                It&apos;s that you&apos;re preparing without knowing enough
+                about the company you&apos;re interviewing with.
               </p>
             </div>
           </div>
