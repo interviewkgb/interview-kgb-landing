@@ -1,52 +1,55 @@
-import { cn } from "@/lib/utils";
-import { GROUNDING_LABELS } from "@/data/dossier";
-import type { DossierModule } from "@/data/dossier";
-import { ResearchSource } from "./research-source";
-
-const GROUNDING_STYLES: Record<DossierModule["grounding"], string> = {
-  direct_evidence:
-    "bg-accent-emerald-soft text-accent-emerald border border-accent-emerald-border",
-  inferred: "bg-surface-elevated text-text-secondary border border-border",
-  general_knowledge: "bg-surface-elevated text-text-secondary border border-border",
-};
+import type { DossierModule as DossierModuleData } from "@/data/dossier";
+import { EvidenceBadge } from "@/components/visual/evidence-badge";
+import { SourceReference } from "@/components/visual/source-reference";
 
 export interface DossierModuleProps {
-  module: DossierModule;
+  module: DossierModuleData;
 }
 
+/**
+ * Intelligence module card modeled after CompanyIntel.tsx in
+ * rp-interviews-investigator/frontend/components/results/CompanyIntel.tsx.
+ */
 export function DossierModule({ module }: DossierModuleProps) {
-  const groundingStyle = GROUNDING_STYLES[module.grounding];
-
   return (
-    <div className="overflow-hidden border border-border rounded-xl bg-black/40">
-      <div className="px-5 py-4 border-b border-border/60 bg-black/20">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-          <span className="flex h-6 items-center rounded-md border border-border bg-surface px-2 font-mono text-xs font-semibold text-text-secondary">
-            {module.number}
-          </span>
-          <span className={cn("inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-tighter", groundingStyle)}>
-            {GROUNDING_LABELS[module.grounding]}
-          </span>
+    <article className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5 transition-colors hover:border-neutral-700/80">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-6 items-center justify-center rounded-md border border-neutral-800 bg-neutral-900 px-2 font-mono text-xs font-semibold text-emerald-400">
+              {module.number}
+            </span>
+            <h3 className="text-sm font-semibold tracking-tight text-white">
+              {module.title}
+            </h3>
+          </div>
+          <EvidenceBadge grounding={module.grounding} />
         </div>
-        <h3 className="text-base font-semibold text-text-primary tracking-tight">
-          {module.title}
-        </h3>
-      </div>
-      <div className="px-5 py-4">
-        <p className="text-sm text-text-secondary leading-relaxed">
+
+        <p className="mt-2.5 text-xs text-neutral-400 leading-relaxed">
           {module.description}
         </p>
-        <div className={cn("mt-4 flex flex-wrap gap-2")}>
-          {module.sources.map((source, index) => (
-            <ResearchSource
-              key={index}
-              label={source.label}
-              domain={source.domain}
-              kind={source.kind}
-            />
-          ))}
+
+        {/* Sample finding block inside the module */}
+        <div className="mt-3.5 rounded-lg border border-neutral-800/80 bg-black/60 p-3.5">
+          <p className="text-xs font-semibold text-neutral-100">
+            {module.findingTitle}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-neutral-300">
+            {module.findingSummary}
+          </p>
         </div>
       </div>
-    </div>
+
+      {module.sources.length > 0 && (
+        <div className="mt-3.5 border-t border-neutral-800/60 pt-3">
+          <SourceReference
+            label="Sources:"
+            sources={module.sources}
+            expandable
+          />
+        </div>
+      )}
+    </article>
   );
 }

@@ -4,8 +4,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProblemSection } from "@/components/sections/problem-section";
-import { DossierSection } from "@/components/sections/dossier-section";
 import { WorkflowSection } from "@/components/sections/workflow-section";
+import { DossierSection } from "@/components/sections/dossier-section";
 import { ComparisonSection } from "@/components/sections/comparison-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { AudienceSection } from "@/components/sections/audience-section";
@@ -33,8 +33,8 @@ export default function Home() {
       <main className="flex-1 w-full">
         <HeroSection />
         <ProblemSection />
-        <DossierSection />
         <WorkflowSection />
+        <DossierSection />
         <ComparisonSection />
         <TestimonialsSection />
         <AudienceSection />

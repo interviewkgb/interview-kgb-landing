@@ -3,23 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Subtle section entrance transition. Fades the section in when it enters the
- * viewport. Fully disabled under prefers-reduced-motion: reduce.
+ * Subtle section entrance transition. Fades the section in as soon as its top
+ * edge enters the viewport (using a low threshold so tall sections like the
+ * Intelligence Dossier reveal reliably on small viewports).
+ * Fully disabled under prefers-reduced-motion: reduce.
  */
 export function Reveal({
   children,
   id,
   className,
-  threshold = 0.12,
+  threshold = 0.01,
 }: {
   children: React.ReactNode;
   id?: string;
   className?: string;
-  threshold?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
+  threshold?: number;
+}) {
+  const ref = useRef<HTMLElement>(null);
 
-  // Initialize visible based on reduced-motion preference to avoid calling
-  // setState synchronously inside an effect (which triggers cascading renders).
   const prefersReducedMotion =
     typeof matchMedia === "function" &&
     matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,7 +39,7 @@ export function Reveal({
           }
         });
       },
-      { threshold, rootMargin: "0px 0px -10% 0px" }
+      { threshold, rootMargin: "0px 0px -4% 0px" }
     );
 
     observer.observe(element);
@@ -46,12 +47,12 @@ export function Reveal({
   }, [prefersReducedMotion, threshold]);
 
   return (
-    <div
+    <section
       ref={ref}
       id={id}
       className={`reveal ${visible ? "visible" : ""} ${className ?? ""}`}
     >
       {children}
-    </div>
+    </section>
   );
 }

@@ -8,26 +8,35 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky z-40 top-0 border-b border-border/50 bg-black/60 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-neutral-800/80 bg-black/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-16 items-center justify-between gap-4">
           <Link
-            href="#"
-            className="flex items-center gap-2 font-mono text-sm font-bold tracking-widest text-text-primary uppercase"
+            href="#hero"
+            className="flex items-center gap-2.5 text-white"
             title="Interview KGB"
           >
-            INTERVIEW<span className="text-accent-emerald"> KGB</span>
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]"
+            />
+            <span className="text-base font-semibold tracking-tight">
+              Interview<span className="text-emerald-400">KGB</span>
+            </span>
+            <span className="hidden sm:inline-flex items-center rounded border border-neutral-800 bg-neutral-900/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+              Pre-Launch
+            </span>
           </Link>
 
           <nav
-            className="hidden md:flex items-center gap-8 text-xs font-semibold tracking-widest uppercase"
+            className="hidden md:flex items-center gap-7 text-xs font-medium"
             aria-label="Main navigation"
           >
             {NAVIGATION.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-text-secondary transition-colors hover:text-text-primary focus-visible:text-accent-emerald"
+                className="text-neutral-400 transition-colors hover:text-white focus-visible:text-emerald-400"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
@@ -35,7 +44,7 @@ export function SiteHeader() {
             ))}
             <Link
               href={PRIMARY_CTA.href}
-              className="px-4 py-2 rounded border border-border text-text-primary hover:bg-white/5 focus-visible:outline-none"
+              className="inline-flex items-center justify-center rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-black shadow-sm transition-colors hover:bg-neutral-200"
               onClick={() => setIsOpen(false)}
             >
               {PRIMARY_CTA.label}
@@ -45,22 +54,26 @@ export function SiteHeader() {
           <div className="flex items-center gap-3 md:hidden">
             <button
               type="button"
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded border border-border text-text-primary hover:bg-white/5 focus-visible:outline-accent-emerald"
-              aria-label="Open main menu"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-900/60 text-neutral-200 hover:border-neutral-700 hover:text-white"
+              aria-label={isOpen ? "Close main menu" : "Open main menu"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((prev) => !prev)}
             >
               <svg
-                className="w-5 h-5"
+                className="h-5 w-5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M3 12h18M3 6h18M3 18h18" />
+                {isOpen ? (
+                  <path d="M18 6L6 18M6 6l12 12" />
+                ) : (
+                  <path d="M3 12h18M3 6h18M3 18h18" />
+                )}
               </svg>
             </button>
           </div>
@@ -68,25 +81,27 @@ export function SiteHeader() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden border-t border-border/60 bg-black/80">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-2">
+        <div className="md:hidden border-t border-neutral-800/80 bg-black/95">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 space-y-1.5">
             {NAVIGATION.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="block py-2.5 text-sm font-semibold text-text-secondary hover:text-text-primary transition-colors"
+                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              href={PRIMARY_CTA.href}
-              className="mt-2 block py-2.5 rounded bg-accent-emerald text-accent-emerald-dark text-center text-sm font-semibold hover:bg-accent-emerald/90 transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              {PRIMARY_CTA.label}
-            </Link>
+            <div className="pt-2">
+              <Link
+                href={PRIMARY_CTA.href}
+                className="block rounded-lg bg-white py-2.5 text-center text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                {PRIMARY_CTA.label}
+              </Link>
+            </div>
           </div>
         </div>
       )}

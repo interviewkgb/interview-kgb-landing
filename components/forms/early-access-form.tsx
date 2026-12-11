@@ -9,19 +9,18 @@ export interface EarlyAccessFormProps {
   onSuccess?: (email: string) => void;
 }
 
-const EMAIL_ERROR =
-  "Please enter a valid email address.";
+const EMAIL_ERROR = "Please enter a valid email address.";
 
 export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
-  const isValidEmail = (value: string) => {
-    // Simple, deliberate validation: HTML5 email input + a sanity check.
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  };
+  const isValidEmail = (value: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
   const handleSubmit = useCallback(
     async (event: React.FormEvent) => {
@@ -45,8 +44,6 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
           return;
         }
 
-        // The backend genuinely accepted the subscription — only then do we
-        // show a success state.
         setStatus("success");
         onSuccess?.(email);
       } catch {
@@ -65,15 +62,15 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
   }, []);
 
   const inputId = "early-access-email";
+  const showValidationError = touched && !isValidEmail(email);
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="max-w-md flex flex-col gap-3"
-      noValidate
-    >
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-xs font-mono font-semibold uppercase tracking-tighter text-text-secondary">
+        <label
+          htmlFor={inputId}
+          className="text-xs font-medium uppercase tracking-wide text-neutral-300"
+        >
           Email address
         </label>
         <input
@@ -86,18 +83,18 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
           spellCheck="false"
           disabled={status === "submitting"}
           className={cn(
-            "flex h-11 w-full rounded border border-border bg-black/40 px-4 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-accent-emerald transition-colors disabled:opacity-60",
-            (touched || status === "submitting") && !isValidEmail(email)
-              ? "border-accent-crimson bg-red/5"
-              : "hover:border-border-hover"
+            "h-11 w-full rounded-lg border bg-black px-3.5 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:ring-1 disabled:opacity-60",
+            showValidationError
+              ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500"
+              : "border-neutral-800 hover:border-neutral-700 focus:border-emerald-500 focus:ring-emerald-500"
           )}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() => setTouched(true)}
           placeholder="you@company.com"
         />
-        {touched && !isValidEmail(email) && (
-          <p className={cn("text-xs text-accent-crimson")} role="alert">
+        {showValidationError && (
+          <p className="text-xs text-rose-400" role="alert">
             {EMAIL_ERROR}
           </p>
         )}
@@ -105,21 +102,30 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
 
       <Button
         type="submit"
-        variant="primary"
+        variant="emerald"
         size="lg"
-        disabled={status === "submitting" || !isValidEmail(email)}
+        className="w-full"
+        disabled={status === "submitting"}
       >
-        {status === "submitting" ? "Joining…" : "Join the Early-Access List"}
+        <span>
+          {status === "submitting"
+            ? "Joining…"
+            : "Join the Founder's Early-Access List"}
+        </span>
+        {status !== "submitting" && <span aria-hidden="true">→</span>}
       </Button>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 text-xs text-accent-crimson" role="alert">
-          <span aria-hidden="true">⚠</span>
-          {error}
+        <div
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"
+          role="alert"
+        >
+          <span aria-hidden="true">✕</span>
+          <span>{error}</span>
           <button
             type="button"
             onClick={handleReset}
-            className="ml-1 underline underline-offset-2 hover:text-accent-emerald transition-colors"
+            className="ml-auto underline underline-offset-2 hover:text-white transition-colors"
           >
             Try again
           </button>
@@ -127,9 +133,17 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
       )}
 
       {status === "success" && (
-        <div className="flex items-start gap-2 text-xs text-accent-emerald" role="status">
-          <span aria-hidden="true">✓</span>
-          You&apos;re on the list. We&apos;ll notify you before the Kickstarter launch.
+        <div
+          className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300"
+          role="status"
+        >
+          <span aria-hidden="true" className="font-bold">
+            ✓
+          </span>
+          <span>
+            You&apos;re on the list. We&apos;ll notify you before the
+            Kickstarter launch with Founder&apos;s Early-Bird access.
+          </span>
         </div>
       )}
     </form>

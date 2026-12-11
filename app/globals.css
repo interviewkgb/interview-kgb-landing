@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 /*
-! Design tokens — Interview KGB visual identity.
+ * Interview KGB — Design System Tokens
+ *
+ * Primary foundation: rp-interviews-investigator/frontend/app/globals.css
+ * Marketing motion & narrative accents: InterviewKGBDemo Remotion compositions
+ *
+ * Visual narrative:
+ * - Pitch-black & neutral-950 canvas (#000000 / #050505 / #0a0a0a / #111111)
+ * - Fine neutral borders (#262626 -> #404040 on hover)
+ * - State A (Chaos / Friction): Crimson (#f43f5e) — used sparingly as a storytelling accent
+ * - State B (Intelligence / Dossier): Emerald (#10b981 / #34d399) — dominant product signal
+ * - Supporting product statuses: Sky (#3b82f6) and Amber (#fbbf24)
+ */
 
-Taken from the promotional animation and the product frontend:
-- dark dossier canvas (#050505 / #0a0a0a / #111111)
-- emerald accent for investigation, verification and intelligence (#10b981)
-- crimson accent for the problem / contrast (#f43f5e)
-- restrained gold highlight (#ffd36a)
-- neutral borders (#262626) and monospace metadata labels
-- Geist (sans) + Geist Mono (monospace) via next/font
-*/
-
-/* Custom theme tokens (Tailwind v4 CSS-based configuration). */
 @theme {
+  --color-canvas-subtle: #050505;
   --color-surface: #0a0a0a;
   --color-surface-elevated: #111111;
   --color-border: #262626;
@@ -21,19 +23,29 @@ Taken from the promotional animation and the product frontend:
   --color-text-primary: #ededed;
   --color-text-secondary: #a1a1aa;
   --color-text-muted: #71717a;
+
   --color-accent-emerald: #10b981;
-  --color-accent-emerald-dark: #064e3b;
+  --color-accent-emerald-light: #34d399;
+  --color-accent-emerald-dark: #052e16;
   --color-accent-emerald-soft: rgba(16, 185, 129, 0.10);
-  --color-accent-emerald-border: rgba(16, 185, 129, 0.25);
+  --color-accent-emerald-border: rgba(16, 185, 129, 0.22);
+
   --color-accent-crimson: #f43f5e;
+  --color-accent-crimson-light: #fb7185;
   --color-accent-crimson-soft: rgba(244, 63, 94, 0.10);
-  --color-accent-crimson-border: rgba(244, 63, 94, 0.25);
-  --color-accent-gold: #ffd36a;
-  --color-accent-gold-soft: rgba(255, 211, 106, 0.10);
+  --color-accent-crimson-border: rgba(244, 63, 94, 0.28);
+
+  --color-accent-sky: #3b82f6;
+  --color-accent-sky-soft: rgba(59, 130, 246, 0.10);
+  --color-accent-sky-border: rgba(59, 130, 246, 0.25);
+
+  --color-accent-amber: #fbbf24;
+  --color-accent-amber-soft: rgba(251, 191, 36, 0.10);
+  --color-accent-amber-border: rgba(251, 191, 36, 0.25);
 }
 
 :root {
-  --background: #050505;
+  --background: #000000;
   --foreground: #ededed;
 }
 
@@ -44,6 +56,11 @@ Taken from the promotional animation and the product frontend:
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -51,31 +68,37 @@ body {
   letter-spacing: -0.01em;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+/* Fluid editorial typography inspired by the Remotion kinetic headlines */
+.heading-hero {
+  font-size: clamp(2.6rem, 5.3vw, 5.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.heading-section {
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
 }
 
-/* Visible focus states for keyboard navigation. */
+.heading-subsection {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+/* Visible focus states for keyboard navigation */
 *:focus-visible {
   outline: 2px solid var(--color-accent-emerald);
   outline-offset: 2px;
 }
 
-/*
-* Section entrance transitions. Kept subtle and fully disabled under
-* prefers-reduced-motion: reduce.
-*/
+/* Subtle section entrance transitions */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
@@ -83,15 +106,56 @@ html {
   transform: translateY(0);
 }
 
+/* Restrained scanning beam & signal flow inspired by 5-interview-kgb.tsx */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes signal-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-signal-dash {
+  animation: signal-dash 2.6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
+  .animate-scan-sweep,
+  .animate-signal-dash {
+    animation: none;
+  }
 }
 
-/* Minimal, Vercel-style scrollbar. */
+/* Minimalist Vercel / Geist scrollbar matching rp-interviews-investigator */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

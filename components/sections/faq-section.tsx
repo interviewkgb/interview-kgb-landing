@@ -2,66 +2,94 @@
 
 import { useState } from "react";
 import { FAQS } from "@/data/faq";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionIndex } from "@/components/brand/section-index";
 import { Reveal } from "@/components/ui/reveal";
 
 export function FAQSection() {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
 
   const isOpen = (id: string) => openId === id;
   const toggle = (id: string) =>
     setOpenId((current) => (current === id ? null : id));
 
   return (
-    <Reveal id="faq" className="py-24">
+    <Reveal id="faq" className="bg-black py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          label="FREQUENTLY ASKED QUESTIONS"
-          heading="Frequently asked questions."
-        />
+        <div className="grid gap-12 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-4">
+            <SectionIndex
+              index="08"
+              label="FAQ"
+              tone="neutral"
+              meta="Scope & Transparency"
+            />
+            <h2 className="heading-section mt-5 font-bold text-white">
+              Frequently asked questions.
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-neutral-400 leading-relaxed">
+              Clear answers on how Interview KGB conducts research, classifies
+              evidence and fits into your interview preparation.
+            </p>
+          </div>
 
-        <div className="mt-16 space-y-3">
-          {FAQS.map((faq) => (
-            <div
-              key={faq.id}
-              className="border border-border rounded-xl bg-black/40 overflow-hidden"
-            >
-              <button
-                type="button"
-                onClick={() => toggle(faq.id)}
-                aria-expanded={isOpen(faq.id)}
-                aria-controls={`faq-panel-${faq.id}`}
-                className="flex w-full items-center justify-between px-6 py-4 text-left transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-accent-emerald"
-              >
-                <h3 className="text-base font-semibold text-text-primary">
-                  {faq.question}
-                </h3>
-                <svg
-                  className={`w-5 h-5 shrink-0 transition-transform text-text-muted ${
-                    isOpen(faq.id) ? "rotate-180" : ""
+          <div className="space-y-2.5 lg:col-span-8">
+            {FAQS.map((faq, idx) => {
+              const expanded = isOpen(faq.id);
+              return (
+                <div
+                  key={faq.id}
+                  className={`overflow-hidden rounded-xl border transition-colors ${
+                    expanded
+                      ? "border-neutral-700 bg-neutral-950"
+                      : "border-neutral-800/80 bg-neutral-950/50 hover:border-neutral-700/80"
                   }`}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
                 >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              <div
-                id={`faq-panel-${faq.id}`}
-                hidden={!isOpen(faq.id)}
-                className="px-6 pb-4"
-              >
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
-          ))}
+                  <h3>
+                    <button
+                      type="button"
+                      onClick={() => toggle(faq.id)}
+                      aria-expanded={expanded}
+                      aria-controls={`faq-panel-${faq.id}`}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 text-left transition-colors"
+                    >
+                      <span className="flex items-baseline gap-3.5">
+                        <span className="font-mono text-xs font-semibold text-neutral-500">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-sm sm:text-base font-semibold text-neutral-100">
+                          {faq.question}
+                        </span>
+                      </span>
+                      <svg
+                        className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform ${
+                          expanded ? "rotate-180 text-emerald-400" : ""
+                        }`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={`faq-panel-${faq.id}`}
+                    hidden={!expanded}
+                    className="border-t border-neutral-800/60 px-5 py-4 sm:px-6 sm:pl-14"
+                  >
+                    <p className="text-sm leading-relaxed text-neutral-300">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </Reveal>

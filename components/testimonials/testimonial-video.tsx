@@ -7,20 +7,30 @@ export interface TestimonialVideoProps {
    * shown — no fake media URLs are invented. */
   src?: string;
   poster?: string;
+  indexLabel?: string;
   className?: string;
 }
 
 /**
  * Responsive testimonial video with consistent 16:9 aspect ratio, native
- * controls (no autoplay) and lazy loading. Falls back to a styled placeholder
- * when no source is configured.
+ * controls (no autoplay) and application-inspired dark dossier framing.
  */
-export function TestimonialVideo({ src, poster, className }: TestimonialVideoProps) {
+export function TestimonialVideo({
+  src,
+  poster,
+  indexLabel,
+  className,
+}: TestimonialVideoProps) {
   return (
-    <div className={cn("relative overflow-hidden rounded-xl border border-border bg-black/40 aspect-video", className)}>
+    <div
+      className={cn(
+        "relative aspect-video overflow-hidden rounded-lg border border-neutral-800 bg-[#060608]",
+        className
+      )}
+    >
       {src ? (
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           controls
           playsInline
           preload="metadata"
@@ -31,30 +41,46 @@ export function TestimonialVideo({ src, poster, className }: TestimonialVideoPro
         </video>
       ) : (
         <>
-          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-            <div className="relative z-10 w-12 h-12 rounded-full border border-border/60 bg-black/60 flex items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,185,129,0.10)_0%,transparent_70%)]"
+          />
+
+          {indexLabel && (
+            <div className="absolute top-3 left-3 rounded border border-neutral-800 bg-black/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+              {indexLabel}
+            </div>
+          )}
+
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700/80 bg-black/80 text-neutral-300">
               <svg
-                className="w-5 h-5 text-text-secondary ml-[2px]"
+                className="h-4 w-4 translate-x-[1px]"
                 viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                fill="currentColor"
                 aria-hidden="true"
               >
-                <polygon points="5 3 19 12 5 21 5 3" />
+                <polygon points="6 4 20 12 6 20 6 4" />
               </svg>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-transparent to-transparent">
-            <p className="font-mono text-xs font-semibold tracking-widest text-text-muted uppercase">
-              video testimonial · source to be configured
+
+          <div className="absolute inset-x-0 bottom-0 border-t border-neutral-800/70 bg-black/80 px-3 py-1.5">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+              Video testimonial · media slot ready
             </p>
           </div>
         </>
       )}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_30%,rgba(0,0,0,0.35)_70%,transparent)] pointer-events-none" />
     </div>
   );
 }
@@ -65,19 +91,30 @@ export interface TestimonialCardProps extends TestimonialVideoProps {
   quote: string;
 }
 
-export function TestimonialCard({ src, poster, name, title, quote }: TestimonialCardProps) {
+export function TestimonialCard({
+  src,
+  poster,
+  indexLabel,
+  name,
+  title,
+  quote,
+}: TestimonialCardProps) {
   return (
-    <div className="flex flex-col gap-4">
-      <TestimonialVideo src={src} poster={poster} />
+    <article className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5 transition-colors hover:border-neutral-700/80">
       <div>
-        <p className="text-base font-semibold text-text-primary">{name}</p>
-        <p className="mt-0.5 text-xs font-mono text-text-muted uppercase tracking-tighter">
+        <TestimonialVideo src={src} poster={poster} indexLabel={indexLabel} />
+
+        <blockquote className="mt-5 text-sm leading-relaxed text-neutral-200">
+          &ldquo;{quote}&rdquo;
+        </blockquote>
+      </div>
+
+      <div className="mt-5 border-t border-neutral-800/70 pt-3.5">
+        <p className="text-sm font-semibold text-white">{name}</p>
+        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
           {title}
         </p>
       </div>
-      <blockquote className="mt-1 italic text-text-secondary leading-relaxed">
-        “{quote}”
-      </blockquote>
-    </div>
+    </article>
   );
 }
