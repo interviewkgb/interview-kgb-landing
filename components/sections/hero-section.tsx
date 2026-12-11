@@ -24,10 +24,11 @@ export function HeroSection() {
           </IntelligenceLabel>
 
           <h1 className="heading-hero mt-6 font-bold text-white">
-            Know what to prepare{" "}
+            Know questions{" "}
             <span className="text-emerald-400">
-              before you walk into the interview.
+              before you walk into{" "}
             </span>
+            the interview.
           </h1>
         </div>
 
