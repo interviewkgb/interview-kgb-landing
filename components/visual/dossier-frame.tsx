@@ -3,13 +3,18 @@ import { cn } from "@/lib/utils";
 export interface DossierFrameProps {
   children: React.ReactNode;
   className?: string;
+  topHighlightClassName?: string;
 }
 
 /**
  * Outer application frame modeled on rp-interviews-investigator's dark
  * neutral-950 workspace shell and restrained emerald top accent illumination.
  */
-export function DossierFrame({ children, className }: DossierFrameProps) {
+export function DossierFrame({
+  children,
+  className,
+  topHighlightClassName,
+}: DossierFrameProps) {
   return (
     <div
       className={cn(
@@ -20,7 +25,10 @@ export function DossierFrame({ children, className }: DossierFrameProps) {
       {/* Subtle top hairline emerald edge highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/55 to-transparent"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/55 to-transparent",
+          topHighlightClassName
+        )}
       />
       {children}
     </div>

@@ -21,9 +21,9 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-neutral-900 pt-7 pb-12 lg:pt-8 lg:pb-16"
+      className="relative overflow-hidden border-b border-neutral-900 bg-black pt-7 pb-12 lg:pt-8 lg:pb-16"
     >
-      <GridBackground tone="emerald" size={64} withSpotlight />
+      <GridBackground tone="emerald" size={64} />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
@@ -86,9 +86,14 @@ export function HeroSection() {
             id="sample-dossier"
             className="relative mt-7 w-full max-w-5xl scroll-mt-24 text-left"
           >
+            {/* Focused radial emerald spotlight bloom lifting the demo off the black canvas */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_50%_50%,rgba(16,185,129,0.16),rgba(16,185,129,0.05)_50%,transparent_76%)] blur-2xl"
+              className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-10 -z-10 rounded-[36px] bg-[radial-gradient(ellipse_78%_72%_at_50%_54%,rgba(16,185,129,0.22),rgba(16,185,129,0.08)_46%,transparent_76%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 -top-2 bottom-0 -z-10 rounded-3xl bg-[radial-gradient(ellipse_62%_60%_at_50%_50%,rgba(52,211,153,0.12),transparent_72%)] blur-xl"
             />
             <ZephyrInvestigationDemo />
           </div>

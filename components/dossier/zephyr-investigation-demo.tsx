@@ -65,8 +65,17 @@ export function ZephyrInvestigationDemo() {
 
   const { meta } = ZEPHYR_DOSSIER_DATASET;
 
+  const isIdle = phase === "idle";
+
   return (
-    <DossierFrame className="border-emerald-500/35 shadow-[0_0_0_1px_rgba(16,185,129,0.2),0_28px_90px_rgba(0,0,0,0.95),0_0_90px_rgba(16,185,129,0.16)]">
+    <DossierFrame
+      className={
+        isIdle
+          ? "border-emerald-500/40 bg-[#070c0f]/95 animate-demo-aura"
+          : undefined
+      }
+      topHighlightClassName={isIdle ? "via-emerald-400/75" : undefined}
+    >
       {/* Top Cockpit Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 px-5 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
@@ -166,20 +175,29 @@ export function ZephyrInvestigationDemo() {
                   {meta.role} (precomputed public signals)
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 ml-auto">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 ml-auto w-full sm:w-auto items-end">
+                  <span className="font-mono text-[11px] text-zinc-400 order-2 sm:order-1">
+                    Instant preview · No signup required
+                  </span>
                   <button
                     type="submit"
-                    className="animate-emerald-halo inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-neutral-200 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                    className="btn-emerald-cta order-1 sm:order-2 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-400 px-5 py-3 text-sm font-semibold text-[#02120b] shadow-[0_6px_24px_rgba(16,185,129,0.28)] transition-colors hover:bg-emerald-300 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+                    >
+                      <span className="btn-emerald-cta__sheen" />
+                    </span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="h-3.5 w-3.5 text-emerald-600"
+                      className="relative h-3.5 w-3.5 text-[#02120b]"
                     >
                       <polygon points="6 4 20 12 6 20 6 4" />
                     </svg>
-                    <span>Run Sample Investigation</span>
+                    <span className="relative">Run Sample Investigation</span>
                   </button>
                 </div>
               </div>
