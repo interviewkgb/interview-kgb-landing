@@ -823,18 +823,8 @@ export function MiniKgbInvestigationRoadmap() {
             evidence and building a ranking model takes serious time and
             technical work.
           </p>
-          <div className="mk-roadmap-finale__answer">
-            <span className="mk-roadmap-finale__arrow" aria-hidden="true">
-              ↳
-            </span>
-            <div>
-              <strong>Interview KGB automates the investigation.</strong>
-              <span>
-                Specialized AI agents and machine-learning analysis turn
-                scattered company research into a structured interview
-                intelligence dossier.
-              </span>
-            </div>
+          <div className="mk-roadmap-finale__cta-heading">
+            Interview KGB does all of that <span>(and more)</span> for you!
           </div>
         </div>
       </div>

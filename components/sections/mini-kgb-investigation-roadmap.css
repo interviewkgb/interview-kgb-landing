@@ -794,7 +794,8 @@
   font-weight: 750;
 }
 
-.mk-roadmap-finale h2 {
+.mk-roadmap-finale h2,
+.mk-roadmap-finale__cta-heading {
   margin: 19px 0 0;
   color: #f4f4f5;
   font-size: clamp(2.2rem, 5vw, 4rem);
@@ -803,8 +804,13 @@
   line-height: 1.04;
 }
 
-.mk-roadmap-finale h2 span {
+.mk-roadmap-finale h2 span,
+.mk-roadmap-finale__cta-heading span {
   color: #34d399;
+}
+
+.mk-roadmap-finale__cta-heading {
+  margin-top: 28px;
 }
 
 .mk-roadmap-finale > p {
