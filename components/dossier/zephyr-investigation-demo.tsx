@@ -1,44 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import {
   ZEPHYR_DOSSIER_DATASET,
   ZEPHYR_RESEARCH_FINDINGS,
 } from "@/data/dossier";
 import { DossierFrame } from "@/components/visual/dossier-frame";
 import { DossierPreview } from "./dossier-preview";
-import {
-  EcgInvestigationMonitor,
-  type EcgTimelineFrame,
-} from "./ecg-investigation-monitor";
+import { EcgInvestigationMonitor } from "./ecg-investigation-monitor";
 
 type DemoPhase = "idle" | "investigating" | "ready";
-
-/** Single deterministic timeline derived directly from ZEPHYR_RESEARCH_FINDINGS:
- *  Fast baseline/travel → QRS draw → deliberate finding hold → repeat (~22.25s). */
-const ECG_TIMELINE: EcgTimelineFrame[] = [
-  { kind: "init", findingIndex: -1, targetX: 95, durationMs: 500 },
-  ...ZEPHYR_RESEARCH_FINDINGS.flatMap((finding, idx): EcgTimelineFrame[] => [
-    {
-      kind: "travel",
-      findingIndex: idx,
-      targetX: finding.endX,
-      durationMs: finding.travelDurationMs,
-    },
-    {
-      kind: "hold",
-      findingIndex: idx,
-      targetX: finding.endX,
-      durationMs: finding.holdDurationMs,
-    },
-  ]),
-  {
-    kind: "finish",
-    findingIndex: ZEPHYR_RESEARCH_FINDINGS.length - 1,
-    targetX: 1200,
-    durationMs: 1500,
-  },
-];
 
 const INPUT_CLASSES =
   "rounded-lg border border-neutral-800 bg-black px-3.5 py-2 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:border-neutral-500 focus:ring-1 focus:ring-neutral-500";
@@ -53,7 +24,6 @@ const LABEL_CLASSES =
  */
 export function ZephyrInvestigationDemo() {
   const [phase, setPhase] = useState<DemoPhase>("idle");
-  const [timelineIndex, setTimelineIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Interactive form controls matching GranularSourceControls.tsx
@@ -65,7 +35,6 @@ export function ZephyrInvestigationDemo() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(prefersReduced);
-    setTimelineIndex(0);
     setPhase("investigating");
   }, [phase]);
 
@@ -77,34 +46,13 @@ export function ZephyrInvestigationDemo() {
     [startDemo]
   );
 
-  const skipToBriefing = useCallback(() => {
+  const completeDemo = useCallback(() => {
     setPhase("ready");
   }, []);
 
   const replayDemo = useCallback(() => {
-    setTimelineIndex(0);
     setPhase("idle");
   }, []);
-
-  useEffect(() => {
-    if (phase !== "investigating" || reducedMotion) return;
-
-    const frame = ECG_TIMELINE[timelineIndex];
-    if (!frame) {
-      setPhase("ready");
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      if (timelineIndex >= ECG_TIMELINE.length - 1) {
-        setPhase("ready");
-      } else {
-        setTimelineIndex((prev) => prev + 1);
-      }
-    }, frame.durationMs);
-
-    return () => window.clearTimeout(timer);
-  }, [phase, timelineIndex, reducedMotion]);
 
   if (phase === "ready") {
     return (
@@ -116,16 +64,6 @@ export function ZephyrInvestigationDemo() {
   }
 
   const { meta } = ZEPHYR_DOSSIER_DATASET;
-  const activeFrame =
-    ECG_TIMELINE[timelineIndex] ?? ECG_TIMELINE[ECG_TIMELINE.length - 1];
-  const revealedCount =
-    activeFrame.kind === "init"
-      ? 0
-      : activeFrame.kind === "travel"
-        ? activeFrame.findingIndex
-        : activeFrame.kind === "hold"
-          ? activeFrame.findingIndex + 1
-          : ZEPHYR_RESEARCH_FINDINGS.length;
 
   return (
     <DossierFrame>
@@ -243,10 +181,9 @@ export function ZephyrInvestigationDemo() {
       ) : (
         <EcgInvestigationMonitor
           findings={ZEPHYR_RESEARCH_FINDINGS}
-          timelineFrame={activeFrame}
-          revealedCount={revealedCount}
           reducedMotion={reducedMotion}
-          onSkip={skipToBriefing}
+          onComplete={completeDemo}
+          onSkip={completeDemo}
         />
       )}
     </DossierFrame>

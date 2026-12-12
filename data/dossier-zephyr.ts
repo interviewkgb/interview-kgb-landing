@@ -9,6 +9,7 @@ export interface ResearchFinding {
   category: string;
   title: string;
   shortLabel: string;
+  secondaryLabel?: string;
   summary: string;
   sourceUrl: string;
   sourceLabel: string;
@@ -16,15 +17,12 @@ export interface ResearchFinding {
   color: "neutral" | "critical";
   /** SVG x-coordinate (out of 1200) of the QRS apex */
   apexX: number;
-  /** SVG x-coordinate immediately after this heartbeat finishes */
-  endX: number;
-  /** Fast scanning + spike draw duration before holding on the finding */
-  travelDurationMs: number;
-  /** Deliberate hold duration so visitors can read the finding */
-  holdDurationMs: number;
-  ownerName?: string;
-  ownerUrl?: string;
-  ownerRole?: string;
+  /** SVG y-coordinate (out of 260) of the QRS apex — varied so peaks & labels stagger naturally */
+  apexY: number;
+  /** SVG x-coordinate past the QRS apex where the label becomes visible */
+  revealAtX: number;
+  /** Monotonic timeline timestamp (ms) when the waveform reaches revealAtX */
+  revealAtMs: number;
 }
 
 const SRC_WEBSITE: DossierSource = {
@@ -120,17 +118,17 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     number: "01",
     category: "Deployment Architecture",
     title: "Every build gets its own live URL.",
-    shortLabel: "Every build gets its own live URL",
+    shortLabel: "Every build gets its own live URL.",
     summary:
       "Zephyr's public product docs describe independent build deployments, letting teams preview and test every build before explicitly releasing to production.",
     sourceUrl: SRC_WEBSITE.url!,
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 165,
-    endX: 230,
-    travelDurationMs: 450,
-    holdDurationMs: 2800,
+    apexX: 155,
+    apexY: 132,
+    revealAtX: 178,
+    revealAtMs: 2000,
   },
   {
     id: "public-interview-challenge",
@@ -138,26 +136,24 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     category: "Public Interview Challenge Found",
     title: "PUBLIC INTERVIEW CHALLENGE FOUND",
     shortLabel: "PUBLIC INTERVIEW CHALLENGE FOUND",
+    secondaryLabel: "Public GitHub challenge discovered",
     summary:
       "A public coding challenge associated with a Zephyr Cloud Platform Engineer was found on GitHub.",
     sourceUrl: SRC_CHALLENGE.url!,
     sourceLabel: "ryok90/zephyr-interview",
     grounding: "direct_evidence",
     color: "critical",
-    apexX: 355,
-    endX: 430,
-    travelDurationMs: 1150,
-    holdDurationMs: 4000,
-    ownerName: "Rodrigo Yokota",
-    ownerUrl: SRC_RODRIGO.url!,
-    ownerRole: "Platform Engineer · Zephyr Cloud",
+    apexX: 350,
+    apexY: 56,
+    revealAtX: 378,
+    revealAtMs: 5000,
   },
   {
     id: "module-federation",
     number: "03",
     category: "Module Federation",
-    title: "Module Federation is central to Zephyr's engineering ecosystem.",
-    shortLabel: "Module Federation signals",
+    title: "Module Federation is central.",
+    shortLabel: "Module Federation is central.",
     summary:
       "Zephyr's product and engineering footprint emphasize federated applications, independently deployed frontend modules, and runtime integration.",
     sourceUrl: SRC_WEBSITE.url!,
@@ -165,16 +161,16 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 545,
-    endX: 610,
-    travelDurationMs: 550,
-    holdDurationMs: 2400,
+    apexY: 142,
+    revealAtX: 568,
+    revealAtMs: 8500,
   },
   {
     id: "bundler-ecosystem",
     number: "04",
     category: "Bundler Ecosystem",
-    title: "Multiple bundlers are supported.",
-    shortLabel: "Multi-bundler ecosystem",
+    title: "Multiple bundlers supported.",
+    shortLabel: "Multiple bundlers supported.",
     summary:
       "Public Zephyr materials identify integrations involving Vite, Rspack, Rsbuild, Webpack, and other modern build tools.",
     sourceUrl: SRC_WEBSITE.url!,
@@ -182,16 +178,16 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 725,
-    endX: 790,
-    travelDurationMs: 550,
-    holdDurationMs: 2400,
+    apexY: 86,
+    revealAtX: 748,
+    revealAtMs: 12000,
   },
   {
     id: "release-management",
     number: "05",
     category: "Release Management",
-    title: "Production releases are separated from deployments.",
-    shortLabel: "Separated production releases",
+    title: "Production releases are separated.",
+    shortLabel: "Production releases are separated.",
     summary:
       "Zephyr describes immutable builds, controlled environment releases, rollbacks, and permanent preview URLs.",
     sourceUrl: SRC_WEBSITE.url!,
@@ -199,26 +195,26 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 900,
-    endX: 965,
-    travelDurationMs: 550,
-    holdDurationMs: 2400,
+    apexY: 144,
+    revealAtX: 923,
+    revealAtMs: 15500,
   },
   {
     id: "agentic-engineering",
     number: "06",
     category: "Agentic Engineering",
-    title: "Coding agents can deploy while people control production releases.",
-    shortLabel: "Agentic deployment guardrails",
+    title: "Coding agents can deploy safely.",
+    shortLabel: "Coding agents can deploy safely.",
     summary:
       "Zephyr publicly describes agent deployment workflows, isolated previews, team review, and human-controlled release guardrails.",
     sourceUrl: SRC_WEBSITE.url!,
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 1075,
-    endX: 1140,
-    travelDurationMs: 600,
-    holdDurationMs: 2400,
+    apexX: 1070,
+    apexY: 88,
+    revealAtX: 1094,
+    revealAtMs: 19000,
   },
 ];
 

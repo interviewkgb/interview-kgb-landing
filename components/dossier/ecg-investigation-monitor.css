@@ -1,4 +1,4 @@
-/* Minimal Forensic ECG Investigation Monitor — 6 synchronized heartbeat discoveries */
+/* Continuous Forensic ECG Investigation Monitor — varied-height peaks, zero overlap */
 .ecg-monitor {
   position: relative;
   overflow: hidden;
@@ -12,7 +12,7 @@
   border: 1px solid #222222;
   border-radius: 14px;
   background-color: #050505;
-  padding: 20px 0 24px;
+  padding: 24px 0 22px;
 }
 
 .ecg-monitor__grid {
@@ -30,123 +30,29 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse at 50% 55%,
+    ellipse at 50% 56%,
     transparent 38%,
     rgba(5, 5, 5, 0.86) 98%
   );
 }
 
-/* Shared 92% width coordinate stage so anchored labels align 1:1 with SVG apexX */
+/* Single unified coordinate stage matching the 1200x260 SVG 1:1 */
 .ecg-monitor__stage {
   position: relative;
   width: 92%;
   margin: 0 auto;
 }
 
-/* Fixed-height upper band for the anchored callout above the active heartbeat */
-.ecg-monitor__callout-band {
+.ecg-monitor__canvas {
   position: relative;
-  height: 156px;
-}
-
-.ecg-monitor__callout {
-  position: absolute;
-  bottom: 22px;
-  width: min(350px, 100%);
-  border: 1px solid #262626;
-  border-radius: 10px;
-  background: rgba(10, 10, 10, 0.94);
-  padding: 11px 14px;
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ecg-monitor__callout--visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.ecg-monitor__callout--critical {
-  border-color: rgba(200, 50, 67, 0.58);
-  background: rgba(22, 8, 11, 0.96);
-  box-shadow: 0 0 32px rgba(200, 50, 67, 0.25);
-}
-
-/* Vertical hairline stem anchored at exact apexX% connecting callout to spike */
-.ecg-monitor__stem {
-  position: absolute;
-  bottom: 0;
-  width: 1px;
-  height: 22px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.ecg-monitor__stem--visible {
-  opacity: 1;
-}
-
-.ecg-monitor__stem--neutral {
-  background: linear-gradient(to bottom, #525252, rgba(119, 119, 119, 0.25));
-}
-
-.ecg-monitor__stem--critical {
-  background: linear-gradient(to bottom, #c83243, rgba(200, 50, 67, 0.25));
-}
-
-/* Restrained pulsing blood-red discovery dot */
-.discovery-pulse {
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c83243;
-  box-shadow: 0 0 10px rgba(200, 50, 67, 0.65);
-}
-
-.discovery-pulse::before,
-.discovery-pulse::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border: 1px solid rgba(200, 50, 67, 0.72);
-  border-radius: 50%;
-  animation: discovery-ring 2.2s ease-out infinite;
-}
-
-.discovery-pulse::after {
-  animation-delay: 1.1s;
-}
-
-@keyframes discovery-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.78;
-  }
-  to {
-    transform: scale(3.5);
-    opacity: 0;
-  }
-}
-
-/* Waveform SVG */
-.ecg-monitor__wave-wrap {
-  position: relative;
+  width: 100%;
+  height: 260px;
 }
 
 .research-ecg {
   display: block;
   width: 100%;
-  height: 164px;
+  height: 100%;
 }
 
 .research-ecg__path {
@@ -168,10 +74,7 @@
   filter: drop-shadow(0 0 8px rgba(200, 50, 67, 0.5));
 }
 
-.ecg-monitor__reveal-rect {
-  transform-origin: 0 0;
-}
-
+/* Apex dot pinned directly on (apexX, apexY) */
 .ecg-monitor__apex-dot {
   position: absolute;
   pointer-events: none;
@@ -186,21 +89,120 @@
 
 .ecg-monitor__neutral-dot {
   display: block;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #777777;
-  box-shadow: 0 0 6px rgba(161, 161, 170, 0.4);
+  background: #a1a1aa;
+  box-shadow: 0 0 8px rgba(161, 161, 170, 0.45);
 }
 
-@media (max-width: 640px) {
-  .ecg-monitor__callout-band {
-    height: 176px;
+/* Pulsing blood-red discovery dot (only for Heartbeat 02) */
+.discovery-pulse {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c83243;
+  box-shadow: 0 0 10px rgba(200, 50, 67, 0.7);
+}
+
+.discovery-pulse::before,
+.discovery-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(200, 50, 67, 0.75);
+  border-radius: 50%;
+  animation: discovery-ring 2.2s ease-out infinite;
+}
+
+.discovery-pulse::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes discovery-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Minimal phrase anchored directly above its own heartbeat peak height */
+.ecg-monitor__phrase {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecg-monitor__phrase--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ecg-monitor__phrase--edge-left {
+  transform: translate(-22%, 6px);
+}
+
+.ecg-monitor__phrase--edge-left.ecg-monitor__phrase--visible {
+  transform: translate(-22%, 0);
+}
+
+.ecg-monitor__phrase--edge-right {
+  transform: translate(-78%, 6px);
+}
+
+.ecg-monitor__phrase--edge-right.ecg-monitor__phrase--visible {
+  transform: translate(-78%, 0);
+}
+
+.ecg-monitor__phrase-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 6px;
+  background: rgba(5, 5, 5, 0.86);
+  padding: 3px 7px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ecg-monitor__phrase-pill--critical {
+  border: 1px solid rgba(200, 50, 67, 0.45);
+  background: rgba(20, 7, 10, 0.94);
+  padding: 5px 9px;
+  box-shadow: 0 0 22px rgba(200, 50, 67, 0.22);
+}
+
+/* Mobile compact persistent list above ECG */
+.ecg-monitor__mobile-list {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ecg-monitor__phrase {
+    display: none;
   }
 
-  .ecg-monitor__callout {
-    left: 0 !important;
-    width: 100%;
+  .ecg-monitor__canvas {
+    height: 168px;
+  }
+
+  .ecg-monitor__mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 164px;
+    margin-bottom: 10px;
   }
 }
 
@@ -210,9 +212,7 @@
     animation: none !important;
   }
 
-  .ecg-monitor__reveal-rect,
-  .ecg-monitor__callout,
-  .ecg-monitor__stem,
+  .ecg-monitor__phrase,
   .ecg-monitor__apex-dot {
     transition: none !important;
   }
