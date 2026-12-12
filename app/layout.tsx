@@ -35,7 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col selection:bg-accent-emerald selection:text-accent-emerald-dark">
+      <body className="min-h-full flex flex-col selection:bg-[#E11D2E] selection:text-white">
+        <div aria-hidden="true" className="noir-film-grain" />
         {children}
       </body>
     </html>
