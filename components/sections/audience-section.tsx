@@ -2,11 +2,12 @@ import { SectionIndex } from "@/components/brand/section-index";
 import { Reveal } from "@/components/ui/reveal";
 
 const AUDIENCE = [
-  "Mid-to-senior software engineers.",
-  "Backend, frontend and full-stack developers.",
-  "Engineers targeting international companies.",
-  "Staff and Principal candidates preparing for higher-level technical interviews.",
-  "Experienced developers who want to replace random preparation with targeted research.",
+  "Experienced engineers tired of answering the same generic technical questions.",
+  "Developers frustrated by endless, poorly structured interview processes.",
+  "Candidates preparing for companies with multiple technical and behavioral interview stages.",
+  "Engineers targeting competitive international companies and higher-paying positions.",
+  "Senior, Staff and Principal engineers who want to prepare strategically rather than spend countless hours studying everything.",
+  "Developers who've experienced ghosting, vague rejection messages and zero actionable feedback — and want to take back control of their preparation.",
 ];
 
 export function AudienceSection() {
@@ -26,21 +27,30 @@ export function AudienceSection() {
               meta="Experienced Engineers"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
-              Built for engineers who already know how to build software.
+              Built for engineers who&apos;ve had enough of broken hiring
+              processes.
             </h2>
-            <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed">
-              Interview KGB is designed for experienced software engineers
-              preparing for competitive hiring processes.
-            </p>
+            <div className="mt-5 space-y-4 text-base sm:text-lg text-neutral-400 leading-relaxed">
+              <p>
+                You&apos;ve spent years building real software. Yet getting
+                hired can feel like playing a game with rules nobody explains.
+              </p>
+              <p>
+                Irrelevant technical questions. Seven rounds of interviews.
+                Algorithm puzzles that have nothing to do with the job.
+                Recruiters who disappear. Companies that never provide feedback.
+              </p>
+              <p>
+                You shouldn&apos;t have to waste weeks preparing for questions
+                that have little relevance to the work you&apos;d actually be
+                doing.
+              </p>
+            </div>
 
             <div className="mt-8 border-l-2 border-emerald-400 pl-5">
-              <p className="text-base sm:text-lg text-neutral-300 leading-snug">
-                Not another beginner coding course. Not another generic question
-                bank.
-              </p>
-              <p className="mt-2 text-lg font-semibold text-white">
-                Interview intelligence for engineers who take their careers
-                seriously.
+              <p className="text-base sm:text-lg font-semibold text-white leading-snug">
+                Interview KGB helps experienced engineers replace guesswork with
+                company-specific interview intelligence.
               </p>
             </div>
           </div>
@@ -65,6 +75,13 @@ export function AudienceSection() {
                 </li>
               ))}
             </ul>
+
+            <p className="mt-6 text-base sm:text-lg font-semibold text-white">
+              Stop preparing for every possible question.{" "}
+              <span className="text-emerald-400">
+                Start investigating what actually matters.
+              </span>
+            </p>
           </div>
         </div>
       </div>
