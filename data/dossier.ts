@@ -1,10 +1,6 @@
 /**
- * Illustrative dossier content used by the dossier preview.
- *
- * IMPORTANT: this is sample data only — it demonstrates the structure,
- * evidence classification, research-alignment tiers and source attribution of
- * an Interview KGB dossier. It is not real company research and is explicitly
- * labeled illustrative in the UI.
+ * Real Interview KGB research output for adlytics GmbH (AI Engineer),
+ * adapted from public/iqi-adlytics-gmbh-ai-engineer-run-4.md.
  */
 export type Grounding = "direct_evidence" | "inferred" | "general_knowledge";
 
@@ -36,84 +32,90 @@ export interface DossierSampleQuestion {
 }
 
 export const DOSSIER_SAMPLE_META = {
-  company: "Illustrative Enterprise AI Team (Sample)",
-  role: "Senior ML / GenAI Engineer",
+  company: "adlytics GmbH",
+  role: "AI Engineer",
   summary:
-    "Illustrative sample briefing consolidating reported candidate interview stages, public hiring team profiles, engineering repositories and role requirements into one structured dossier.",
+    "Mannheim-based B2B digital marketing analytics agency (founded 2007, ~15 employees, Adobe Partner) serving Fortune 500 clients including Siemens, Wacker Chemie AG, and Dräger. Delivery centers on PHP/Laravel, Vue.js/Node.js, Adobe Experience Platform, and GDPR-compliant data pipelines.",
 };
 
 export const DOSSIER_MODULES: DossierModule[] = [
   {
     number: "01",
-    title: "Interview Experience Intelligence",
+    title: "Company & Enterprise Context",
     description:
-      "Reported interview stages, questions and recurring topics.",
+      "Privately held Adobe Partner (since 2012) in Mannheim, Germany, serving enterprise clients such as Siemens, Wacker Chemie AG, and Dräger.",
     grounding: "direct_evidence",
     sources: [
       {
         citeIndex: 1,
-        label: "Candidate loop discussion",
-        domain: "reddit.com",
-        kind: "Candidate report",
+        label: "adlytics GmbH — Company & Enterprise Clients",
+        domain: "adlytics.de",
+        kind: "Company website",
         excerpt:
-          "Sample excerpt: Interviewers focused on production retrieval architectures and system trade-offs rather than generic puzzles.",
+          "Founded in 2007 in Mannheim, Baden-Württemberg; delivers marketing technology consulting, web analytics, and custom tool development.",
       },
       {
         citeIndex: 2,
-        label: "Interview review archive",
-        domain: "glassdoor.com",
-        kind: "Candidate report",
+        label: "adlytics GmbH — Company Profile",
+        domain: "linkedin.com",
+        kind: "Company signal",
       },
     ],
   },
   {
     number: "02",
-    title: "Hiring Team Research",
+    title: "Hiring Team & Leadership",
     description:
-      "Public professional profiles, engineering leadership and team signals.",
+      "Led by Managing Partner Andreas Dierl (since 2007, Dipl.Inf. CS) and Sr. Project Manager Joyce K., with a distributed team across Germany, the US, South Asia, and South Africa.",
     grounding: "direct_evidence",
     sources: [
       {
         citeIndex: 3,
-        label: "Team & leadership profiles",
+        label: "Leadership & Consultant Profiles",
         domain: "linkedin.com",
         kind: "Team signal",
         excerpt:
-          "Sample excerpt: Senior engineers on the target team highlight retrieval-augmented generation and cloud ML deployment.",
+          "Consultants hold Adobe Analytics Business Practitioner & Developer certifications alongside Python, ML, and automation skills.",
       },
     ],
   },
   {
     number: "03",
-    title: "Engineering Footprint",
+    title: "Production Engineering Stack",
     description:
-      "Repositories, technology choices, architecture discussions and technical publications.",
+      "PHP (Laravel), TypeScript, Vue.js, Node.js, MySQL/SQL, Docker, AWS, Adobe Analytics/AEP/CJA, MetaRouter, Funnel.io, and Azure Data Factory.",
     grounding: "direct_evidence",
     sources: [
       {
         citeIndex: 4,
-        label: "Engineering repositories",
-        domain: "github.com",
-        kind: "Public repository",
+        label: "Production Stack & Integrations",
+        domain: "adlytics.de",
+        kind: "Engineering stack",
       },
       {
-        citeIndex: 5,
-        label: "Technical publications",
-        domain: "engineering.example",
-        kind: "Engineering publication",
+        citeIndex: 3,
+        label: "Leadership & Consultant Profiles",
+        domain: "linkedin.com",
+        kind: "Team signal",
       },
     ],
   },
   {
     number: "04",
-    title: "Ranked Interview Questions",
+    title: "Role & AI Positioning",
     description:
-      "Potential questions prioritized according to their alignment with the available research evidence.",
+      "Public openings target Web Developer & Web Analyst; AI/ML signals stem from individual consultant skills (Python, ML, Copilot automation) rather than a standalone AI product line.",
     grounding: "inferred",
     sources: [
       {
+        citeIndex: 5,
+        label: "Current Openings (Web Dev & Analyst)",
+        domain: "adlytics.de/jobs",
+        kind: "Job postings",
+      },
+      {
         citeIndex: 6,
-        label: "Job Description",
+        label: "Target Role Specification",
         domain: "Role specification",
         kind: "Job description",
       },
@@ -123,20 +125,20 @@ export const DOSSIER_MODULES: DossierModule[] = [
     number: "05",
     title: "Source-Linked Evidence",
     description:
-      "Supporting references that let you investigate where each finding came from.",
+      "Every finding separates documented company, team, and job-spec signals from cross-referenced inferences.",
     grounding: "direct_evidence",
     sources: [
       {
         citeIndex: 1,
-        label: "Candidate loop discussion",
-        domain: "reddit.com",
-        kind: "Candidate report",
+        label: "adlytics GmbH — Company & Enterprise Clients",
+        domain: "adlytics.de",
+        kind: "Company website",
       },
       {
         citeIndex: 4,
-        label: "Engineering repositories",
-        domain: "github.com",
-        kind: "Public repository",
+        label: "Production Stack & Integrations",
+        domain: "adlytics.de",
+        kind: "Engineering stack",
       },
     ],
   },
@@ -145,77 +147,81 @@ export const DOSSIER_MODULES: DossierModule[] = [
 export const DOSSIER_SAMPLE_QUESTIONS: DossierSampleQuestion[] = [
   {
     rank: 1,
-    title: "Agentic RAG Systems",
+    title: "Stack Integration (Python ML + Laravel/Vue)",
     priorityBadge: "HIGH PRIORITY",
     alignmentLabel: "Strong Evidence Alignment",
-    text: "Describe how you would design a production-grade agentic search pipeline for unstructured financial documents, including retrieval, embedding and LLM orchestration.",
+    text: "adlytics' stack includes PHP Laravel, Vue.js, Node.js, and Adobe Analytics. How would you integrate a Python-based ML model into this existing architecture?",
     grounding: "direct_evidence",
     evidenceSummary:
-      "Relevant engineering publications, team repositories and candidate-reported interview topics.",
+      "Evaluates cross-stack integration ability, critical given adlytics' PHP/JavaScript-centered production environment.",
     sources: [
       {
-        citeIndex: 5,
-        label: "Technical publications",
-        domain: "engineering.example",
-        kind: "Engineering publication",
-        excerpt:
-          "Sample excerpt: Production agentic search pipelines combining hybrid retrieval, embedding infrastructure and LLM orchestration.",
-      },
-      {
         citeIndex: 4,
-        label: "Engineering repositories",
-        domain: "github.com",
-        kind: "Public repository",
+        label: "Production Stack & Integrations",
+        domain: "adlytics.de",
+        kind: "Engineering stack",
+        excerpt:
+          "Production stack centered on PHP (Laravel), JavaScript/TypeScript, Vue.js, Node.js, MySQL/SQL, Docker, and AWS.",
       },
       {
-        citeIndex: 1,
-        label: "Candidate loop discussion",
-        domain: "reddit.com",
-        kind: "Candidate report",
+        citeIndex: 3,
+        label: "Leadership & Consultant Profiles",
+        domain: "linkedin.com",
+        kind: "Team signal",
+      },
+      {
+        citeIndex: 6,
+        label: "Target Role Specification",
+        domain: "Role specification",
+        kind: "Job description",
       },
     ],
   },
   {
     rank: 2,
-    title: "Embedding Infrastructure",
+    title: "GDPR & EU Data Compliance for ML",
     priorityBadge: "HIGH PRIORITY",
     alignmentLabel: "Strong Evidence Alignment",
-    text: "How would you build and scale embedding infrastructure to support retrieval over large datasets?",
+    text: "You implement GDPR-compliant user data handling systems. How does GDPR constrain the collection and use of user data for ML training in marketing analytics?",
     grounding: "direct_evidence",
+    evidenceSummary:
+      "GDPR compliance is explicitly part of adlytics' stack and essential for EU-based enterprise marketing analytics.",
     sources: [
       {
         citeIndex: 4,
-        label: "Engineering repositories",
-        domain: "github.com",
-        kind: "Public repository",
+        label: "Production Stack & Integrations",
+        domain: "adlytics.de",
+        kind: "Engineering stack",
       },
       {
-        citeIndex: 6,
-        label: "Job Description",
-        domain: "Role specification",
-        kind: "Job description",
+        citeIndex: 1,
+        label: "adlytics GmbH — Company & Enterprise Clients",
+        domain: "adlytics.de",
+        kind: "Company website",
       },
     ],
   },
   {
     rank: 3,
-    title: "Cloud Deployment & MLOps",
+    title: "Service Strategy & AI Adoption",
     priorityBadge: "PRIORITY TOPIC",
-    alignmentLabel: "Role & Team Signal",
-    text: "How would you deploy and maintain production-grade generative AI systems across cloud infrastructure?",
+    alignmentLabel: "Cross-Referenced Signal",
+    text: "adlytics currently advertises Web Developer and Web Analyst roles, not AI Engineer. How would you propose introducing AI/ML services into a digital marketing agency whose core hiring is web development and analytics?",
     grounding: "inferred",
+    evidenceSummary:
+      "Synthesizes the gap between adlytics' public job postings and the target AI Engineer role.",
     sources: [
       {
-        citeIndex: 6,
-        label: "Job Description",
-        domain: "Role specification",
-        kind: "Job description",
+        citeIndex: 5,
+        label: "Current Openings (Web Dev & Analyst)",
+        domain: "adlytics.de/jobs",
+        kind: "Job postings",
       },
       {
-        citeIndex: 3,
-        label: "Team & leadership profiles",
-        domain: "linkedin.com",
-        kind: "Team signal",
+        citeIndex: 6,
+        label: "Target Role Specification",
+        domain: "Role specification",
+        kind: "Job description",
       },
     ],
   },
@@ -224,44 +230,44 @@ export const DOSSIER_SAMPLE_QUESTIONS: DossierSampleQuestion[] = [
 export const DOSSIER_VERIFIED_SOURCES: DossierSource[] = [
   {
     citeIndex: 1,
-    label: "Candidate-Reported Interview Loop Thread",
-    domain: "reddit.com",
-    kind: "Candidate report",
+    label: "adlytics GmbH — Company Overview & Enterprise Clients",
+    domain: "adlytics.de",
+    kind: "Company website",
   },
   {
     citeIndex: 2,
-    label: "Candidate Interview Reviews Archive",
-    domain: "glassdoor.com",
-    kind: "Candidate report",
+    label: "adlytics GmbH — Company Profile & Headcount",
+    domain: "linkedin.com",
+    kind: "Company signal",
   },
   {
     citeIndex: 3,
-    label: "Hiring Team & Engineering Leadership Profiles",
+    label: "Leadership & Consultant Engineering Profiles",
     domain: "linkedin.com",
     kind: "Team signal",
   },
   {
     citeIndex: 4,
-    label: "Public Engineering Repositories & Stack Signals",
-    domain: "github.com",
-    kind: "Public repository",
+    label: "Production Stack, Adobe AEP & GDPR Signals",
+    domain: "adlytics.de",
+    kind: "Engineering stack",
   },
   {
     citeIndex: 5,
-    label: "Engineering Architecture & Technical Publications",
-    domain: "engineering.example",
-    kind: "Engineering publication",
+    label: "Current Openings (Web Developer & Web Analyst)",
+    domain: "adlytics.de/jobs",
+    kind: "Job postings",
   },
   {
     citeIndex: 6,
-    label: "Target Role Specification & Requirements",
+    label: "Target Role Specification (AI Engineer)",
     domain: "Role specification",
     kind: "Job description",
   },
 ];
 
 export const DOSSIER_SCORE_DISCLOSURE =
-  "Illustrative sample briefing. Priority rankings reflect alignment with publicly available research signals—not a guaranteed prediction of exact interview questions.";
+  "Sample Interview KGB briefing for adlytics GmbH (AI Engineer). Priority rankings reflect alignment with publicly available research signals—not a guaranteed prediction of exact interview questions.";
 
 export const GROUNDING_LABELS: Record<Grounding, string> = {
   direct_evidence: "Direct Evidence",
