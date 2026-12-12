@@ -75,7 +75,7 @@ export function HeroSection() {
 
         {/* Full-width 16:9 centerpiece promotional video frame */}
         <div className="mt-12 lg:mt-14">
-          <PromoVideoPlaceholder src="/sample-video/FINAL%20FINAL%20FINAL%20FINAL%20interview%20system.mp4" />
+          <PromoVideoPlaceholder />
         </div>
 
         {/* Inline email capture directly below the video */}

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large local sample video (>100MB GitHub limit)
+public/sample-video/*.mp4
