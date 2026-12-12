@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProblemSection } from "@/components/sections/problem-section";
 import { SunTzuQuoteSection } from "@/components/sections/sun-tzu-quote-section";
-import { WorkflowSection } from "@/components/sections/workflow-section";
+import { MiniKgbInvestigationRoadmap } from "@/components/sections/mini-kgb-investigation-roadmap";
 import { DossierSection } from "@/components/sections/dossier-section";
 import { ComparisonSection } from "@/components/sections/comparison-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
@@ -38,7 +38,7 @@ export default function Home() {
         <ComparisonSection />
         <ProblemSection />
         <SunTzuQuoteSection />
-        <WorkflowSection />
+        <MiniKgbInvestigationRoadmap />
         <TestimonialsSection />
         <AudienceSection />
         <EarlyAccessSection />
