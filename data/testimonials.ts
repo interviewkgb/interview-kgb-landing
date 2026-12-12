@@ -10,6 +10,7 @@ export interface Testimonial {
   name: string;
   title: string;
   quote: string;
+  linkedinUrl?: string;
   /** Configurable video source. Left unset until the real assets are added. */
   videoSrc?: string;
   /** Optional poster image shown before playback. */
@@ -28,6 +29,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "testimonial-2",
     name: "Gabriel Menacho",
     title: "Lead Software Engineer",
+    linkedinUrl: "https://www.linkedin.com/in/gmenacho/",
     quote:
       "The mock interviews we went through so far were extremely close to real ones. So our 1:1 calls already improved my confidence tremendously.",
   },

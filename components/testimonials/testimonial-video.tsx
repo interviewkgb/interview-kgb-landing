@@ -89,6 +89,7 @@ export interface TestimonialCardProps extends TestimonialVideoProps {
   name: string;
   title: string;
   quote: string;
+  linkedinUrl?: string;
 }
 
 export function TestimonialCard({
@@ -98,6 +99,7 @@ export function TestimonialCard({
   name,
   title,
   quote,
+  linkedinUrl,
 }: TestimonialCardProps) {
   return (
     <article className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-6 transition-colors hover:border-neutral-700/80">
@@ -122,11 +124,23 @@ export function TestimonialCard({
         </blockquote>
       </div>
 
-      <div className="mt-6 border-t border-neutral-800/70 pt-3.5">
-        <p className="text-sm font-semibold text-white">{name}</p>
-        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-          {title}
-        </p>
+      <div className="mt-6 flex items-end justify-between gap-3 border-t border-neutral-800/70 pt-3.5">
+        <div>
+          <p className="text-sm font-semibold text-white">{name}</p>
+          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+            {title}
+          </p>
+        </div>
+        {linkedinUrl && (
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 rounded border border-neutral-800 bg-neutral-900/70 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+          >
+            LinkedIn ↗
+          </a>
+        )}
       </div>
     </article>
   );

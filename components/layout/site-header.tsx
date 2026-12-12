@@ -23,8 +23,8 @@ export function SiteHeader() {
             <span className="text-base font-semibold tracking-tight">
               Interview<span className="text-emerald-400">KGB</span>
             </span>
-            <span className="hidden sm:inline-flex items-center rounded border border-neutral-800 bg-neutral-900/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400">
-              Pre-Launch
+            <span className="hidden sm:inline-flex items-center rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-300">
+              Beta
             </span>
           </Link>
 

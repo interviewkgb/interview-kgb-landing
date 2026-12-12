@@ -4,10 +4,11 @@ import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
 
 const BENEFITS = [
-  "First-day Kickstarter launch alert before early-bird tiers close.",
-  "Access to the Founder's Early-Bird offer.",
-  "Priority invitations to pre-launch beta testing.",
-  "Concise product milestones—no spam.",
+  "Free beta access during the founding testing period.",
+  "Early product access before public release.",
+  "Priority onboarding for your upcoming interview loops.",
+  "Direct opportunity to influence product development.",
+  "Clear post-beta transition—founding testers receive advance notice and preferred terms before paid plans launch.",
 ];
 
 export function EarlyAccessSection() {
@@ -29,23 +30,22 @@ export function EarlyAccessSection() {
             <div className="lg:col-span-7">
               <SectionIndex
                 index="07"
-                label="Founder's Early Access"
+                label="Founding Beta"
                 tone="emerald"
-                meta="Kickstarter Pre-Launch"
+                meta="Limited to 50 Early Testers"
               />
 
               <h2 className="heading-section mt-5 font-bold text-white">
-                Stop preparing blind.{" "}
+                Become one of the first 50{" "}
                 <span className="text-emerald-400">
-                  Get Founder&apos;s Early Access.
+                  Interview KGB beta testers.
                 </span>
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
-                We&apos;re preparing Interview KGB for Kickstarter. Join the
-                free Founder&apos;s Early-Access List to be notified the moment
-                the campaign opens—and get first access to early-bird rewards
-                and beta testing.
+                Join the founding beta to get full access to company-specific
+                interview dossiers while we refine the product with experienced
+                engineers.
               </p>
 
               <ul className="mt-6 space-y-3">
@@ -70,18 +70,18 @@ export function EarlyAccessSection() {
               <div className="rounded-xl border border-neutral-800 bg-neutral-950/95 p-6 sm:p-7">
                 <div className="mb-5 flex items-center justify-between border-b border-neutral-800/80 pb-3.5">
                   <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                    Founder&apos;s Early-Access List
+                    Founding Beta Access
                   </span>
                   <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                    Pre-Launch
+                    50 Spots
                   </span>
                 </div>
 
-                <EarlyAccessForm />
+                <EarlyAccessForm submitLabel="Get Free Beta Access" />
 
                 <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
-                  Free to join—no payment required. Joining the list does not
-                  automatically reserve a Kickstarter reward.
+                  Free during beta. Limited to 50 early testers. No payment
+                  required.
                 </p>
               </div>
             </div>

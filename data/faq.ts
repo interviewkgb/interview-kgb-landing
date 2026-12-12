@@ -37,8 +37,8 @@ export const FAQS: FAQ[] = [
   },
   {
     id: "faq-launch",
-    question: "When will Interview KGB launch?",
+    question: "How does the Founding Beta work—and what happens after?",
     answer:
-      "We're preparing our Kickstarter campaign. Join the Founder's Early-Access List for launch notifications and early-bird information.",
+      "We're onboarding up to 50 early testers for free beta access and priority onboarding. Founding testers can use Interview KGB for free during the beta, share feedback to shape the roadmap, and will receive advance notice and founding-tester terms before any paid plans begin.",
   },
 ];

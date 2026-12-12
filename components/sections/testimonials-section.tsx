@@ -42,6 +42,7 @@ export function TestimonialsSection() {
               name={testimonial.name}
               title={testimonial.title}
               quote={testimonial.quote}
+              linkedinUrl={testimonial.linkedinUrl}
             />
           ))}
         </div>

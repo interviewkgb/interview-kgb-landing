@@ -12,35 +12,35 @@ const MECHANISM_INPUTS = [
 const STEPS = [
   {
     number: "01",
-    title: "Candidate Experience Signals",
+    title: "Investigate the Company",
     tag: "Step 01",
     status: "completed" as const,
-    statusLabel: "reports indexed",
-    heading: "Learn from people who already went through the process.",
+    statusLabel: "signals gathered",
+    heading: "Uncover what the team actually builds and values.",
     description:
-      "Surfaces candidate-reported interview stages, recurring technical topics, and documented questions where publicly available.",
+      "Gathers company context, public engineering footprint, and candidate-reported interview experiences where available.",
     accent: "neutral" as const,
   },
   {
     number: "02",
-    title: "Company & Engineering Context",
+    title: "Connect Hiring & Engineering Signals",
     tag: "Step 02",
     status: "running" as const,
-    statusLabel: "analyzing context",
-    heading: "Understand what the team actually builds and values.",
+    statusLabel: "know who they look for",
+    heading: "Know exactly who they look for.",
     description:
-      "Analyzes public engineering signals, technical priorities, and hiring-team context alongside your target role requirements.",
+      "Connects hiring team context, technical priorities, and role requirements so you understand what the interviewers care about.",
     accent: "emerald-active" as const,
   },
   {
     number: "03",
-    title: "Evidence-Backed Ranking",
+    title: "Rank Relevant Interview Topics",
     tag: "Step 03",
     status: "fresh" as const,
-    statusLabel: "ranked output",
-    heading: "Focus your prep time where it counts.",
+    statusLabel: "know what to say",
+    heading: "Know exactly what to say.",
     description:
-      "Machine-learning analysis connects the evidence to rank relevant interview questions and technical preparation priorities.",
+      "Ranks the technical topics and questions most aligned with the evidence so you focus on the right 10 instead of 500.",
     footnote:
       "Every finding clearly distinguishes documented facts from research-based inferences.",
     accent: "emerald" as const,

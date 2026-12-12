@@ -12,5 +12,5 @@ export const NAVIGATION: NavItem[] = [
 
 export const PRIMARY_CTA = {
   href: "#early-access",
-  label: "Get Early Access",
+  label: "Get Free Beta Access",
 };

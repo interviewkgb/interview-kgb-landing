@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { href: "#the-difference", label: "The Difference" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
-  { href: "#early-access", label: "Founder's Early Access" },
+  { href: "#early-access", label: "Get Free Beta Access" },
 ];
 
 export function SiteFooter() {
@@ -29,8 +29,8 @@ export function SiteFooter() {
               for Software Engineers.
             </p>
             <p className="mt-3 max-w-md text-xs text-neutral-500 leading-relaxed">
-              Pre-launch landing page for the upcoming Kickstarter campaign. No
-              payment is required to join the Founder&apos;s Early-Access List.
+              Founding beta for Interview KGB. Free during beta—limited to 50
+              early testers.
             </p>
           </div>
 
@@ -54,17 +54,17 @@ export function SiteFooter() {
 
           <div className="md:col-span-3">
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">
-              Pre-Launch
+              Founding Beta
             </h3>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              Get notified when the Kickstarter campaign launches and unlock the
-              Founder&apos;s Early-Bird offer.
+              Become one of the first 50 Interview KGB beta testers. Free beta
+              access and priority onboarding.
             </p>
             <Link
               href="#early-access"
               className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
             >
-              <span>Join Early Access</span>
+              <span>Get Free Beta Access</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -79,7 +79,7 @@ export function SiteFooter() {
               href="#early-access"
               className="hover:text-neutral-300 transition-colors"
             >
-              Kickstarter Pre-Launch
+              Founding Beta
             </a>
             <a
               href="#faq"

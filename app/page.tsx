@@ -17,14 +17,14 @@ import { FAQSection } from "@/components/sections/faq-section";
 export const metadata: Metadata = {
   title: "Interview KGB — Interview Intelligence for Software Engineers",
   description:
-    "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
+    "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Join the Founding Beta—limited to 50 early testers.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Interview KGB",
     title: "Interview KGB — Interview Intelligence for Software Engineers",
     description:
-      "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
+      "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Join the Founding Beta—limited to 50 early testers.",
   },
 };
 

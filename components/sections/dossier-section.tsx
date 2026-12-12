@@ -1,8 +1,17 @@
+import Link from "next/link";
 import { DossierPreview } from "@/components/dossier/dossier-preview";
 import { SectionIndex } from "@/components/brand/section-index";
 import { EvidenceBadge } from "@/components/visual/evidence-badge";
 import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
+
+const DOSSIER_DELIVERABLES = [
+  "Candidate-reported interview experiences",
+  "Hiring team intelligence",
+  "Engineering footprint",
+  "Ranked interview questions",
+  "Supporting evidence and sources",
+];
 
 export function DossierSection() {
   return (
@@ -28,10 +37,23 @@ export function DossierSection() {
               </span>
             </h2>
             <p className="mt-5 max-w-2xl text-base sm:text-lg text-neutral-300 leading-relaxed">
-              See what an Interview KGB briefing looks like—with ranked
-              questions, company and engineering context, and clear
-              source-linked evidence.
+              Inspect a sample Interview KGB report—built from five core
+              intelligence layers so you can see exactly what you receive:
             </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {DOSSIER_DELIVERABLES.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950/90 px-3 py-1 font-mono text-[11px] text-neutral-200"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="lg:col-span-5">
@@ -54,6 +76,22 @@ export function DossierSection() {
 
         <div className="mt-12 lg:mt-14">
           <DossierPreview />
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
+          <p className="text-sm text-neutral-300">
+            Want a briefing like this for your next target company?{" "}
+            <span className="font-mono text-xs text-emerald-400">
+              Free during beta · Limited to 50 early testers.
+            </span>
+          </p>
+          <Link
+            href="#early-access"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black shadow-sm transition-colors hover:bg-neutral-200"
+          >
+            <span>Get Free Beta Access</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </Reveal>

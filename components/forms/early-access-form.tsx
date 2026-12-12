@@ -7,11 +7,19 @@ import { subscribeEarlyAccess } from "@/lib/early-access";
 
 export interface EarlyAccessFormProps {
   onSuccess?: (email: string) => void;
+  variant?: "stacked" | "inline";
+  submitLabel?: string;
+  reassurance?: string;
 }
 
 const EMAIL_ERROR = "Please enter a valid email address.";
 
-export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
+export function EarlyAccessForm({
+  onSuccess,
+  variant = "stacked",
+  submitLabel = "Get Free Beta Access",
+  reassurance,
+}: EarlyAccessFormProps = {}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -61,8 +69,90 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
     setTouched(false);
   }, []);
 
-  const inputId = "early-access-email";
+  const inputId =
+    variant === "inline" ? "hero-beta-email" : "early-access-email";
   const showValidationError = touched && !isValidEmail(email);
+
+  if (variant === "inline") {
+    if (status === "success") {
+      return (
+        <div
+          className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200"
+          role="status"
+          aria-live="polite"
+        >
+          <p className="font-semibold text-emerald-300">
+            You&apos;re on the Founding Beta list.
+          </p>
+          <p className="mt-1 text-xs text-neutral-300">
+            We&apos;ll reach out to <span className="font-mono text-white">{email}</span> with priority onboarding details.
+          </p>
+        </div>
+      );
+    }
+
+    return (
+      <form onSubmit={handleSubmit} className="w-full" noValidate>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex-1">
+            <label htmlFor={inputId} className="sr-only">
+              Email address
+            </label>
+            <input
+              id={inputId}
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              autoCapitalize="none"
+              spellCheck="false"
+              disabled={status === "submitting"}
+              className={cn(
+                "h-12 w-full rounded-lg border bg-black px-4 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:ring-1 disabled:opacity-60",
+                showValidationError
+                  ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500"
+                  : "border-neutral-800 hover:border-neutral-700 focus:border-emerald-500 focus:ring-emerald-500"
+              )}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => setTouched(true)}
+              placeholder="you@email.com"
+            />
+          </div>
+          <Button
+            type="submit"
+            variant="emerald"
+            size="lg"
+            className="h-12 shrink-0 px-6"
+            disabled={status === "submitting"}
+          >
+            <span>
+              {status === "submitting" ? "Joining…" : submitLabel}
+            </span>
+            {status !== "submitting" && <span aria-hidden="true">→</span>}
+          </Button>
+        </div>
+
+        {showValidationError && (
+          <p className="mt-2 text-xs text-rose-400" role="alert">
+            {EMAIL_ERROR}
+          </p>
+        )}
+
+        {status === "error" && (
+          <p className="mt-2 text-xs text-rose-300" role="alert">
+            {error}
+          </p>
+        )}
+
+        {reassurance && (
+          <p className="mt-2.5 font-mono text-[11px] text-neutral-400">
+            {reassurance}
+          </p>
+        )}
+      </form>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
@@ -108,9 +198,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
         disabled={status === "submitting"}
       >
         <span>
-          {status === "submitting"
-            ? "Joining…"
-            : "Join Founder's Early Access"}
+          {status === "submitting" ? "Joining…" : submitLabel}
         </span>
         {status !== "submitting" && <span aria-hidden="true">→</span>}
       </Button>
@@ -141,8 +229,8 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
             ✓
           </span>
           <span>
-            You&apos;re on the list. We&apos;ll notify you before the
-            Kickstarter launch with Founder&apos;s Early-Bird access.
+            You&apos;re on the Founding Beta list. We&apos;ll reach out with
+            priority onboarding details.
           </span>
         </div>
       )}

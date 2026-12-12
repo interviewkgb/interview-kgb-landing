@@ -5,23 +5,23 @@ import { Reveal } from "@/components/ui/reveal";
 const COMPARISON_ROWS = [
   {
     index: "01",
-    generic: "Broad, generic interview questions.",
-    kgb: "Company- and role-specific interview intelligence.",
+    generic: "Generic questions.",
+    kgb: "Company-specific research.",
   },
   {
     index: "02",
-    generic: "No awareness of past candidate loops.",
-    kgb: "Insights from candidate-reported interview experiences.",
+    generic: "General technical topics.",
+    kgb: "Role-specific intelligence.",
   },
   {
     index: "03",
-    generic: "Zero visibility into the engineering team.",
-    kgb: "Context on the company's engineering environment & priorities.",
+    generic: "Suggestions without company context.",
+    kgb: "Evidence-backed findings.",
   },
   {
     index: "04",
-    generic: "Unranked lists you have to verify manually.",
-    kgb: "Ranked preparation priorities backed by supporting evidence.",
+    generic: "Manual research required.",
+    kgb: "Consolidated intelligence dossier.",
   },
 ];
 
@@ -46,10 +46,9 @@ export function ComparisonSection() {
             </span>
           </h2>
           <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Generic AI can produce plausible interview questions for almost any
-            role. But knowing the company, the engineering team and the
-            recruitment history gives your preparation a more specific
-            foundation.
+            Generic AI can generate plausible questions for any role. Interview
+            KGB coordinates specialized investigation across company, team, and
+            candidate signals—delivering a structured, evidence-backed briefing.
           </p>
         </div>
 
