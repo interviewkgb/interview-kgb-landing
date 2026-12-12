@@ -122,6 +122,20 @@ const SOURCE_GROUPS: {
         group: "candidate",
         mark: "r/",
       },
+      {
+        number: "11",
+        title: "YouTube",
+        detail: "Interview recaps",
+        group: "candidate",
+        mark: "YT",
+      },
+      {
+        number: "12",
+        title: "Medium",
+        detail: "Candidate stories",
+        group: "candidate",
+        mark: "M",
+      },
     ],
   },
   {
@@ -129,21 +143,21 @@ const SOURCE_GROUPS: {
     title: "Engineering & technical signals",
     sources: [
       {
-        number: "11",
+        number: "13",
         title: "GitHub",
         detail: "Public repositories",
         group: "engineering",
         mark: "GH",
       },
       {
-        number: "12",
+        number: "14",
         title: "Engineering & company blogs",
         detail: "Blogs, articles & tech posts",
         group: "engineering",
         mark: "BLOG",
       },
       {
-        number: "13",
+        number: "15",
         title: "HackerRank & LeetCode",
         detail: "Challenge patterns",
         group: "engineering",
@@ -320,7 +334,7 @@ function MiniVisual({ type }: { type: StepVisual }) {
       return (
         <div className="mk-visual">
           <span className="mk-visual__label">
-            13 Source Categories · Public &amp; Candidate-Provided
+            15 Source Categories · Public &amp; Candidate-Provided
           </span>
           <div className="mk-source-groups">
             {SOURCE_GROUPS.map((group) => (
@@ -707,7 +721,7 @@ export function MiniKgbInvestigationRoadmap() {
           </p>
           <div className="mk-roadmap-stats">
             <div className="mk-roadmap-stat">
-              <strong>13</strong>
+              <strong>15</strong>
               <span>RESEARCH SOURCE CATEGORIES</span>
             </div>
             <div className="mk-roadmap-stat__divider" />
