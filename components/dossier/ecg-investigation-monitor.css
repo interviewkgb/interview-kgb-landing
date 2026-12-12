@@ -55,26 +55,26 @@
   height: 100%;
 }
 
-/* Noir Crimson signal trace */
+/* Neutral grey signal trace */
 .research-ecg__path {
   fill: none;
-  stroke: #e11d2e;
+  stroke: #777777;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 9;
-  filter: drop-shadow(0 0 6px rgba(225, 29, 46, 0.45));
+  filter: drop-shadow(0 0 6px rgba(161, 161, 170, 0.18));
 }
 
-/* Beat 02 — luminous Dossier Brass Gold critical discovery spike */
+/* Beat 02 — slightly brighter grey spike; the brass cue stays on its marker */
 .research-ecg__spike {
   fill: none;
-  stroke: #d4b878;
+  stroke: #a1a1aa;
   stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 8;
-  filter: drop-shadow(0 0 9px rgba(212, 184, 120, 0.6));
+  filter: drop-shadow(0 0 8px rgba(161, 161, 170, 0.3));
 }
 
 /* Apex dot pinned directly on (apexX, apexY) */
