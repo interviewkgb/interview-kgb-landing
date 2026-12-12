@@ -855,6 +855,80 @@
   line-height: 1.65;
 }
 
+/* Agents patrolling the payoff card perimeter — decorative, non-interactive. */
+.kgb-patrol-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kgb-patrol-agent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-path: inset(0px round 16px);
+  offset-rotate: 0deg;
+  animation: kgb-perimeter-patrol 18s linear infinite;
+  will-change: offset-distance;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes kgb-perimeter-patrol {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.kgb-patrol-medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #0a0708;
+  border: 1px solid rgba(225, 29, 46, 0.45);
+  box-shadow: 0 0 14px rgba(239, 35, 60, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
+
+.kgb-patrol-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  /* logo.svg uses currentColor; force a crisp noir-crimson tint on the dark badge. */
+  filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(2806%) hue-rotate(343deg) brightness(102%) contrast(101%);
+  animation: kgb-agent-walk 0.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes kgb-agent-walk {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(5deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .kgb-patrol-agent {
+    offset-path: inset(6px round 14px);
+  }
+  .kgb-patrol-agent:nth-child(3) {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .mk-roadmap-shell {
     width: min(100% - 32px, 620px);
@@ -957,9 +1031,14 @@
   .mk-source-tile,
   .mk-roadmap-path-progress,
   .mk-roadmap-finale,
-  .mk-embeddings__point {
+  .mk-embeddings__point,
+  .kgb-patrol-agent,
+  .kgb-patrol-icon {
     transition: none !important;
     animation: none !important;
+  }
+  .kgb-patrol-track {
+    display: none;
   }
   .mk-roadmap-card-slot {
     opacity: 1;

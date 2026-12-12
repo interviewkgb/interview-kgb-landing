@@ -840,6 +840,34 @@ export function MiniKgbInvestigationRoadmap() {
           data-roadmap-finale
           ref={finalRef}
         >
+          {/* Playful perimeter patrol — decorative only, never interactive. */}
+          <div
+            aria-hidden="true"
+            className="kgb-patrol-track pointer-events-none select-none"
+          >
+            {[0, -6, -12].map((delay) => (
+              <span
+                key={delay}
+                aria-hidden="true"
+                className="kgb-patrol-agent pointer-events-none select-none"
+                style={{ animationDelay: `${delay}s` }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="kgb-patrol-medallion pointer-events-none select-none"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/logo.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="kgb-patrol-icon pointer-events-none select-none"
+                  />
+                </span>
+              </span>
+            ))}
+          </div>
+
           <div className="mk-roadmap-finale__signal">
             <span /> INVESTIGATION COMPLETE
           </div>
@@ -852,7 +880,7 @@ export function MiniKgbInvestigationRoadmap() {
             technical work.
           </p>
           <div className="mk-roadmap-finale__cta-heading">
-            Interview KGB does all of that <span>(and more)</span> for you!
+            Interview KGB agents do all of that <span>(and more)</span> for you!
           </div>
           <div className="mt-8 flex justify-center">
             <Link
