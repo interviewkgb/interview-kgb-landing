@@ -1,5 +1,4 @@
 import type { DossierSampleQuestion } from "@/data/dossier";
-import { EvidenceBadge } from "@/components/visual/evidence-badge";
 import { SourceReference } from "@/components/visual/source-reference";
 
 export interface DossierFindingProps {
@@ -12,6 +11,7 @@ export interface DossierFindingProps {
  */
 export function DossierFinding({ question }: DossierFindingProps) {
   const rankLabel = String(question.rank).padStart(2, "0");
+  const isHighPriority = question.priorityBadge === "HIGH PRIORITY";
 
   return (
     <li className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-3.5 sm:p-4 transition-colors hover:border-neutral-700/80">
@@ -23,17 +23,20 @@ export function DossierFinding({ question }: DossierFindingProps) {
           <span className="text-xs sm:text-sm font-semibold text-white">
             — {question.title}
           </span>
-          <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+          <span
+            className={
+              isHighPriority
+                ? "inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300"
+                : "inline-flex items-center rounded-full border border-neutral-800 bg-neutral-900/80 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400"
+            }
+          >
             {question.priorityBadge}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] sm:text-[11px] text-neutral-400">
-            {question.alignmentLabel}
-          </span>
-          <EvidenceBadge grounding={question.grounding} />
-        </div>
+        <span className="rounded-md border border-neutral-800 bg-neutral-900/80 px-2 py-0.5 font-mono text-[10.5px] text-neutral-400">
+          {question.alignmentLabel}
+        </span>
       </div>
 
       <p className="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-neutral-100">
@@ -55,6 +58,7 @@ export function DossierFinding({ question }: DossierFindingProps) {
             label="Sources:"
             sources={question.sources}
             expandable
+            compact
           />
         </div>
       )}

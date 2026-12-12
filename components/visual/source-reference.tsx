@@ -8,6 +8,7 @@ export interface SourceReferenceProps {
   sources: DossierSource[];
   label?: string;
   expandable?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export function SourceReference({
   sources,
   label,
   expandable = false,
+  compact = false,
   className,
 }: SourceReferenceProps) {
   const [open, setOpen] = useState(false);
@@ -31,17 +33,21 @@ export function SourceReference({
     <div className={cn("w-full", className)}>
       <div className="flex flex-wrap items-center gap-1.5">
         {label && (
-          <span className="mr-0.5 text-[11px] font-medium text-neutral-400">
+          <span className="mr-0.5 text-[11px] font-medium text-neutral-500">
             {label}
           </span>
         )}
         {sources.map((source, idx) => {
           const isUnverified =
             source.verificationStatus === "unverified_excluded";
+          const displayLabel = compact
+            ? (source.shortLabel ?? source.domain)
+            : source.domain;
+          const tooltipTitle = `${source.label} (${source.kind})`;
           const pillClasses = cn(
-            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono transition-colors",
+            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-mono transition-colors whitespace-nowrap",
             isUnverified
-              ? "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:border-amber-400/50"
+              ? "border border-amber-500/25 bg-amber-950/20 text-amber-200 hover:border-amber-400/45"
               : "border border-neutral-800 bg-neutral-900/80 text-neutral-300 hover:border-neutral-600 hover:text-white"
           );
 
@@ -57,14 +63,16 @@ export function SourceReference({
                   [{source.citeIndex}]
                 </span>
               )}
-              <span>{source.domain}</span>
-              <span className="hidden sm:inline text-[10px] text-neutral-500">
-                · {source.label}
-              </span>
+              <span>{displayLabel}</span>
+              {!compact && (
+                <span className="hidden sm:inline text-[10px] text-neutral-500">
+                  · {source.label}
+                </span>
+              )}
               {source.url && (
                 <span
                   aria-hidden="true"
-                  className="text-[10px] text-neutral-400"
+                  className="text-[10px] text-neutral-500"
                 >
                   ↗
                 </span>
@@ -78,12 +86,17 @@ export function SourceReference({
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
+              title={tooltipTitle}
               className={pillClasses}
             >
               {inner}
             </a>
           ) : (
-            <span key={`${source.domain}-${idx}`} className={pillClasses}>
+            <span
+              key={`${source.domain}-${idx}`}
+              title={tooltipTitle}
+              className={pillClasses}
+            >
               {inner}
             </span>
           );
@@ -94,11 +107,11 @@ export function SourceReference({
             type="button"
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
-            className="ml-1 inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer"
+            className="sm:ml-auto inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer"
           >
             {open
-              ? "Hide quotes ▲"
-              : `View notes (${sources.filter((s) => s.excerpt).length}) ▼`}
+              ? "Hide notes ▴"
+              : `View notes (${sources.filter((s) => s.excerpt).length}) ▾`}
           </button>
         )}
       </div>

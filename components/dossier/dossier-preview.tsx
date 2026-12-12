@@ -10,6 +10,17 @@ import { DossierHeader } from "./dossier-header";
 import { DossierModule } from "./dossier-module";
 import { DossierFinding } from "./dossier-finding";
 
+const VERIFIED_STACK_CHIPS = [
+  "TypeScript",
+  "Node.js",
+  "React",
+  "Rspack",
+  "Vite",
+  "Nx",
+  "AWS",
+  "Cloudflare",
+];
+
 type DossierTab = "all" | "modules" | "questions" | "sources";
 
 export interface DossierPreviewProps {
@@ -92,51 +103,63 @@ export function DossierPreview({
     <DossierFrame>
       <DossierHeader meta={dataset.meta} onReplay={onReplay} />
 
-      <div className="space-y-5 px-5 py-5 sm:px-8 sm:py-6">
-        {/* Executive Summary + Prominent Public Interview Challenge Signal */}
-        <div className="space-y-3.5">
-          <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-3.5 sm:p-4">
+      <div className="space-y-6 px-5 py-5 sm:px-8 sm:py-6">
+        {/* Unboxed Executive Summary + Prominent Public Interview Challenge Signal */}
+        <div className="space-y-5">
+          <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-400">
+              <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-400">
                 Executive Summary
-              </h3>
+              </h2>
               <span className="font-mono text-[11px] text-emerald-400">
                 {dataset.modules.length} briefing sections · Evidence-backed
               </span>
             </div>
-            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-200">
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-200">
               {dataset.meta.summary}
             </p>
+            <ul
+              aria-label="Verified engineering stack signals"
+              className="mt-3 flex flex-wrap gap-1.5"
+            >
+              {VERIFIED_STACK_CHIPS.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-neutral-800 bg-neutral-900/70 px-2 py-0.5 font-mono text-[11px] text-neutral-300"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Featured Public Interview Challenge Discovery */}
           <div className="overflow-hidden rounded-xl border border-[#C83243]/45 bg-[linear-gradient(155deg,rgba(36,10,16,0.92),rgba(13,7,9,0.96))] p-4 sm:p-5 shadow-[0_0_40px_rgba(200,50,67,0.16)]">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="relative inline-flex h-2.5 w-2.5 shrink-0">
-                    <span
-                      aria-hidden="true"
-                      className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C83243] opacity-75 motion-reduce:animate-none"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C83243] shadow-[0_0_10px_rgba(200,50,67,0.85)]"
-                    />
-                  </span>
-                  <h4 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white">
-                    {challengeDiscovery.badgeLabel}
-                  </h4>
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
-                  {challengeDiscovery.summary}
-                </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="relative inline-flex h-2.5 w-2.5 shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C83243] opacity-75 motion-reduce:animate-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C83243] shadow-[0_0_10px_rgba(200,50,67,0.85)]"
+                  />
+                </span>
+                <h3 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white">
+                  {challengeDiscovery.badgeLabel}
+                </h3>
               </div>
 
-              <span className="shrink-0 rounded-full border border-[#C83243]/55 bg-[#C83243]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#F48B96]">
+              <span className="shrink-0 rounded-full border border-[#C83243]/55 bg-[#C83243]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#F48B96]">
                 CRITICAL SIGNAL
               </span>
             </div>
+
+            <p className="mt-2 text-xs sm:text-sm text-neutral-200 leading-relaxed">
+              {challengeDiscovery.summary}
+            </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-12">
               {/* Central Public Repository Card */}
@@ -205,52 +228,28 @@ export function DossierPreview({
               </ul>
             </div>
 
-            <p className="mt-3.5 rounded-lg border border-neutral-800/80 bg-black/45 px-3 py-2 font-mono text-[11px] leading-relaxed text-neutral-400">
-              {challengeDiscovery.qualification}
+            {/* Merged Analyst Note & Coaching Tip Footer Strip */}
+            <p className="mt-4 border-t border-[#C83243]/25 pt-3 text-xs leading-relaxed text-neutral-300">
+              <strong className="font-semibold text-white">Analyst note:</strong>{" "}
+              Confirmed public repository owned by a Zephyr Cloud Platform
+              Engineer (
+              <a
+                href={challengeDiscovery.ownerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[#F48B96] underline decoration-[#C83243]/50 underline-offset-2 hover:text-white transition-colors"
+              >
+                ryok90
+              </a>
+              ), though not guaranteed to be your exact assessment.{" "}
+              <strong className="font-semibold text-white">
+                Prepare for the 4 underlying engineering skills above rather than
+                memorizing the repo.
+              </strong>
             </p>
           </div>
 
-          {/* Dedicated TIP Panel */}
-          <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.04] px-4 py-3.5">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-300"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                >
-                  <path d="M9 18h6" />
-                  <path d="M10 22h4" />
-                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
-                </svg>
-              </span>
-              <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amber-300">
-                  TIP — DON&apos;T PREPARE FOR THE EXACT CHALLENGE. PREPARE FOR
-                  THE SKILLS BEHIND IT.
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-300">
-                  Finding a public interview challenge gives you a valuable
-                  preparation signal, but it doesn&apos;t mean you&apos;ll
-                  receive the same assessment. Use the documented themes to
-                  prepare for the underlying engineering skills rather than
-                  memorizing a specific task.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-              Inspect briefing sections:
-            </span>
+          <div className="flex justify-start pt-1">
             <div
               role="tablist"
               aria-label="Dossier preview sections"
@@ -265,7 +264,7 @@ export function DossierPreview({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                    className={`rounded-md px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                       selected
                         ? "bg-white text-black font-semibold"
                         : "text-neutral-400 hover:text-neutral-200"
@@ -329,27 +328,26 @@ export function DossierPreview({
               ))}
             </ol>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-neutral-800 bg-neutral-950/50 px-3.5 py-2.5 font-mono text-[11px] text-neutral-400">
-              <span>
-                Showing {visibleQuestions.length} of {dataset.questions.length}{" "}
-                ranked Top-10 practice questions (full dossiers also include Top
-                25 &amp; Top 50 tiers).
-              </span>
-              {dataset.questions.length > 3 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllQuestions((prev) => !prev)}
-                  className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
-                >
+            {dataset.questions.length > 3 && (
+              <button
+                type="button"
+                onClick={() => setShowAllQuestions((prev) => !prev)}
+                aria-expanded={showAllQuestions}
+                className="mt-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-800/80 bg-neutral-950/60 px-4 py-3 text-left transition-colors hover:border-neutral-700 hover:bg-neutral-900/60 cursor-pointer"
+              >
+                <span className="text-xs sm:text-sm font-medium text-emerald-400">
                   {showAllQuestions
-                    ? "Collapse to Top 3 ▲"
-                    : `Show all ${dataset.questions.length} Top-10 questions ▼`}
-                </button>
-              )}
-            </div>
+                    ? "Collapse to Top 3 questions ▴"
+                    : `Show remaining ${dataset.questions.length - 3} Top-10 questions ▾`}
+                </span>
+                <span className="font-mono text-[11px] text-neutral-500">
+                  Top 25 &amp; Top 50 unlocked in full dossiers
+                </span>
+              </button>
+            )}
 
             {/* Glassdoor Source Integrity Notice */}
-            <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.05] px-4 py-3 text-xs">
+            <div className="mt-4 rounded-xl border border-amber-500/25 bg-amber-950/15 px-4 py-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-amber-300">
                   <span

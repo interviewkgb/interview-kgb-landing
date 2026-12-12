@@ -13,71 +13,72 @@ export interface EcgInvestigationMonitorProps {
 
 const TOTAL_DURATION_MS = 22000;
 const VIEWBOX_WIDTH = 1200;
-const VIEWBOX_HEIGHT = 240;
+const VIEWBOX_HEIGHT = 276;
 
 /**
- * Six natural-amplitude medical ECG heartbeats across viewBox="0 0 1200 240" (baseline y=192).
- * Gentle 3-tier peak heights (medium / high / compact) keep the waveform looking
- * like a true ECG heartbeat while separating single-line phrases cleanly:
- * - HB 01 (grey, medium):      apex (140, 116)
- * - HB 02 (RED, tallest peak): apex (335, 70)
- * - HB 03 (grey, compact):     apex (525, 152)
- * - HB 04 (grey, medium):      apex (715, 116)
- * - HB 05 (grey, tall):        apex (900, 78)
- * - HB 06 (grey, compact):     apex (1075, 148)
+ * Six natural-amplitude medical ECG heartbeats across viewBox="0 0 1200 276" (baseline y=228).
+ * Balanced 3-tier peak heights (medium / high / compact) keep the waveform looking
+ * like an authentic ECG monitor while keeping 2-line balanced phrases cleanly separated
+ * from neighboring pills and vertical QRS dotted lines:
+ * - HB 01 (grey, medium):      apex (120, 126)
+ * - HB 02 (RED, tallest peak): apex (320, 66)
+ * - HB 03 (grey, compact):     apex (515, 178)
+ * - HB 04 (grey, medium):      apex (705, 124)
+ * - HB 05 (grey, tall):        apex (895, 74)
+ * - HB 06 (grey, compact):     apex (1085, 176)
  */
 const ECG_GREY_BEFORE_RED = [
-  "M 0 192",
-  "H 92",
-  "Q 102 185 112 192",
-  "H 122",
-  "L 129 198 L 140 116 L 151 212 L 161 192",
-  "H 175",
-  "Q 187 183 199 192",
-  "H 274",
+  "M 0 228",
+  "H 72",
+  "Q 82 221 92 228",
+  "H 102",
+  "L 110 234 L 120 126 L 131 250 L 141 228",
+  "H 155",
+  "Q 167 219 179 228",
+  "H 258",
 ].join(" ");
 
 const ECG_CRITICAL_SECOND_SPIKE = [
-  "M 274 192",
-  "H 286",
-  "Q 296 182 306 192",
-  "H 315",
-  "L 323 203 L 335 70 L 348 232 L 360 192",
-  "H 374",
-  "Q 387 179 400 192",
-  "H 410",
+  "M 258 228",
+  "H 270",
+  "Q 280 218 290 228",
+  "H 299",
+  "L 308 240 L 320 66 L 334 268 L 346 228",
+  "H 360",
+  "Q 373 215 386 228",
+  "H 396",
 ].join(" ");
 
 const ECG_GREY_AFTER_RED = [
-  "M 410 192",
-  "H 478",
-  // HB 03 — compact grey peak (525, 152)
-  "Q 488 186 498 192",
-  "H 507",
-  "L 514 196 L 525 152 L 535 206 L 545 192",
-  "H 559",
-  "Q 571 184 583 192",
-  "H 664",
-  // HB 04 — medium grey peak (715, 116)
-  "Q 674 185 684 192",
-  "H 695",
-  "L 704 198 L 715 116 L 726 212 L 736 192",
-  "H 750",
-  "Q 762 183 774 192",
-  "H 846",
-  // HB 05 — tall grey peak (900, 78)
-  "Q 856 183 866 192",
-  "H 878",
-  "L 888 201 L 900 78 L 912 226 L 923 192",
-  "H 937",
-  "Q 949 181 961 192",
-  "H 1026",
-  // HB 06 — compact grey peak (1075, 148)
-  "Q 1036 186 1046 192",
-  "H 1056",
-  "L 1064 197 L 1075 148 L 1085 207 L 1095 192",
-  "H 1110",
-  "Q 1122 184 1134 192",
+  "M 396 228",
+  "H 468",
+  // HB 03 — compact grey peak (515, 178)
+  "Q 478 222 488 228",
+  "H 497",
+  "L 504 233 L 515 178 L 525 243 L 535 228",
+  "H 549",
+  "Q 561 220 573 228",
+  "H 654",
+  // HB 04 — medium grey peak (705, 124)
+  "Q 664 221 674 228",
+  "H 685",
+  "L 694 234 L 705 124 L 716 250 L 726 228",
+  "H 740",
+  "Q 752 219 764 228",
+  "H 841",
+  // HB 05 — tall grey peak (895, 74)
+  "Q 851 219 861 228",
+  "H 873",
+  "L 883 238 L 895 74 L 908 264 L 920 228",
+  "H 934",
+  "Q 946 217 958 228",
+  "H 1036",
+  // HB 06 — compact grey peak (1085, 176)
+  "Q 1046 222 1056 228",
+  "H 1066",
+  "L 1074 233 L 1085 176 L 1095 244 L 1105 228",
+  "H 1120",
+  "Q 1132 220 1144 228",
   "H 1200",
 ].join(" ");
 
@@ -186,6 +187,8 @@ export function EcgInvestigationMonitor({
   }, [findings, reducedMotion]);
 
   const effectiveRevealed = reducedMotion ? findings.length : revealedCount;
+  const isSequenceComplete = effectiveRevealed >= findings.length;
+  const isCriticalIntercepted = effectiveRevealed >= 2;
 
   return (
     <div
@@ -197,11 +200,42 @@ export function EcgInvestigationMonitor({
         <div aria-hidden="true" className="ecg-monitor__grid" />
         <div aria-hidden="true" className="ecg-monitor__vignette" />
 
+        {/* Subtle top-left live scanner status mirroring top-right Skip */}
+        <div className="pointer-events-none absolute left-4 top-3 z-20 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em]">
+          <span className="relative inline-flex h-2 w-2 shrink-0">
+            <span
+              aria-hidden="true"
+              className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-70 motion-reduce:animate-none ${
+                isCriticalIntercepted ? "bg-[#C83243]" : "bg-emerald-400"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`relative inline-flex h-2 w-2 rounded-full ${
+                isCriticalIntercepted
+                  ? "bg-[#C83243] shadow-[0_0_8px_rgba(200,50,67,0.85)]"
+                  : "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
+              }`}
+            />
+          </span>
+          <span
+            className={
+              isCriticalIntercepted
+                ? "font-semibold text-[#F48B96]"
+                : "text-neutral-400"
+            }
+          >
+            {isCriticalIntercepted
+              ? "CRITICAL SIGNAL INTERCEPTED"
+              : "SCANNING PUBLIC SIGNALS · ZEPHYR CLOUD"}
+          </span>
+        </div>
+
         {/* Unobtrusive hover/focus-only skip control */}
         <button
           type="button"
           onClick={onSkip}
-          className="absolute right-3 top-3 z-20 rounded-md border border-[#222222] bg-[#0A0A0A]/90 px-2.5 py-1 font-mono text-[10px] text-[#929292] opacity-0 transition-opacity hover:border-[#646464] hover:text-[#F3F4F6] focus-visible:opacity-100 group-hover:opacity-100 cursor-pointer"
+          className="absolute right-3 top-2.5 z-20 rounded-md border border-[#222222] bg-[#0A0A0A]/90 px-2.5 py-1 font-mono text-[10px] text-[#929292] opacity-0 transition-opacity hover:border-[#646464] hover:text-[#F3F4F6] focus-visible:opacity-100 group-hover:opacity-100 cursor-pointer"
         >
           Skip →
         </button>
@@ -242,7 +276,7 @@ export function EcgInvestigationMonitor({
             })}
           </div>
 
-          {/* Unified 1200x240 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
+          {/* Unified 1200x276 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
           <div className="ecg-monitor__canvas">
             <svg
               viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
@@ -264,9 +298,9 @@ export function EcgInvestigationMonitor({
 
               <line
                 x1="0"
-                y1="192"
+                y1="228"
                 x2={VIEWBOX_WIDTH}
-                y2="192"
+                y2="228"
                 stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />
@@ -295,6 +329,15 @@ export function EcgInvestigationMonitor({
                   : idx === findings.length - 1
                     ? "ecg-monitor__phrase--edge-right"
                     : "";
+              const focusClass = !isRevealed
+                ? ""
+                : isCritical
+                  ? "ecg-monitor__phrase--critical"
+                  : isSequenceComplete
+                    ? "ecg-monitor__phrase--settled"
+                    : idx === effectiveRevealed - 1
+                      ? "ecg-monitor__phrase--active"
+                      : "ecg-monitor__phrase--dimmed";
 
               return (
                 <div key={finding.id}>
@@ -320,10 +363,10 @@ export function EcgInvestigationMonitor({
                   <div
                     className={`ecg-monitor__phrase ${edgeClass} ${
                       isRevealed ? "ecg-monitor__phrase--visible" : ""
-                    }`}
+                    } ${focusClass}`}
                     style={{
                       left: `${leftPct.toFixed(2)}%`,
-                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 11px)`,
+                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 12px)`,
                     }}
                     aria-hidden={!isRevealed}
                   >

@@ -71,6 +71,7 @@ export function DossierModule({ module }: DossierModuleProps) {
             label="Sources:"
             sources={module.sources}
             expandable
+            compact
           />
         </div>
       )}

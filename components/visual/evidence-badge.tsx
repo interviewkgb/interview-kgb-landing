@@ -10,9 +10,9 @@ export const GROUNDING_BADGE_STYLES: Record<Grounding, string> = {
   direct_evidence:
     "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
   inferred:
-    "bg-sky-500/10 text-sky-300 border border-sky-500/20",
+    "bg-neutral-900/80 text-neutral-400 border border-neutral-800",
   general_knowledge:
-    "bg-neutral-800/90 text-neutral-300 border border-neutral-700/70",
+    "bg-neutral-900/80 text-neutral-400 border border-neutral-800",
 };
 
 export interface EvidenceBadgeProps {

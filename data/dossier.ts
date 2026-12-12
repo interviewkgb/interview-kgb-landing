@@ -3,6 +3,7 @@ export type Grounding = "direct_evidence" | "inferred" | "general_knowledge";
 export interface DossierSource {
   citeIndex?: number;
   label: string;
+  shortLabel?: string;
   domain: string;
   kind: string;
   url?: string;

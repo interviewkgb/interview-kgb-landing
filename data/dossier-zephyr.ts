@@ -17,7 +17,7 @@ export interface ResearchFinding {
   color: "neutral" | "critical";
   /** SVG x-coordinate (out of 1200) of the QRS apex */
   apexX: number;
-  /** SVG y-coordinate (out of 240) of the QRS apex — natural varied heartbeat heights so labels never overlap */
+  /** SVG y-coordinate (out of 276) of the QRS apex — natural varied heartbeat heights so labels never overlap */
   apexY: number;
   /** SVG x-coordinate past the QRS apex where the label becomes visible */
   revealAtX: number;
@@ -28,6 +28,7 @@ export interface ResearchFinding {
 const SRC_WEBSITE: DossierSource = {
   citeIndex: 1,
   label: "Zephyr Cloud — Official Website",
+  shortLabel: "zephyr-cloud.io",
   domain: "zephyr-cloud.io",
   kind: "Official company source",
   url: "https://zephyr-cloud.io/",
@@ -39,6 +40,7 @@ const SRC_WEBSITE: DossierSource = {
 const SRC_DOCS: DossierSource = {
   citeIndex: 2,
   label: "Zephyr Cloud — Official Documentation",
+  shortLabel: "docs.zephyr-cloud.io",
   domain: "docs.zephyr-cloud.io",
   kind: "Product documentation",
   url: "https://docs.zephyr-cloud.io/",
@@ -50,6 +52,7 @@ const SRC_DOCS: DossierSource = {
 const SRC_GH_ORG: DossierSource = {
   citeIndex: 3,
   label: "ZephyrCloudIO — GitHub Organization",
+  shortLabel: "github.com/ZephyrCloudIO",
   domain: "github.com/ZephyrCloudIO",
   kind: "Public repositories",
   url: "https://github.com/ZephyrCloudIO",
@@ -59,6 +62,7 @@ const SRC_GH_ORG: DossierSource = {
 const SRC_CHALLENGE: DossierSource = {
   citeIndex: 4,
   label: "Zephyr Interview Challenge (ryok90/zephyr-interview)",
+  shortLabel: "ryok90/zephyr-interview",
   domain: "github.com/ryok90",
   kind: "Public challenge repo",
   url: "https://github.com/ryok90/zephyr-interview",
@@ -70,6 +74,7 @@ const SRC_CHALLENGE: DossierSource = {
 const SRC_RODRIGO: DossierSource = {
   citeIndex: 5,
   label: "Rodrigo Yokota — Public GitHub Profile",
+  shortLabel: "github.com/ryok90",
   domain: "github.com/ryok90",
   kind: "Team engineering profile",
   url: "https://github.com/ryok90",
@@ -81,6 +86,7 @@ const SRC_RODRIGO: DossierSource = {
 const SRC_NESTOR: DossierSource = {
   citeIndex: 6,
   label: "Néstor López — Public LinkedIn Profile",
+  shortLabel: "linkedin.com/in/nstlopez",
   domain: "linkedin.com/in/nstlopez",
   kind: "Team professional profile",
   url: "https://www.linkedin.com/in/nstlopez/",
@@ -92,6 +98,7 @@ const SRC_NESTOR: DossierSource = {
 const SRC_GLASSDOOR_MAIN: DossierSource = {
   citeIndex: 7,
   label: "Glassdoor — Zephyr Interviews (Unverified Match · Excluded)",
+  shortLabel: "glassdoor.com (Zephyr)",
   domain: "glassdoor.com",
   kind: "Excluded · Unverified company match",
   url: "https://www.glassdoor.com/Interview/Zephyr-Interview-Questions-E296695.htm",
@@ -101,6 +108,7 @@ const SRC_GLASSDOOR_MAIN: DossierSource = {
 const SRC_GLASSDOOR_CA: DossierSource = {
   citeIndex: 8,
   label: "Glassdoor — Zephyr (CA) Interviews (Unverified Match · Excluded)",
+  shortLabel: "glassdoor.com (Zephyr CA)",
   domain: "glassdoor.com",
   kind: "Excluded · Unverified company match",
   url: "https://www.glassdoor.com/Interview/Zephyr-CA-Interview-Questions-E1551802.htm",
@@ -125,9 +133,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 140,
-    apexY: 116,
-    revealAtX: 162,
+    apexX: 120,
+    apexY: 126,
+    revealAtX: 142,
     revealAtMs: 2000,
   },
   {
@@ -142,9 +150,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: "ryok90/zephyr-interview",
     grounding: "direct_evidence",
     color: "critical",
-    apexX: 335,
-    apexY: 70,
-    revealAtX: 362,
+    apexX: 320,
+    apexY: 66,
+    revealAtX: 348,
     revealAtMs: 5000,
   },
   {
@@ -155,13 +163,13 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     shortLabel: "Found their devs' real stack: Rspack, Vite, Nx & AWS",
     summary:
       "Public engineering profiles reveal practical experience across TypeScript, Node.js, React, Rspack, Webpack, Vite, Rsbuild, Nx and AWS. These signals help candidates prioritize the tools and ecosystem relevant to the engineering team.",
-    sourceUrl: SRC_WEBSITE.url!,
-    sourceLabel: SRC_WEBSITE.domain,
+    sourceUrl: SRC_RODRIGO.url!,
+    sourceLabel: SRC_RODRIGO.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 525,
-    apexY: 152,
-    revealAtX: 547,
+    apexX: 515,
+    apexY: 178,
+    revealAtX: 537,
     revealAtMs: 8500,
   },
   {
@@ -176,9 +184,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_GLASSDOOR_MAIN.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 715,
-    apexY: 116,
-    revealAtX: 738,
+    apexX: 705,
+    apexY: 124,
+    revealAtX: 728,
     revealAtMs: 12000,
   },
   {
@@ -189,13 +197,13 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     shortLabel: "They're moving off Heroku → ECS Fargate from scratch",
     summary:
       "Néstor López's public professional profile describes migrating Zephyr Cloud services from Heroku to AWS ECS Fargate in two months, delivering the production cutover and building observability from scratch.",
-    sourceUrl: SRC_WEBSITE.url!,
-    sourceLabel: SRC_WEBSITE.domain,
+    sourceUrl: SRC_NESTOR.url!,
+    sourceLabel: SRC_NESTOR.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 900,
-    apexY: 78,
-    revealAtX: 924,
+    apexX: 895,
+    apexY: 74,
+    revealAtX: 922,
     revealAtMs: 15500,
   },
   {
@@ -206,13 +214,13 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     shortLabel: "Their big bet: AI coding agents on AWS & Cloudflare",
     summary:
       "Néstor López's public profile describes leading agentic platform architecture involving orchestration, guardrails and attribution across Cloudflare and AWS runtimes.",
-    sourceUrl: SRC_WEBSITE.url!,
-    sourceLabel: SRC_WEBSITE.domain,
+    sourceUrl: SRC_NESTOR.url!,
+    sourceLabel: SRC_NESTOR.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 1075,
-    apexY: 148,
-    revealAtX: 1097,
+    apexX: 1085,
+    apexY: 176,
+    revealAtX: 1106,
     revealAtMs: 19000,
   },
 ];
@@ -338,7 +346,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 1,
       title: "Module Federation & Runtime Integration Failures",
       priorityBadge: "HIGH PRIORITY",
-      alignmentLabel: "Inferred from challenge & engineering signal",
+      alignmentLabel: "Inferred · Challenge & integration signal",
       text: "A federated remote passes all of its individual build checks locally and in CI, yet fails when composed with a specific host and sibling remotes. How would you isolate whether the problem comes from bundler output, shared dependency versions, or runtime loading?",
       grounding: "inferred",
       evidenceSummary:
@@ -349,7 +357,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 2,
       title: "Styling Configuration Across Federated Apps",
       priorityBadge: "HIGH PRIORITY",
-      alignmentLabel: "Inferred from challenge scope",
+      alignmentLabel: "Inferred · Challenge scope",
       text: "How would you prevent styling conflicts and maintain consistent rendering when independently developed frontend applications are composed at runtime?",
       grounding: "inferred",
       evidenceSummary:
@@ -360,7 +368,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 3,
       title: "Testing Federated Applications",
       priorityBadge: "HIGH PRIORITY",
-      alignmentLabel: "Inferred from challenge scope",
+      alignmentLabel: "Inferred · Challenge scope",
       text: "How would you test a host application and its remote modules together, ensuring that contract or integration failures are caught before release?",
       grounding: "inferred",
       evidenceSummary:
@@ -371,7 +379,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 4,
       title: "Heroku → AWS ECS Fargate Migration & Observability",
       priorityBadge: "HIGH PRIORITY",
-      alignmentLabel: "Team infrastructure signal",
+      alignmentLabel: "Inferred · Team infrastructure signal",
       text: "How would you plan and execute a production cutover from Heroku to AWS ECS Fargate within two months while designing production observability (logs, metrics, traces, alerting) from scratch?",
       grounding: "inferred",
       evidenceSummary:
@@ -382,7 +390,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 5,
       title: "Agent Orchestration, Guardrails & Attribution",
       priorityBadge: "PRIORITY TOPIC",
-      alignmentLabel: "Team AI platform signal",
+      alignmentLabel: "Inferred · AI platform signal",
       text: "How would you architect agent orchestration across AWS and Cloudflare runtimes with permission guardrails, execution attribution, and human approval boundaries before changes reach production?",
       grounding: "inferred",
       evidenceSummary:
@@ -393,7 +401,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 6,
       title: "Per-PR Ephemeral API Environments & E2E Validation",
       priorityBadge: "PRIORITY TOPIC",
-      alignmentLabel: "Team CI/CD practice signal",
+      alignmentLabel: "Inferred · CI/CD practice signal",
       text: "How would you build ephemeral per-PR API environments paired with automated end-to-end validation so teams shorten developer feedback loops without exploding cloud cost or test flakiness?",
       grounding: "inferred",
       evidenceSummary:
@@ -404,7 +412,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 7,
       title: "Shared Dependencies & Runtime Integration",
       priorityBadge: "PRIORITY TOPIC",
-      alignmentLabel: "Inferred from challenge & docs",
+      alignmentLabel: "Inferred · Challenge & docs",
       text: "How does Module Federation negotiate shared dependency versions (such as React singletons) at runtime, and how do you handle version skew across independently deployed remotes?",
       grounding: "inferred",
       evidenceSummary:
@@ -415,7 +423,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 8,
       title: "Nx & Monorepo Bundler Tooling",
       priorityBadge: "PRIORITY TOPIC",
-      alignmentLabel: "Team engineering stack signal",
+      alignmentLabel: "Inferred · Team stack signal",
       text: "When supporting Nx workspaces across Vite, Rspack, Rsbuild, and Webpack, how do you normalize build artifacts, TypeScript boundaries, and dependency graphs across bundlers?",
       grounding: "inferred",
       evidenceSummary:
@@ -426,7 +434,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 9,
       title: "Multi-Cloud Runtime Architecture (AWS & Cloudflare)",
       priorityBadge: "SUPPORTING TOPIC",
-      alignmentLabel: "Team & platform signal",
+      alignmentLabel: "Inferred · Multi-cloud signal",
       text: "What architectural trade-offs arise when coordinating workloads and federated frontend delivery across AWS and Cloudflare runtimes?",
       grounding: "inferred",
       evidenceSummary:
@@ -437,7 +445,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       rank: 10,
       title: "Contract Verification & Rollback Strategy for Remotes",
       priorityBadge: "SUPPORTING TOPIC",
-      alignmentLabel: "Inferred from integration signal",
+      alignmentLabel: "Inferred · Integration signal",
       text: "How would you design automated compatibility checks and fast rollback boundaries so a broken remote composition can be isolated and reverted without redeploying the entire host fleet?",
       grounding: "inferred",
       evidenceSummary:

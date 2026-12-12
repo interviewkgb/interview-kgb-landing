@@ -10,7 +10,7 @@ export interface DossierHeaderProps {
  */
 export function DossierHeader({ meta, onReplay }: DossierHeaderProps) {
   return (
-    <div className="border-b border-neutral-800/90 bg-neutral-950/90">
+    <div className="bg-neutral-950/90">
       {/* Top Briefing Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 px-5 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
@@ -35,8 +35,8 @@ export function DossierHeader({ meta, onReplay }: DossierHeaderProps) {
             />
             Briefing Ready
           </span>
-          <span className="inline-flex items-center rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
-            Sample · Illustrative
+          <span className="inline-flex items-center rounded-md border border-neutral-800 bg-neutral-900/80 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+            DEMO · PUBLIC SIGNALS ONLY
           </span>
           {onReplay && (
             <button
@@ -51,34 +51,31 @@ export function DossierHeader({ meta, onReplay }: DossierHeaderProps) {
         </div>
       </div>
 
-      {/* Target Role Bar */}
-      <div className="px-5 py-3 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-neutral-800/80 bg-black/70 px-3.5 py-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
-              Target Role:
-            </span>
+      {/* Unboxed Target Role Header */}
+      <div className="border-b border-neutral-800/70 px-5 py-4 sm:px-8">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
             <a
               href={meta.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-white hover:text-emerald-300 transition-colors"
+              className="inline-flex items-baseline gap-1.5 transition-colors hover:text-emerald-300"
             >
-              {meta.company} ↗
+              <span>{meta.company}</span>
+              <span
+                aria-hidden="true"
+                className="font-mono text-sm text-neutral-400"
+              >
+                ↗
+              </span>
             </a>
-            <span className="text-neutral-600">·</span>
-            <span className="text-neutral-200">{meta.role}</span>
-            <span className="hidden md:inline text-neutral-600">·</span>
-            <span className="hidden md:inline font-mono text-[11px] text-neutral-500">
-              {meta.roleNote}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-neutral-800 bg-neutral-900/80 px-2.5 py-0.5 font-mono text-[11px] text-neutral-300">
-              {meta.jdStatusLabel}
-            </span>
-          </div>
+          </h1>
+          <span className="text-neutral-700" aria-hidden="true">
+            /
+          </span>
+          <span className="text-sm sm:text-base font-medium text-emerald-400/85">
+            {meta.role}
+          </span>
         </div>
       </div>
     </div>
