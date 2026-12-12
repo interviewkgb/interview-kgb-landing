@@ -13,71 +13,71 @@ export interface EcgInvestigationMonitorProps {
 
 const TOTAL_DURATION_MS = 22000;
 const VIEWBOX_WIDTH = 1200;
-const VIEWBOX_HEIGHT = 400;
+const VIEWBOX_HEIGHT = 240;
 
 /**
- * Six distinct-height medical ECG heartbeats across viewBox="0 0 1200 400" (baseline y=342).
- * Every heartbeat peaks at a distinct height so each apex dot and wrapped phrase
- * sits directly above its own spike with zero visual overlap:
- * - HB 01 (grey, medium):      apex (135, 188)
- * - HB 02 (RED, tallest peak): apex (330, 66)
- * - HB 03 (grey, low):         apex (525, 290)
- * - HB 04 (grey, medium-high): apex (715, 166)
- * - HB 05 (grey, low-medium):  apex (900, 256)
- * - HB 06 (grey, high):        apex (1070, 88)
+ * Six natural-amplitude medical ECG heartbeats across viewBox="0 0 1200 240" (baseline y=192).
+ * Gentle 3-tier peak heights (medium / high / compact) keep the waveform looking
+ * like a true ECG heartbeat while separating single-line phrases cleanly:
+ * - HB 01 (grey, medium):      apex (140, 116)
+ * - HB 02 (RED, tallest peak): apex (335, 70)
+ * - HB 03 (grey, compact):     apex (525, 152)
+ * - HB 04 (grey, medium):      apex (715, 116)
+ * - HB 05 (grey, tall):        apex (900, 78)
+ * - HB 06 (grey, compact):     apex (1075, 148)
  */
 const ECG_GREY_BEFORE_RED = [
-  "M 0 342",
-  "H 86",
-  "Q 96 334 106 342",
-  "H 116",
-  "L 124 350 L 135 188 L 147 366 L 158 342",
-  "H 172",
-  "Q 184 331 196 342",
-  "H 268",
+  "M 0 192",
+  "H 92",
+  "Q 102 185 112 192",
+  "H 122",
+  "L 129 198 L 140 116 L 151 212 L 161 192",
+  "H 175",
+  "Q 187 183 199 192",
+  "H 274",
 ].join(" ");
 
 const ECG_CRITICAL_SECOND_SPIKE = [
-  "M 268 342",
-  "H 280",
-  "Q 290 329 300 342",
-  "H 309",
-  "L 318 356 L 330 66 L 344 388 L 358 342",
-  "H 372",
-  "Q 385 326 398 342",
-  "H 406",
+  "M 274 192",
+  "H 286",
+  "Q 296 182 306 192",
+  "H 315",
+  "L 323 203 L 335 70 L 348 232 L 360 192",
+  "H 374",
+  "Q 387 179 400 192",
+  "H 410",
 ].join(" ");
 
 const ECG_GREY_AFTER_RED = [
-  "M 406 342",
-  "H 476",
-  // HB 03 — low grey peak (525, 290)
-  "Q 486 336 496 342",
-  "H 506",
-  "L 514 347 L 525 290 L 536 354 L 546 342",
-  "H 560",
-  "Q 572 335 584 342",
-  "H 662",
-  // HB 04 — medium-high grey peak (715, 166)
-  "Q 672 332 682 342",
-  "H 693",
-  "L 702 352 L 715 166 L 729 372 L 740 342",
-  "H 754",
-  "Q 766 330 778 342",
-  "H 852",
-  // HB 05 — low-medium grey peak (900, 256)
-  "Q 862 335 872 342",
-  "H 882",
-  "L 890 348 L 900 256 L 912 360 L 922 342",
-  "H 936",
-  "Q 948 333 960 342",
-  "H 1015",
-  // HB 06 — high grey peak (1070, 88)
-  "Q 1025 330 1035 342",
-  "H 1046",
-  "L 1056 354 L 1070 88 L 1084 384 L 1097 342",
-  "H 1112",
-  "Q 1124 328 1136 342",
+  "M 410 192",
+  "H 478",
+  // HB 03 — compact grey peak (525, 152)
+  "Q 488 186 498 192",
+  "H 507",
+  "L 514 196 L 525 152 L 535 206 L 545 192",
+  "H 559",
+  "Q 571 184 583 192",
+  "H 664",
+  // HB 04 — medium grey peak (715, 116)
+  "Q 674 185 684 192",
+  "H 695",
+  "L 704 198 L 715 116 L 726 212 L 736 192",
+  "H 750",
+  "Q 762 183 774 192",
+  "H 846",
+  // HB 05 — tall grey peak (900, 78)
+  "Q 856 183 866 192",
+  "H 878",
+  "L 888 201 L 900 78 L 912 226 L 923 192",
+  "H 937",
+  "Q 949 181 961 192",
+  "H 1026",
+  // HB 06 — compact grey peak (1075, 148)
+  "Q 1036 186 1046 192",
+  "H 1056",
+  "L 1064 197 L 1075 148 L 1085 207 L 1095 192",
+  "H 1110",
+  "Q 1122 184 1134 192",
   "H 1200",
 ].join(" ");
 
@@ -242,7 +242,7 @@ export function EcgInvestigationMonitor({
             })}
           </div>
 
-          {/* Unified 1200x400 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
+          {/* Unified 1200x240 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
           <div className="ecg-monitor__canvas">
             <svg
               viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
@@ -264,9 +264,9 @@ export function EcgInvestigationMonitor({
 
               <line
                 x1="0"
-                y1="342"
+                y1="192"
                 x2={VIEWBOX_WIDTH}
-                y2="342"
+                y2="192"
                 stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />
@@ -323,7 +323,7 @@ export function EcgInvestigationMonitor({
                     }`}
                     style={{
                       left: `${leftPct.toFixed(2)}%`,
-                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 14px)`,
+                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 11px)`,
                     }}
                     aria-hidden={!isRevealed}
                   >
@@ -341,17 +341,6 @@ export function EcgInvestigationMonitor({
                       >
                         {finding.shortLabel}
                       </span>
-                      {finding.secondaryLabel && (
-                        <span
-                          className={
-                            isCritical
-                              ? "font-mono text-[9px] font-semibold tracking-[0.06em] text-[#C83243]"
-                              : "font-mono text-[8.5px] tracking-[0.06em] text-[#8E8E93]"
-                          }
-                        >
-                          {finding.secondaryLabel}
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

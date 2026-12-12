@@ -12,9 +12,12 @@ export interface DossierSource {
 
 export interface DossierModule {
   number: string;
+  category?: string;
   title: string;
+  prepValue?: string;
   description: string;
   grounding: Grounding;
+  emphasis?: "neutral" | "critical";
   sources: DossierSource[];
 }
 

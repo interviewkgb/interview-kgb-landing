@@ -36,7 +36,7 @@
   );
 }
 
-/* Single unified coordinate stage matching the 1200x400 SVG 1:1 */
+/* Single unified coordinate stage matching the 1200x240 SVG 1:1 */
 .ecg-monitor__stage {
   position: relative;
   width: 92%;
@@ -46,7 +46,7 @@
 .ecg-monitor__canvas {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 240px;
 }
 
 .research-ecg {
@@ -151,42 +151,37 @@
 }
 
 .ecg-monitor__phrase--edge-left {
-  transform: translate(-38%, 6px);
+  transform: translate(-34%, 6px);
 }
 
 .ecg-monitor__phrase--edge-left.ecg-monitor__phrase--visible {
-  transform: translate(-38%, 0);
+  transform: translate(-34%, 0);
 }
 
 .ecg-monitor__phrase--edge-right {
-  transform: translate(-80%, 6px);
+  transform: translate(-66%, 6px);
 }
 
 .ecg-monitor__phrase--edge-right.ecg-monitor__phrase--visible {
-  transform: translate(-80%, 0);
+  transform: translate(-66%, 0);
 }
 
 .ecg-monitor__phrase-pill {
   display: inline-flex;
   flex-direction: column;
-  gap: 2px;
-  width: max-content;
-  max-width: 215px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 7px;
-  background: rgba(6, 6, 7, 0.92);
-  padding: 5px 8px;
-  white-space: normal;
-  line-height: 1.28;
+  gap: 1px;
+  border-radius: 6px;
+  background: rgba(5, 5, 5, 0.86);
+  padding: 2px 6px;
+  white-space: nowrap;
   text-align: center;
 }
 
 .ecg-monitor__phrase-pill--critical {
-  max-width: 270px;
-  border: 1px solid rgba(200, 50, 67, 0.5);
-  background: rgba(20, 7, 10, 0.96);
-  padding: 6px 10px;
-  box-shadow: 0 0 24px rgba(200, 50, 67, 0.24);
+  border: 1px solid rgba(200, 50, 67, 0.45);
+  background: rgba(20, 7, 10, 0.94);
+  padding: 4px 9px;
+  box-shadow: 0 0 22px rgba(200, 50, 67, 0.22);
 }
 
 /* Mobile compact persistent list above ECG */
