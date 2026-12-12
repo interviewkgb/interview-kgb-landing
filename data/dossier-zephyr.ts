@@ -17,7 +17,7 @@ export interface ResearchFinding {
   color: "neutral" | "critical";
   /** SVG x-coordinate (out of 1200) of the QRS apex */
   apexX: number;
-  /** SVG y-coordinate (out of 260) of the QRS apex — varied so peaks & labels stagger naturally */
+  /** SVG y-coordinate (out of 380) of the QRS apex — distinct heights so peaks & labels never overlap */
   apexY: number;
   /** SVG x-coordinate past the QRS apex where the label becomes visible */
   revealAtX: number;
@@ -126,9 +126,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 155,
-    apexY: 132,
-    revealAtX: 178,
+    apexX: 135,
+    apexY: 200,
+    revealAtX: 160,
     revealAtMs: 2000,
   },
   {
@@ -144,9 +144,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: "ryok90/zephyr-interview",
     grounding: "direct_evidence",
     color: "critical",
-    apexX: 350,
-    apexY: 56,
-    revealAtX: 378,
+    apexX: 330,
+    apexY: 74,
+    revealAtX: 360,
     revealAtMs: 5000,
   },
   {
@@ -162,9 +162,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 545,
-    apexY: 142,
-    revealAtX: 568,
+    apexX: 525,
+    apexY: 276,
+    revealAtX: 550,
     revealAtMs: 8500,
   },
   {
@@ -180,9 +180,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 725,
-    apexY: 86,
-    revealAtX: 748,
+    apexX: 715,
+    apexY: 148,
+    revealAtX: 740,
     revealAtMs: 12000,
   },
   {
@@ -200,8 +200,8 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 900,
-    apexY: 144,
-    revealAtX: 923,
+    apexY: 224,
+    revealAtX: 924,
     revealAtMs: 15500,
   },
   {
@@ -219,9 +219,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 1070,
-    apexY: 88,
-    revealAtX: 1094,
+    apexX: 1075,
+    apexY: 76,
+    revealAtX: 1100,
     revealAtMs: 19000,
   },
 ];

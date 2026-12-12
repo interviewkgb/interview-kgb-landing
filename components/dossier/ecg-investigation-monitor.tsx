@@ -13,71 +13,71 @@ export interface EcgInvestigationMonitorProps {
 
 const TOTAL_DURATION_MS = 22000;
 const VIEWBOX_WIDTH = 1200;
-const VIEWBOX_HEIGHT = 260;
+const VIEWBOX_HEIGHT = 380;
 
 /**
- * Six varied-height medical ECG heartbeats across viewBox="0 0 1200 260" (baseline y=190).
- * Alternating short & tall peaks place every apex dot and phrase naturally at
- * distinct heights so none overlap while staying anchored directly to their spike:
- * - HB 01 (grey, small-med):   apex (155, 132)
- * - HB 02 (RED, tallest peak): apex (350, 56)
- * - HB 03 (grey, compact):     apex (545, 142)
- * - HB 04 (grey, tall):        apex (725, 86)
- * - HB 05 (grey, compact):     apex (900, 144)
- * - HB 06 (grey, tall):        apex (1070, 88)
+ * Six distinct-height medical ECG heartbeats across viewBox="0 0 1200 380" (baseline y=315).
+ * Every heartbeat peaks at a distinct height so each apex dot and wrapped phrase
+ * sits directly above its own spike with zero visual overlap:
+ * - HB 01 (grey, medium):      apex (135, 200)
+ * - HB 02 (RED, tallest peak): apex (330, 74)
+ * - HB 03 (grey, low):         apex (525, 276)
+ * - HB 04 (grey, high):        apex (715, 148)
+ * - HB 05 (grey, medium-low):  apex (900, 224)
+ * - HB 06 (grey, very-high):   apex (1075, 76)
  */
 const ECG_GREY_BEFORE_RED = [
-  "M 0 190",
-  "H 106",
-  "Q 116 182 126 190",
-  "H 136",
-  "L 144 196 L 155 132 L 166 216 L 176 190",
-  "H 190",
-  "Q 202 180 214 190",
-  "H 288",
+  "M 0 315",
+  "H 86",
+  "Q 96 307 106 315",
+  "H 116",
+  "L 124 323 L 135 200 L 147 340 L 158 315",
+  "H 172",
+  "Q 184 304 196 315",
+  "H 268",
 ].join(" ");
 
 const ECG_CRITICAL_SECOND_SPIKE = [
-  "M 288 190",
-  "H 300",
-  "Q 310 179 320 190",
-  "H 329",
-  "L 338 202 L 350 56 L 364 246 L 376 190",
-  "H 390",
-  "Q 403 176 416 190",
-  "H 424",
+  "M 268 315",
+  "H 280",
+  "Q 290 302 300 315",
+  "H 309",
+  "L 318 329 L 330 74 L 344 366 L 358 315",
+  "H 372",
+  "Q 385 299 398 315",
+  "H 406",
 ].join(" ");
 
 const ECG_GREY_AFTER_RED = [
-  "M 424 190",
-  "H 496",
-  // HB 03 — compact grey peak (545, 142)
-  "Q 506 183 516 190",
-  "H 526",
-  "L 534 195 L 545 142 L 556 212 L 566 190",
-  "H 580",
-  "Q 592 181 604 190",
-  "H 672",
-  // HB 04 — tall grey peak (725, 86)
-  "Q 682 181 692 190",
-  "H 703",
-  "L 712 198 L 725 86 L 738 228 L 748 190",
-  "H 762",
-  "Q 774 179 786 190",
+  "M 406 315",
+  "H 476",
+  // HB 03 — low grey peak (525, 276)
+  "Q 486 309 496 315",
+  "H 506",
+  "L 514 320 L 525 276 L 536 330 L 546 315",
+  "H 560",
+  "Q 572 308 584 315",
+  "H 662",
+  // HB 04 — high grey peak (715, 148)
+  "Q 672 305 682 315",
+  "H 693",
+  "L 702 326 L 715 148 L 729 352 L 740 315",
+  "H 754",
+  "Q 766 303 778 315",
   "H 852",
-  // HB 05 — compact grey peak (900, 144)
-  "Q 862 183 872 190",
+  // HB 05 — medium-low grey peak (900, 224)
+  "Q 862 307 872 315",
   "H 882",
-  "L 890 195 L 900 144 L 911 212 L 921 190",
-  "H 935",
-  "Q 947 181 959 190",
-  "H 1018",
-  // HB 06 — tall grey peak (1070, 88)
-  "Q 1028 181 1038 190",
-  "H 1049",
-  "L 1058 198 L 1070 88 L 1083 226 L 1094 190",
-  "H 1108",
-  "Q 1120 179 1132 190",
+  "L 890 322 L 900 224 L 912 338 L 922 315",
+  "H 936",
+  "Q 948 305 960 315",
+  "H 1020",
+  // HB 06 — very-high grey peak (1075, 76)
+  "Q 1030 303 1040 315",
+  "H 1051",
+  "L 1061 328 L 1075 76 L 1089 362 L 1102 315",
+  "H 1116",
+  "Q 1128 301 1140 315",
   "H 1200",
 ].join(" ");
 
@@ -264,9 +264,9 @@ export function EcgInvestigationMonitor({
 
               <line
                 x1="0"
-                y1="190"
+                y1="315"
                 x2={VIEWBOX_WIDTH}
-                y2="190"
+                y2="315"
                 stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />
@@ -341,8 +341,14 @@ export function EcgInvestigationMonitor({
                       >
                         {finding.shortLabel}
                       </span>
-                      {isCritical && finding.secondaryLabel && (
-                        <span className="font-mono text-[9.5px] text-[#C83243]">
+                      {finding.secondaryLabel && (
+                        <span
+                          className={
+                            isCritical
+                              ? "font-mono text-[9px] font-semibold tracking-[0.06em] text-[#C83243]"
+                              : "font-mono text-[8.5px] tracking-[0.06em] text-[#8E8E93]"
+                          }
+                        >
                           {finding.secondaryLabel}
                         </span>
                       )}
