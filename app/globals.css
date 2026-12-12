@@ -35,13 +35,6 @@
   --color-accent-brass-soft: rgba(212, 184, 120, 0.1);
   --color-accent-brass-border: rgba(212, 184, 120, 0.28);
 
-  --color-accent-sky: #3b82f6;
-  --color-accent-sky-soft: rgba(59, 130, 246, 0.10);
-  --color-accent-sky-border: rgba(59, 130, 246, 0.25);
-
-  --color-accent-amber: #fbbf24;
-  --color-accent-amber-soft: rgba(251, 191, 36, 0.10);
-  --color-accent-amber-border: rgba(251, 191, 36, 0.25);
 }
 
 :root {

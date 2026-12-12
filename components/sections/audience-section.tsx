@@ -47,7 +47,7 @@ export function AudienceSection() {
               </p>
             </div>
 
-            <div className="mt-8 border-l-2 border-emerald-400 pl-5">
+            <div className="mt-8 border-l-2 border-accent-brass/60 pl-5">
               <p className="text-base sm:text-lg font-semibold text-white leading-snug">
                 Interview KGB helps experienced engineers replace guesswork with
                 company-specific interview intelligence.
@@ -66,7 +66,7 @@ export function AudienceSection() {
                   key={index}
                   className="flex items-baseline gap-5 py-5 transition-colors hover:text-white"
                 >
-                  <span className="font-mono text-xs font-semibold text-emerald-400 shrink-0">
+                  <span className="font-mono text-xs font-semibold text-accent-brass shrink-0">
                     0{index + 1}
                   </span>
                   <p className="text-base sm:text-lg text-neutral-200 leading-relaxed">
@@ -78,7 +78,7 @@ export function AudienceSection() {
 
             <p className="mt-6 text-base sm:text-lg font-semibold text-white">
               Stop preparing for every possible question.{" "}
-              <span className="text-emerald-400">
+              <span className="text-accent-crimson-light">
                 Start investigating what actually matters.
               </span>
             </p>

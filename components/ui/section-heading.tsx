@@ -19,7 +19,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("mx-auto max-w-4xl", className)}>
-      <span className="inline-block mb-2 font-mono text-xs font-semibold tracking-widest text-accent-emerald uppercase">
+      <span className="inline-block mb-2 font-mono text-xs font-semibold tracking-widest text-accent-brass uppercase">
         {label}
       </span>
       <h2 className="mb-3 text-3xl md:text-4xl font-bold tracking-tight text-text-primary">

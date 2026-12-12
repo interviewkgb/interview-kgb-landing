@@ -216,7 +216,7 @@ export function EcgInvestigationMonitor({
                   key={finding.id}
                   className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-[11px] ${
                     isCritical
-                      ? "border-[#C83243]/55 bg-[#18080B] text-[#F3F4F6]"
+                      ? "border-accent-brass/45 bg-accent-brass/[0.06] text-[#F3F4F6]"
                       : "border-[#222222] bg-[#0A0A0A] text-[#E5E7EB]"
                   }`}
                 >

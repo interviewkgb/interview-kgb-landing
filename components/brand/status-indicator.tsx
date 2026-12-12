@@ -16,11 +16,11 @@ export interface StatusIndicatorProps {
 }
 
 const STATUS_STYLES: Record<InvestigationStatus, string> = {
-  completed: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  fresh: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  running: "bg-sky-500/10 text-sky-300 border-sky-500/25",
-  conflict: "bg-rose-500/10 text-rose-400 border-rose-500/25",
-  outdated: "bg-rose-500/10 text-rose-300 border-rose-500/25",
+  completed: "bg-accent-brass/10 text-accent-brass border-accent-brass/25",
+  fresh: "bg-accent-brass/10 text-accent-brass border-accent-brass/30",
+  running: "bg-accent-crimson/10 text-accent-crimson-light border-accent-crimson/25",
+  conflict: "bg-zinc-900/70 text-zinc-500 border-zinc-800/80",
+  outdated: "bg-zinc-900/70 text-zinc-600 border-zinc-800/80",
   partial: "bg-amber-500/10 text-amber-300 border-amber-500/25",
   not_provided: "bg-neutral-900/70 text-neutral-500 border-neutral-800/80",
 };
@@ -71,7 +71,7 @@ export function StatusIndicator({
           aria-hidden="true"
           className={cn(
             "h-1.5 w-1.5 rounded-full",
-            status === "fresh" ? "bg-emerald-400" : "bg-sky-400"
+            status === "fresh" ? "bg-accent-brass" : "bg-accent-crimson"
           )}
         />
       )}

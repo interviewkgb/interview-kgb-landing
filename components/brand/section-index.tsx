@@ -11,24 +11,25 @@ export interface SectionIndexProps {
 
 /**
  * Editorial section index bar (e.g. "01 // THE PROBLEM") that establishes
- * section rhythm and hierarchy without repeating centered boilerplate.
+ * section rhythm and hierarchy. Index numerals use Dossier Brass Gold as
+ * authoritative classification metadata.
  */
 export function SectionIndex({
   index,
   label,
-  tone = "emerald",
+  tone = "brass",
   meta,
   className,
 }: SectionIndexProps) {
   const accentText: Record<IntelligenceTone, string> = {
-    emerald: "text-emerald-400",
-    crimson: "text-rose-400",
+    crimson: "text-accent-crimson-light",
+    brass: "text-accent-brass",
     neutral: "text-neutral-300",
   };
 
   const indexBox: Record<IntelligenceTone, string> = {
-    emerald: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
-    crimson: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+    crimson: "border-accent-crimson/30 bg-accent-crimson/10 text-accent-crimson-light",
+    brass: "border-accent-brass/25 bg-accent-brass/10 text-accent-brass",
     neutral: "border-neutral-800 bg-neutral-900 text-neutral-300",
   };
 

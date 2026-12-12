@@ -10,7 +10,7 @@ export function SunTzuQuoteSection() {
     >
       <GridBackground tone="neutral" size={64} withSpotlight />
 
-      {/* Subtle emerald-to-neutral horizon divider accent */}
+      {/* Subtle brass horizon divider accent */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neutral-700/60 to-transparent"
@@ -24,14 +24,14 @@ export function SunTzuQuoteSection() {
               Strategic Principle · Preparation
             </p>
 
-            <blockquote className="mt-6 border-l-2 border-emerald-500/60 pl-6 sm:pl-8">
+            <blockquote className="mt-6 border-l-2 border-accent-brass/60 pl-6 sm:pl-8">
               <p className="text-2xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.025em] leading-[1.22] text-neutral-100">
                 “If you know the enemy and know yourself, you need not fear the
                 result of a hundred battles.”
               </p>
             </blockquote>
 
-            <p className="mt-7 pl-6 sm:pl-8 font-mono text-sm font-semibold tracking-[0.14em] text-emerald-400 uppercase">
+            <p className="mt-7 pl-6 sm:pl-8 font-mono text-sm font-semibold tracking-[0.14em] text-accent-brass uppercase">
               — Sun Tzu
             </p>
           </div>
@@ -42,17 +42,17 @@ export function SunTzuQuoteSection() {
               {/* Soft ambient radial illumination behind portrait */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.09)_0%,rgba(255,211,106,0.04)_45%,transparent_72%)]"
+                className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(225,29,46,0.10)_0%,rgba(212,184,120,0.06)_45%,transparent_72%)]"
               />
 
-              <div className="relative overflow-hidden rounded-2xl border border-emerald-500/15 bg-black p-4 sm:p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+              <div className="relative overflow-hidden rounded-2xl border border-accent-brass/20 bg-black p-4 sm:p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-black">
                   <Image
                     src="/sun-tzu.png"
                     alt="Portrait of Sun Tzu"
                     width={506}
                     height={508}
-                    className="h-full w-full object-cover object-center scale-[1.06] saturate-[0.82] contrast-[1.04]"
+                    className="h-full w-full object-cover object-center scale-[1.06] sepia-[0.22] saturate-[0.75] contrast-[1.08]"
                   />
                   {/* Subtle edge vignette blending portrait into dark canvas */}
                   <div

@@ -7,8 +7,10 @@ export interface AgentMarkProps {
 }
 
 /**
- * Minimalist geometric noir intelligence agent emblem (fedora brim + shadowed
- * collar silhouette with subtle crimson lapel cue — zero political symbols).
+ * Minimalist geometric noir intelligence agent emblem — sharp crown, brim,
+ * collar and tie rendered as crisp vector silhouettes in currentColor so it
+ * inherits white in the wordmark and brass gold inside the investigation bar.
+ * Zero political symbols.
  */
 export function AgentMark({
   className,
@@ -19,7 +21,7 @@ export function AgentMark({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
       className={cn(
@@ -28,34 +30,23 @@ export function AgentMark({
         className
       )}
     >
-      {/* Fedora crown */}
       <path
-        d="M7.5 10.5L9 5.8C9.2 5.2 9.7 4.8 10.3 4.8H13.7C14.3 4.8 14.8 5.2 15 5.8L16.5 10.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        d="M11.6 3L16 4.6L20.4 3L21.9 8.5H10.1L11.6 3Z"
+        fill="currentColor"
       />
-      {/* Fedora brim in Brass Gold */}
       <path
-        d="M3.75 11.2C8.5 10.15 15.5 10.15 20.25 11.2"
-        stroke="#D4B878"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+        d="M8.5 10.4H23.5L25.5 12.6H6.5L8.5 10.4Z"
+        fill="currentColor"
       />
-      {/* Shadowed shoulders / upturned collar */}
       <path
-        d="M5.5 19.5C6.3 16 8.9 14.4 12 14.4C15.1 14.4 17.7 16 18.5 19.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        d="M10.6 14.2H21.4L20.6 17.1H17.2L16.6 15.2H15.4L14.8 17.1H11.4L10.6 14.2Z"
+        fill="currentColor"
       />
-      {/* Subtle Noir Crimson lapel / tie cue */}
       <path
-        d="M9.75 14.6L12 18.4L14.25 14.6"
-        stroke="#EF233C"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M7.4 15.2L16 22L24.6 15.2L22.6 22L27.8 23.8L28.8 29H3.2L4.2 23.8L9.4 22L7.4 15.2ZM16 23.2L17.1 25L16 27.6L14.9 25L16 23.2Z"
+        fill="currentColor"
       />
     </svg>
   );

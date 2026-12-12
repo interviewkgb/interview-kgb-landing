@@ -62,7 +62,7 @@ export function FAQSection() {
                       </span>
                       <svg
                         className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform ${
-                          expanded ? "rotate-180 text-emerald-400" : ""
+                          expanded ? "rotate-180 text-accent-brass" : ""
                         }`}
                         viewBox="0 0 24 24"
                         fill="none"

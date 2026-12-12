@@ -19,7 +19,7 @@ export function DossierSection() {
       id="the-dossier"
       className="relative overflow-x-clip border-b border-neutral-900 bg-[#030304] py-20 lg:py-28"
     >
-      <GridBackground tone="emerald" size={64} withSpotlight />
+      <GridBackground tone="crimson" size={64} withSpotlight />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
@@ -28,12 +28,12 @@ export function DossierSection() {
             <SectionIndex
               index="01"
               label="The Intelligence Dossier"
-              tone="emerald"
+              tone="brass"
               meta="Sample Briefing"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
               Your interview research.{" "}
-              <span className="text-emerald-400">
+              <span className="text-accent-crimson-light">
                 Organized into one briefing.
               </span>
             </h2>
@@ -50,7 +50,7 @@ export function DossierSection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                    className="h-1.5 w-1.5 rounded-full bg-accent-brass"
                   />
                   <span>{item}</span>
                 </li>
@@ -80,10 +80,10 @@ export function DossierSection() {
         </div>
 
         {/* Static inline conversion banner below the 2-column grid */}
-        <div className="mx-auto mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
+        <div className="mx-auto mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent-brass/20 bg-neutral-950/80 px-6 py-4">
           <p className="text-sm text-neutral-300">
             Want a briefing like this for your next target company?{" "}
-            <span className="font-mono text-xs text-emerald-400">
+            <span className="font-mono text-xs text-accent-brass">
               Free during beta · Limited to 50 early testers.
             </span>
           </p>

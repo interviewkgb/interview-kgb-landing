@@ -77,11 +77,11 @@ export function EarlyAccessForm({
     if (status === "success") {
       return (
         <div
-          className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200"
+          className="rounded-xl border border-accent-brass/35 bg-accent-brass/10 px-5 py-4 text-sm text-[#F5F5F4]"
           role="status"
           aria-live="polite"
         >
-          <p className="font-semibold text-emerald-300">
+          <p className="font-semibold text-accent-brass">
             You&apos;re on the Founding Beta list.
           </p>
           <p className="mt-1 text-xs text-neutral-300">
@@ -111,7 +111,7 @@ export function EarlyAccessForm({
                 "h-12 w-full rounded-lg border bg-black px-4 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:ring-1 disabled:opacity-60",
                 showValidationError
                   ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500"
-                  : "border-neutral-800 hover:border-neutral-700 focus:border-emerald-500 focus:ring-emerald-500"
+                  : "border-neutral-800 hover:border-neutral-700 focus:border-accent-crimson focus:ring-accent-crimson"
               )}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -121,7 +121,7 @@ export function EarlyAccessForm({
           </div>
           <Button
             type="submit"
-            variant="emerald"
+            variant="crimson"
             size="lg"
             className="h-12 shrink-0 px-6"
             disabled={status === "submitting"}
@@ -176,7 +176,7 @@ export function EarlyAccessForm({
             "h-11 w-full rounded-lg border bg-black px-3.5 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:ring-1 disabled:opacity-60",
             showValidationError
               ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500"
-              : "border-neutral-800 hover:border-neutral-700 focus:border-emerald-500 focus:ring-emerald-500"
+              : "border-neutral-800 hover:border-neutral-700 focus:border-accent-crimson focus:ring-accent-crimson"
           )}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -192,7 +192,7 @@ export function EarlyAccessForm({
 
       <Button
         type="submit"
-        variant="emerald"
+        variant="crimson"
         size="lg"
         className="w-full"
         disabled={status === "submitting"}
@@ -222,7 +222,7 @@ export function EarlyAccessForm({
 
       {status === "success" && (
         <div
-          className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300"
+          className="flex items-start gap-2 rounded-lg border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-2.5 text-xs text-accent-brass"
           role="status"
         >
           <span aria-hidden="true" className="font-bold">

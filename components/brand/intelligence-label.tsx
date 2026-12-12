@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type IntelligenceTone = "emerald" | "crimson" | "neutral";
+export type IntelligenceTone = "crimson" | "brass" | "neutral";
 
 export interface IntelligenceLabelProps {
   children: React.ReactNode;
@@ -11,27 +11,27 @@ export interface IntelligenceLabelProps {
 
 /**
  * Monospace intelligence kicker badge combining the Remotion kicker aesthetic
- * (sharedChaos.tsx / 6-interview-kgb.tsx) with rp-interviews-investigator's
- * restrained border and surface tokens.
+ * (sharedChaos.tsx / 6-interview-kgb.tsx) with the noir dossier palette:
+ * Noir Crimson for signal, Dossier Brass Gold for authoritative metadata.
  */
 export function IntelligenceLabel({
   children,
-  tone = "emerald",
+  tone = "brass",
   withDot = true,
   className,
 }: IntelligenceLabelProps) {
   const toneStyles: Record<IntelligenceTone, string> = {
-    emerald:
-      "border-emerald-500/25 bg-emerald-500/10 text-emerald-400",
     crimson:
-      "border-rose-500/30 bg-rose-500/10 text-rose-400",
+      "border-accent-crimson/30 bg-accent-crimson/10 text-accent-crimson-light",
+    brass:
+      "border-accent-brass/25 bg-accent-brass/10 text-accent-brass",
     neutral:
       "border-neutral-800 bg-neutral-900/70 text-neutral-300",
   };
 
   const dotStyles: Record<IntelligenceTone, string> = {
-    emerald: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]",
-    crimson: "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.75)]",
+    crimson: "bg-accent-crimson shadow-[0_0_8px_rgba(225,29,46,0.75)]",
+    brass: "bg-accent-brass shadow-[0_0_8px_rgba(212,184,120,0.6)]",
     neutral: "bg-neutral-400",
   };
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AgentMark } from "@/components/brand/agent-mark";
 import { NAVIGATION, PRIMARY_CTA } from "@/data/navigation";
 
 export function SiteHeader() {
@@ -30,14 +31,11 @@ export function SiteHeader() {
             className="flex items-center gap-2.5 text-white"
             title="Interview KGB"
           >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]"
-            />
+            <AgentMark size={20} className="text-white" />
             <span className="text-base font-semibold tracking-tight">
-              Interview<span className="text-emerald-400">KGB</span>
+              Interview<span className="text-accent-crimson">KGB</span>
             </span>
-            <span className="hidden sm:inline-flex items-center rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-300">
+            <span className="hidden sm:inline-flex items-center rounded border border-accent-brass/25 bg-accent-brass/10 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent-brass">
               Beta
             </span>
           </Link>
@@ -52,8 +50,8 @@ export function SiteHeader() {
                 href={item.href}
                 className={
                   item.highlight
-                    ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.2)] transition-all hover:border-emerald-400/70 hover:bg-emerald-500/20 hover:text-emerald-200"
-                    : "text-neutral-400 transition-colors hover:text-white focus-visible:text-emerald-400"
+                    ? "inline-flex items-center gap-1.5 rounded-full border border-accent-brass/35 bg-accent-brass/[0.07] px-3 py-1 text-xs font-semibold text-accent-brass transition-all hover:border-accent-brass/60 hover:bg-accent-brass/15 hover:text-[#EAD5A6]"
+                    : "text-neutral-400 transition-colors hover:text-white focus-visible:text-white"
                 }
                 onClick={(e) => handleAnchorClick(e, item.href)}
               >
@@ -61,11 +59,11 @@ export function SiteHeader() {
                   <span className="relative inline-flex h-1.5 w-1.5 shrink-0">
                     <span
                       aria-hidden="true"
-                      className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none"
+                      className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-brass opacity-60 motion-reduce:animate-none"
                     />
                     <span
                       aria-hidden="true"
-                      className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"
+                      className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-brass"
                     />
                   </span>
                 )}
@@ -119,7 +117,7 @@ export function SiteHeader() {
                 href={item.href}
                 className={
                   item.highlight
-                    ? "flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15 hover:text-emerald-200"
+                    ? "flex items-center gap-2 rounded-lg border border-accent-brass/30 bg-accent-brass/[0.07] px-3 py-2.5 text-sm font-semibold text-accent-brass transition-colors hover:border-accent-brass/55 hover:bg-accent-brass/15"
                     : "block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors"
                 }
                 onClick={(e) => handleAnchorClick(e, item.href)}
@@ -127,7 +125,7 @@ export function SiteHeader() {
                 {item.highlight && (
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"
+                    className="h-1.5 w-1.5 rounded-full bg-accent-brass shadow-[0_0_8px_rgba(212,184,120,0.6)]"
                   />
                 )}
                 <span>{item.label}</span>

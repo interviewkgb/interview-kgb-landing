@@ -8,7 +8,7 @@ import { GROUNDING_LABELS, type Grounding } from "@/data/dossier";
  */
 export const GROUNDING_BADGE_STYLES: Record<Grounding, string> = {
   direct_evidence:
-    "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+    "bg-accent-brass/10 text-accent-brass border border-accent-brass/25",
   inferred:
     "bg-neutral-900/80 text-neutral-400 border border-neutral-800",
   general_knowledge:

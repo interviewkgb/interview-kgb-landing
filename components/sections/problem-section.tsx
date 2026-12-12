@@ -42,7 +42,7 @@ export function ProblemSection() {
             </p>
           </div>
 
-          <div className="mx-auto mt-8 max-w-2xl rounded-xl border border-rose-500/25 bg-neutral-950/85 p-5 sm:p-6">
+          <div className="mx-auto mt-8 max-w-2xl rounded-xl border border-accent-crimson/25 bg-neutral-950/85 p-5 sm:p-6">
             <p className="text-base sm:text-lg font-semibold text-white leading-snug">
               The problem isn&apos;t your engineering skill. It&apos;s
               preparing without real intelligence on the company interviewing

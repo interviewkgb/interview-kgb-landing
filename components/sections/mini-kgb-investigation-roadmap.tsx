@@ -378,7 +378,7 @@ function MiniVisual({ type }: { type: StepVisual }) {
               "published_at",
               "extracted_topics[]",
             ].map((field) => (
-              <span key={field} className="mk-chip mk-chip--emerald">
+              <span key={field} className="mk-chip mk-chip--brass">
                 {field}
               </span>
             ))}
@@ -393,7 +393,7 @@ function MiniVisual({ type }: { type: StepVisual }) {
           <div className="mk-chip-grid">
             <span className="mk-chip">Deduplicate records</span>
             <span className="mk-chip">Drop stale threads</span>
-            <span className="mk-chip mk-chip--emerald">
+            <span className="mk-chip mk-chip--brass">
               Standardize stack &amp; skills
             </span>
           </div>
@@ -715,7 +715,7 @@ export function MiniKgbInvestigationRoadmap() {
             <SectionIndex
               index="03"
               label="The Investigation"
-              tone="emerald"
+              tone="brass"
               meta="Manual Research"
             />
           </div>

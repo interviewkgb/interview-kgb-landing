@@ -4,14 +4,14 @@ import { cn } from "@/lib/utils";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "emerald" | "ghost" | "outline";
+  variant?: "primary" | "crimson" | "ghost" | "outline";
   size?: "sm" | "md" | "lg";
 }
 
 /**
  * Shared button aligned with rp-interviews-investigator/frontend:
  * - primary: high-contrast white button (`bg-white text-black hover:bg-neutral-200`)
- * - emerald: emerald conversion button (`bg-emerald-500 text-neutral-950`)
+ * - crimson: noir conversion button (`bg-accent-crimson text-white`)
  * - outline: neutral-800 product control (`border-neutral-800 bg-neutral-900/50`)
  * - ghost: minimal hover state
  */
@@ -23,13 +23,13 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent-emerald focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45";
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent-crimson-light focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45";
 
   const variants = {
     primary:
       "bg-white text-black hover:bg-neutral-200 shadow-sm",
-    emerald:
-      "bg-accent-emerald text-neutral-950 hover:bg-accent-emerald-light shadow-[0_0_24px_rgba(16,185,129,0.22)]",
+    crimson:
+      "bg-accent-crimson text-white hover:bg-accent-crimson-light shadow-[0_0_24px_rgba(225,29,46,0.28)]",
     ghost:
       "bg-transparent text-neutral-300 hover:bg-neutral-900 hover:text-white border border-transparent",
     outline:

@@ -88,7 +88,7 @@ export function PromoVideoPlaceholder({
       >
         {/* Main 16:9 preview viewport */}
         <div className="relative aspect-video w-full overflow-hidden bg-[#050507]">
-          {/* Architectural grid & split crimson-to-emerald ambient lighting */}
+          {/* Architectural grid & split crimson-to-brass ambient lighting */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -100,7 +100,7 @@ export function PromoVideoPlaceholder({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_55%_at_20%_50%,rgba(244,63,94,0.14)_0%,transparent_70%),radial-gradient(ellipse_52%_60%_at_80%_50%,rgba(16,185,129,0.16)_0%,transparent_72%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_55%_at_20%_50%,rgba(225,29,46,0.15)_0%,transparent_70%),radial-gradient(ellipse_52%_60%_at_80%_50%,rgba(212,184,120,0.13)_0%,transparent_72%)]"
           />
 
           {/* Background visual story silhouette: Left (Chaos tabs) -> Right (Structured Dossier) */}
@@ -114,10 +114,10 @@ export function PromoVideoPlaceholder({
                 "linear-gradient(90deg, #000 0%, #000 26%, rgba(0,0,0,0.15) 42%, rgba(0,0,0,0.15) 58%, #000 74%, #000 100%)",
             }}
           >
-            {/* Left side: scattered crimson-accented browser cards */}
+            {/* Left side: scattered, lifeless zinc browser cards */}
             <div className="col-span-4 space-y-2.5">
-              <div className="rounded-lg border border-rose-500/30 bg-neutral-950/90 p-2.5 -rotate-2">
-                <div className="flex items-center justify-between font-mono text-[9px] text-rose-400">
+              <div className="rounded-lg border border-zinc-700/60 bg-neutral-950/90 p-2.5 -rotate-2">
+                <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400">
                   <span className="truncate">r/cscareerquestions</span>
                   <span className="shrink-0">+41 tabs</span>
                 </div>
@@ -125,8 +125,8 @@ export function PromoVideoPlaceholder({
                   Conflicting loop reports
                 </p>
               </div>
-              <div className="ml-3 rounded-lg border border-rose-500/25 bg-neutral-950/90 p-2.5 rotate-1">
-                <div className="flex items-center justify-between font-mono text-[9px] text-rose-300">
+              <div className="ml-3 rounded-lg border border-zinc-700/50 bg-neutral-950/90 p-2.5 rotate-1">
+                <div className="flex items-center justify-between font-mono text-[9px] text-zinc-500">
                   <span>archive-2021.html</span>
                   <span>OUTDATED</span>
                 </div>
@@ -138,15 +138,15 @@ export function PromoVideoPlaceholder({
 
             {/* Center connecting trace */}
             <div className="col-span-4 flex items-center justify-center">
-              <div className="h-px w-full bg-gradient-to-r from-rose-500/40 via-neutral-700 to-emerald-400/60" />
+              <div className="h-px w-full bg-gradient-to-r from-zinc-600/50 via-neutral-700 to-accent-crimson/60" />
             </div>
 
-            {/* Right side: structured emerald intelligence dossier */}
+            {/* Right side: structured noir intelligence dossier */}
             <div className="col-span-4">
-              <div className="rounded-xl border border-emerald-500/30 bg-neutral-950/95 p-2.5 shadow-[0_0_30px_rgba(16,185,129,0.12)]">
+              <div className="rounded-xl border border-accent-crimson/30 bg-neutral-950/95 p-2.5 shadow-[0_0_30px_rgba(225,29,46,0.14)]">
                 <div className="flex items-center justify-between gap-1 font-mono text-[9px]">
-                  <span className="text-emerald-400">DOSSIER · READY</span>
-                  <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-1.5 py-0.5 text-emerald-300">
+                  <span className="text-accent-brass">DOSSIER · READY</span>
+                  <span className="rounded-full border border-accent-brass/25 bg-accent-brass/10 px-1.5 py-0.5 text-accent-brass">
                     Ranked
                   </span>
                 </div>
@@ -178,10 +178,10 @@ export function PromoVideoPlaceholder({
               type="button"
               onClick={() => setIsVideoOpen(true)}
               aria-label="Play product walkthrough video"
-              className="group flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-emerald-400/45 bg-black/85 shadow-[0_0_40px_rgba(16,185,129,0.28)] transition-all duration-300 hover:scale-105 hover:border-emerald-400/75 hover:shadow-[0_0_52px_rgba(16,185,129,0.42)] cursor-pointer"
+              className="group flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-accent-crimson/50 bg-black/85 shadow-[0_0_40px_rgba(225,29,46,0.3)] transition-all duration-300 hover:scale-105 hover:border-accent-crimson-light/75 hover:shadow-[0_0_52px_rgba(225,29,46,0.44)] cursor-pointer"
             >
               <svg
-                className="h-5 w-5 sm:h-6 sm:w-6 translate-x-0.5 text-emerald-400 transition-transform duration-300 group-hover:scale-110"
+                className="h-5 w-5 sm:h-6 sm:w-6 translate-x-0.5 text-accent-brass transition-transform duration-300 group-hover:scale-110"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -191,7 +191,7 @@ export function PromoVideoPlaceholder({
             </button>
 
             <div className="mt-3 sm:mt-4 rounded-xl border border-neutral-800/90 bg-black/85 px-3.5 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xs max-w-[340px]">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-400">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-brass">
                 Product Walkthrough · Pre-Launch Preview
               </p>
               <p className="mt-1 text-[11px] sm:text-xs text-neutral-300 leading-snug">
@@ -201,7 +201,7 @@ export function PromoVideoPlaceholder({
               <Link
                 href="#sample-dossier"
                 onClick={handlePreviewDossierClick}
-                className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-emerald-300"
+                className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-accent-brass"
               >
                 Try the interactive demo above ↑
               </Link>
@@ -242,7 +242,7 @@ export function PromoVideoPlaceholder({
               }}
             />
             <div className="relative max-w-md rounded-xl border border-neutral-800 bg-black/90 p-6">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-brass">
                 Product Walkthrough · Pre-Launch Preview
               </p>
               <p className="mt-2.5 text-sm sm:text-base text-neutral-200 leading-relaxed">

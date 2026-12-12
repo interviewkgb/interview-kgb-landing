@@ -17,7 +17,7 @@ export function DossierFinding({ question }: DossierFindingProps) {
     <li className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-3.5 sm:p-4 transition-colors hover:border-neutral-700/80">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs sm:text-sm font-semibold text-emerald-400">
+          <span className="font-mono text-xs sm:text-sm font-semibold text-accent-brass">
             {rankLabel}
           </span>
           <span className="text-xs sm:text-sm font-semibold text-white">
@@ -26,7 +26,7 @@ export function DossierFinding({ question }: DossierFindingProps) {
           <span
             className={
               isHighPriority
-                ? "inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300"
+                ? "inline-flex items-center rounded-full border border-accent-crimson/30 bg-accent-crimson/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-crimson-light"
                 : "inline-flex items-center rounded-full border border-neutral-800 bg-neutral-900/80 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-neutral-400"
             }
           >

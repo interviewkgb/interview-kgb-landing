@@ -52,11 +52,11 @@ export function TestimonialVideo({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,185,129,0.10)_0%,transparent_70%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(225,29,46,0.10)_0%,transparent_70%)]"
           />
 
           {indexLabel && (
-            <div className="absolute top-3 left-3 rounded border border-neutral-800 bg-black/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+            <div className="absolute top-3 left-3 rounded border border-neutral-800 bg-black/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-brass">
               {indexLabel}
             </div>
           )}
@@ -113,7 +113,7 @@ export function TestimonialCard({
           />
         ) : (
           <div className="mb-4 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span className="inline-flex items-center rounded-full border border-accent-brass/25 bg-accent-brass/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-brass">
               Rockstar Programmer Mentoring Client
             </span>
           </div>
@@ -136,7 +136,7 @@ export function TestimonialCard({
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded border border-neutral-800 bg-neutral-900/70 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+            className="shrink-0 rounded border border-neutral-800 bg-neutral-900/70 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300 transition-colors hover:border-accent-brass/40 hover:text-accent-brass"
           >
             LinkedIn ↗
           </a>

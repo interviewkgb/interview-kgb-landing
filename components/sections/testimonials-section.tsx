@@ -15,12 +15,12 @@ export function TestimonialsSection() {
             <SectionIndex
               index="06"
               label="The Experience Behind the Method"
-              tone="emerald"
+              tone="brass"
               meta="Built From Real Coaching"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
               Years of helping engineers prepare for{" "}
-              <span className="text-emerald-400">the interview game.</span>
+              <span className="text-accent-crimson-light">the interview game.</span>
             </h2>
           </div>
           <div className="lg:col-span-5">

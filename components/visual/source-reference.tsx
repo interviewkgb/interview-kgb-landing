@@ -57,7 +57,7 @@ export function SourceReference({
                 <span
                   className={cn(
                     "text-[10px] font-semibold",
-                    isUnverified ? "text-amber-300" : "text-emerald-400"
+                    isUnverified ? "text-amber-300" : "text-accent-brass"
                   )}
                 >
                   [{source.citeIndex}]
@@ -123,7 +123,7 @@ export function SourceReference({
             .map((source, idx) => (
               <div
                 key={`${source.domain}-excerpt-${idx}`}
-                className="border-l-2 border-emerald-500/40 pl-2.5 py-0.5"
+                className="border-l-2 border-accent-brass/40 pl-2.5 py-0.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {source.url ? (
@@ -131,7 +131,7 @@ export function SourceReference({
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-neutral-200 hover:text-emerald-300 transition-colors"
+                      className="font-semibold text-neutral-200 hover:text-accent-brass transition-colors"
                     >
                       {source.citeIndex !== undefined
                         ? `[${source.citeIndex}] `

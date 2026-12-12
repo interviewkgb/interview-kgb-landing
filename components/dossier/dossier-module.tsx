@@ -17,7 +17,7 @@ export function DossierModule({ module }: DossierModuleProps) {
     <article
       className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
         isCritical
-          ? "border-[#C83243]/45 bg-[#15080B]/90 hover:border-[#C83243]/65"
+          ? "border-[#E11D2E]/45 bg-[#15080B]/90 hover:border-[#E11D2E]/65"
           : "border-neutral-800/80 bg-neutral-950/70 hover:border-neutral-700/80"
       }`}
     >
@@ -27,8 +27,8 @@ export function DossierModule({ module }: DossierModuleProps) {
             <span
               className={`inline-flex h-5 items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-semibold ${
                 isCritical
-                  ? "border-[#C83243]/45 bg-[#C83243]/15 text-[#F48B96]"
-                  : "border-neutral-800 bg-neutral-900 text-emerald-400"
+                  ? "border-[#E11D2E]/45 bg-[#E11D2E]/15 text-[#D4B878]"
+                  : "border-neutral-800 bg-neutral-900 text-accent-brass"
               }`}
             >
               {module.number}
@@ -53,7 +53,7 @@ export function DossierModule({ module }: DossierModuleProps) {
         {module.prepValue && (
           <p
             className={`mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${
-              isCritical ? "text-[#F48B96]" : "text-emerald-400/90"
+              isCritical ? "text-[#D4B878]" : "text-accent-brass/90"
             }`}
           >
             {module.prepValue}

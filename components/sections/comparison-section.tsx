@@ -36,12 +36,12 @@ export function ComparisonSection() {
           <SectionIndex
             index="02"
             label="Generic AI vs. Interview KGB"
-            tone="emerald"
+            tone="brass"
             meta="Why Specific Research Wins"
           />
           <h2 className="heading-section mt-5 font-bold text-white">
             ChatGPT gives you random questions.{" "}
-            <span className="text-emerald-400">
+            <span className="text-accent-crimson-light">
               Interview KGB gives you evidence-based predictions with sources.
             </span>
           </h2>
@@ -54,29 +54,29 @@ export function ComparisonSection() {
 
         {/* Side-by-side architectural contrast */}
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {/* Generic AI column */}
-          <div className="overflow-hidden rounded-2xl border border-neutral-800/90 bg-[#070709]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/80 bg-rose-500/[0.04] px-6 py-4">
+          {/* Generic AI column — cold, lifeless slate (never brand red) */}
+          <div className="overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/40">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 bg-zinc-900/40 px-6 py-4">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-300">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
                   Generic AI
                 </p>
-                <p className="mt-0.5 text-xs text-neutral-500">
+                <p className="mt-0.5 text-xs text-zinc-600">
                   Plausible suggestions without company-specific evidence
                 </p>
               </div>
               <StatusIndicator status="conflict" label="ungrounded" />
             </div>
 
-            <ul className="divide-y divide-neutral-800/70 px-6">
+            <ul className="divide-y divide-zinc-800/70 px-6">
               {COMPARISON_ROWS.map((row) => (
                 <li
                   key={`generic-${row.index}`}
-                  className="flex items-center gap-3.5 py-4 text-sm text-neutral-400"
+                  className="flex items-center gap-3.5 py-4 text-sm text-zinc-500"
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-rose-500/25 bg-rose-500/10 font-mono text-xs text-rose-400"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-zinc-700/70 bg-zinc-800/50 font-mono text-xs text-zinc-500"
                   >
                     ✕
                   </span>
@@ -86,15 +86,15 @@ export function ComparisonSection() {
             </ul>
           </div>
 
-          {/* Interview KGB column */}
-          <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-neutral-950/90 shadow-[0_0_50px_rgba(16,185,129,0.07)]">
+          {/* Interview KGB column — elevated obsidian, crimson specular edge, brass verification */}
+          <div className="relative overflow-hidden rounded-2xl border border-accent-crimson/35 bg-[#0A0B0D] shadow-[0_0_50px_rgba(225,29,46,0.08)]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-crimson/60 to-transparent"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 bg-emerald-500/[0.05] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-accent-crimson/20 bg-accent-crimson/[0.05] px-6 py-4">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-400">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white">
                   Interview KGB
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-400">
@@ -112,7 +112,7 @@ export function ComparisonSection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs text-emerald-400"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-accent-brass/30 bg-accent-brass/10 font-mono text-xs text-accent-brass"
                   >
                     ✓
                   </span>

@@ -36,7 +36,7 @@ function ChallengeThemeIcon({ index }: { index: number }) {
     strokeWidth: 1.75,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
-    className: "h-3.5 w-3.5 shrink-0 text-[#F48B96]",
+    className: "h-3.5 w-3.5 shrink-0 text-[#D4B878]",
     "aria-hidden": true,
   };
 
@@ -111,7 +111,7 @@ export function DossierPreview({
               <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-400">
                 Executive Summary
               </h2>
-              <span className="font-mono text-[11px] text-emerald-400">
+              <span className="font-mono text-[11px] text-accent-brass">
                 {dataset.modules.length} briefing sections · Evidence-backed
               </span>
             </div>
@@ -134,17 +134,17 @@ export function DossierPreview({
           </div>
 
           {/* Featured Public Interview Challenge Discovery */}
-          <div className="overflow-hidden rounded-xl border border-[#C83243]/45 bg-[linear-gradient(155deg,rgba(36,10,16,0.92),rgba(13,7,9,0.96))] p-4 sm:p-5 shadow-[0_0_40px_rgba(200,50,67,0.16)]">
+          <div className="overflow-hidden rounded-xl border border-[#E11D2E]/45 bg-[linear-gradient(155deg,rgba(36,10,16,0.92),rgba(13,7,9,0.96))] p-4 sm:p-5 shadow-[0_0_40px_rgba(225,29,46,0.18)]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="relative inline-flex h-2.5 w-2.5 shrink-0">
                   <span
                     aria-hidden="true"
-                    className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C83243] opacity-75 motion-reduce:animate-none"
+                    className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E11D2E] opacity-75 motion-reduce:animate-none"
                   />
                   <span
                     aria-hidden="true"
-                    className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#C83243] shadow-[0_0_10px_rgba(200,50,67,0.85)]"
+                    className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E11D2E] shadow-[0_0_10px_rgba(225,29,46,0.85)]"
                   />
                 </span>
                 <h3 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white">
@@ -152,7 +152,7 @@ export function DossierPreview({
                 </h3>
               </div>
 
-              <span className="shrink-0 rounded-full border border-[#C83243]/55 bg-[#C83243]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#F48B96]">
+              <span className="shrink-0 rounded-full border border-[#E11D2E]/55 bg-[#E11D2E]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#D4B878]">
                 CRITICAL SIGNAL
               </span>
             </div>
@@ -163,15 +163,15 @@ export function DossierPreview({
 
             <div className="mt-4 grid gap-3 sm:grid-cols-12">
               {/* Central Public Repository Card */}
-              <div className="sm:col-span-7 rounded-xl border border-[#C83243]/30 bg-black/55 p-3.5 sm:p-4">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F48B96]">
+              <div className="sm:col-span-7 rounded-xl border border-[#E11D2E]/30 bg-black/55 p-3.5 sm:p-4">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4B878]">
                   PUBLIC CHALLENGE REPOSITORY
                 </p>
                 <a
                   href={challengeDiscovery.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm sm:text-base font-bold text-white underline decoration-[#C83243]/60 underline-offset-4 transition-colors hover:text-[#F48B96]"
+                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm sm:text-base font-bold text-white underline decoration-[#E11D2E]/60 underline-offset-4 transition-colors hover:text-[#D4B878]"
                 >
                   <span>{challengeDiscovery.repoName}</span>
                   <span aria-hidden="true" className="text-xs">
@@ -192,7 +192,7 @@ export function DossierPreview({
                   href={challengeDiscovery.ownerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-white transition-colors hover:text-emerald-300"
+                  className="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-white transition-colors hover:text-accent-brass"
                 >
                   <span>{challengeDiscovery.ownerName}</span>
                   <span
@@ -217,7 +217,7 @@ export function DossierPreview({
                 {challengeDiscovery.challengeAreas.map((area, idx) => (
                   <li
                     key={area}
-                    className="flex items-center gap-2 rounded-lg border border-[#C83243]/25 bg-black/55 px-3 py-2 font-mono text-[11px] text-neutral-100"
+                    className="flex items-center gap-2 rounded-lg border border-[#E11D2E]/25 bg-black/55 px-3 py-2 font-mono text-[11px] text-neutral-100"
                   >
                     <ChallengeThemeIcon index={idx} />
                     <span>
@@ -229,7 +229,7 @@ export function DossierPreview({
             </div>
 
             {/* Merged Analyst Note & Coaching Tip Footer Strip */}
-            <p className="mt-4 border-t border-[#C83243]/25 pt-3 text-xs leading-relaxed text-neutral-300">
+            <p className="mt-4 border-t border-[#E11D2E]/25 pt-3 text-xs leading-relaxed text-neutral-300">
               <strong className="font-semibold text-white">Analyst note:</strong>{" "}
               Confirmed public repository owned by a Zephyr Cloud Platform
               Engineer (
@@ -237,7 +237,7 @@ export function DossierPreview({
                 href={challengeDiscovery.ownerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[#F48B96] underline decoration-[#C83243]/50 underline-offset-2 hover:text-white transition-colors"
+                className="font-mono text-[#D4B878] underline decoration-[#E11D2E]/50 underline-offset-2 hover:text-white transition-colors"
               >
                 ryok90
               </a>
@@ -335,7 +335,7 @@ export function DossierPreview({
                 aria-expanded={showAllQuestions}
                 className="mt-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-800/80 bg-neutral-950/60 px-4 py-3 text-left transition-colors hover:border-neutral-700 hover:bg-neutral-900/60 cursor-pointer"
               >
-                <span className="text-xs sm:text-sm font-medium text-emerald-400">
+                <span className="text-xs sm:text-sm font-medium text-accent-brass">
                   {showAllQuestions
                     ? "Collapse to Top 3 questions ▴"
                     : `Show remaining ${dataset.questions.length - 3} Top-10 questions ▾`}
@@ -381,7 +381,7 @@ export function DossierPreview({
         {showSources && (
           <div className="border-t border-neutral-800/80 pt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-brass">
                 Source-Linked Evidence · Citations [1]–[{dataset.sources.length}]
               </h3>
               <span className="font-mono text-[11px] text-neutral-500">
@@ -404,7 +404,7 @@ export function DossierPreview({
                       className={`inline-flex h-5 shrink-0 items-center justify-center rounded border px-1.5 font-mono text-[10px] font-semibold ${
                         isExcluded
                           ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                          : "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+                          : "border-accent-brass/25 bg-accent-brass/10 text-accent-brass"
                       }`}
                     >
                       [{src.citeIndex}]

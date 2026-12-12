@@ -74,7 +74,7 @@ export function VideoModal({
           <div className="flex items-center gap-2.5 font-mono text-[11px]">
             <span
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+              className="h-2 w-2 rounded-full bg-accent-brass shadow-[0_0_8px_rgba(212,184,120,0.65)]"
             />
             <span className="font-semibold uppercase tracking-[0.16em] text-neutral-200">
               {title}

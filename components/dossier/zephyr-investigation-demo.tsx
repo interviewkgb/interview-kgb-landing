@@ -5,6 +5,7 @@ import {
   ZEPHYR_DOSSIER_DATASET,
   ZEPHYR_RESEARCH_FINDINGS,
 } from "@/data/dossier";
+import { AgentMark } from "@/components/brand/agent-mark";
 import { DossierFrame } from "@/components/visual/dossier-frame";
 import { DossierPreview } from "./dossier-preview";
 import { EcgInvestigationMonitor } from "./ecg-investigation-monitor";
@@ -71,17 +72,18 @@ export function ZephyrInvestigationDemo() {
     <DossierFrame
       className={
         isIdle
-          ? "border-emerald-500/40 bg-[#070c0f]/95 animate-demo-aura"
+          ? "border-accent-crimson/40 bg-[#0A0708]/95 animate-demo-aura"
           : undefined
       }
-      topHighlightClassName={isIdle ? "via-emerald-400/75" : undefined}
+      topHighlightClassName={isIdle ? "via-accent-crimson-light/75" : undefined}
     >
       {/* Top Cockpit Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 px-5 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+          <AgentMark
+            size={16}
+            className="text-accent-brass"
+            active={!isIdle}
           />
           <span className="text-sm font-semibold tracking-tight text-white">
             InterviewKGB
@@ -95,7 +97,7 @@ export function ZephyrInvestigationDemo() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+          <span className="inline-flex items-center rounded-full border border-accent-brass/30 bg-accent-brass/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-brass">
             Preconfigured Demo
           </span>
           <span className="inline-flex items-center rounded-md border border-neutral-800 bg-neutral-900 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
