@@ -74,11 +74,11 @@ export function DossierSection() {
           </div>
         </div>
 
-        <div className="mt-12 lg:mt-14">
+        <div className="mx-auto mt-10 max-w-5xl px-1 sm:px-4 lg:px-6">
           <DossierPreview />
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
+        <div className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
           <p className="text-sm text-neutral-300">
             Want a briefing like this for your next target company?{" "}
             <span className="font-mono text-xs text-emerald-400">

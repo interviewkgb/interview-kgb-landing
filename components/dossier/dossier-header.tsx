@@ -7,7 +7,7 @@ export function DossierHeader() {
   return (
     <div className="border-b border-neutral-800/90 bg-neutral-950/90">
       {/* Top Briefing Chrome Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800/80 px-4 py-3.5 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 px-5 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
@@ -37,8 +37,8 @@ export function DossierHeader() {
       </div>
 
       {/* Target Role Bar */}
-      <div className="px-4 py-4 sm:px-7">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-800/80 bg-black/70 px-4 py-3 text-xs">
+      <div className="px-5 py-3 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-neutral-800/80 bg-black/70 px-3.5 py-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
               Target Role:

@@ -33,19 +33,19 @@ export function DossierPreview() {
     <DossierFrame>
       <DossierHeader />
 
-      <div className="space-y-8 p-4 sm:p-7">
+      <div className="space-y-5 px-5 py-5 sm:px-8 sm:py-6">
         {/* Executive Summary Card + Segmented View Switcher */}
-        <div className="space-y-5">
-          <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5">
+        <div className="space-y-4">
+          <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-3.5 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-neutral-400">
+              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-400">
                 Executive Summary
               </h3>
               <span className="font-mono text-[11px] text-emerald-400">
                 5 briefing sections · Evidence-backed
               </span>
             </div>
-            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-neutral-100">
+            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-200">
               {DOSSIER_SAMPLE_META.summary}
             </p>
           </div>
@@ -68,7 +68,7 @@ export function DossierPreview() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                       selected
                         ? "bg-white text-black font-semibold"
                         : "text-neutral-400 hover:text-neutral-200"
@@ -104,9 +104,9 @@ export function DossierPreview() {
         {/* Example Question Ranking */}
         {showQuestions && (
           <div>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-sm sm:text-base font-semibold text-white">
                   Example Question Ranking
                 </h3>
                 <p className="mt-0.5 text-xs text-neutral-400">
@@ -115,17 +115,17 @@ export function DossierPreview() {
               </div>
               <div
                 aria-hidden="true"
-                className="flex items-center gap-1 rounded-lg border border-neutral-800 bg-black p-1 text-xs"
+                className="flex items-center gap-1 rounded-lg border border-neutral-800 bg-black p-1 text-[11px]"
               >
-                <span className="rounded-md bg-white px-2.5 py-1 font-semibold text-black">
+                <span className="rounded-md bg-white px-2 py-0.5 font-semibold text-black">
                   Sample Top 3
                 </span>
-                <span className="px-2.5 py-1 text-neutral-500">Top 10</span>
-                <span className="px-2.5 py-1 text-neutral-500">Top 20</span>
+                <span className="px-2 py-0.5 text-neutral-500">Top 10</span>
+                <span className="px-2 py-0.5 text-neutral-500">Top 20</span>
               </div>
             </div>
 
-            <ol className="space-y-3">
+            <ol className="space-y-2.5">
               {DOSSIER_SAMPLE_QUESTIONS.map((question) => (
                 <DossierFinding key={question.rank} question={question} />
               ))}
@@ -169,8 +169,8 @@ export function DossierPreview() {
       </div>
 
       {/* Illustrative Score & Grounding Disclosure */}
-      <div className="border-t border-neutral-800/80 bg-black/80 px-4 py-4 sm:px-7">
-        <p className="font-mono text-xs text-neutral-400 leading-relaxed">
+      <div className="border-t border-neutral-800/80 bg-black/80 px-5 py-3 sm:px-8">
+        <p className="font-mono text-[11px] text-neutral-400 leading-relaxed">
           {DOSSIER_SCORE_DISCLOSURE}
         </p>
       </div>
