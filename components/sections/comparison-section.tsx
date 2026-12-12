@@ -34,7 +34,7 @@ export function ComparisonSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <SectionIndex
-            index="04"
+            index="02"
             label="Generic AI vs. Interview KGB"
             tone="emerald"
             meta="Why Specific Research Wins"

@@ -16,7 +16,7 @@ export function ProblemSection() {
           {/* Editorial Problem Narrative */}
           <div className="lg:col-span-5">
             <SectionIndex
-              index="02"
+              index="03"
               label="The Problem"
               tone="crimson"
               meta="Preparation Blind Spots"

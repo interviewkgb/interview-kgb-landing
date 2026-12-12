@@ -58,7 +58,7 @@ export function WorkflowSection() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionIndex
-              index="03"
+              index="04"
               label="How It Works"
               tone="emerald"
               meta="Automated Investigation"
