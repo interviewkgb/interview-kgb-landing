@@ -3,40 +3,46 @@ import { StatusIndicator } from "@/components/brand/status-indicator";
 import { InvestigationConnector } from "@/components/visual/investigation-connector";
 import { Reveal } from "@/components/ui/reveal";
 
+const MECHANISM_INPUTS = [
+  "Company & Team Context",
+  "Candidate Experiences",
+  "Role Requirements",
+];
+
 const STEPS = [
   {
     number: "01",
-    title: "Candidate Experiences",
+    title: "Candidate Experience Signals",
     tag: "Step 01",
     status: "completed" as const,
     statusLabel: "reports indexed",
     heading: "Learn from people who already went through the process.",
     description:
-      "We investigate publicly available Glassdoor reviews, Reddit discussions and other candidate-reported interview accounts to identify reported questions, interview stages and recurring technical topics.",
+      "Surfaces candidate-reported interview stages, recurring technical topics, and documented questions where publicly available.",
     accent: "neutral" as const,
   },
   {
     number: "02",
-    title: "Engineering Team Intelligence",
+    title: "Company & Engineering Context",
     tag: "Step 02",
     status: "running" as const,
-    statusLabel: "analyzing footprint",
-    heading: "Investigate the people behind the interview.",
+    statusLabel: "analyzing context",
+    heading: "Understand what the team actually builds and values.",
     description:
-      "We analyze publicly available professional profiles, engineering repositories, technical publications and talks to understand the hiring team's technical environment and priorities.",
+      "Analyzes public engineering signals, technical priorities, and hiring-team context alongside your target role requirements.",
     accent: "emerald-active" as const,
   },
   {
     number: "03",
-    title: "Role-Specific Question Ranking",
+    title: "Evidence-Backed Ranking",
     tag: "Step 03",
     status: "fresh" as const,
     statusLabel: "ranked output",
-    heading: "Connect the evidence. Rank what deserves your attention.",
+    heading: "Focus your prep time where it counts.",
     description:
-      "We combine candidate experiences, engineering signals and the job description to identify relevant topics and formulate targeted interview questions.",
+      "Machine-learning analysis connects the evidence to rank relevant interview questions and technical preparation priorities.",
     footnote:
-      "Every finding makes clear what is documented, what is inferred and which sources support it.",
+      "Every finding clearly distinguishes documented facts from research-based inferences.",
     accent: "emerald" as const,
   },
 ];
@@ -48,32 +54,86 @@ export function WorkflowSection() {
       className="relative border-b border-neutral-900 bg-black py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Split editorial header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        {/* Split editorial header + Mechanism flow */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionIndex
               index="02"
-              label="The Interview Intelligence Engine"
+              label="How It Works"
               tone="emerald"
-              meta="Chaos → Intelligence"
+              meta="Automated Investigation"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
-              Not random guesses.{" "}
-              <span className="text-emerald-400">
-                Research-backed question ranking.
-              </span>
+              You could research all of this yourself.{" "}
+              <span className="text-emerald-400">But who has the time?</span>
             </h2>
+            <div className="mt-5 space-y-3.5 max-w-2xl text-sm sm:text-base leading-relaxed">
+              <p className="text-neutral-300">
+                Proper interview preparation goes far beyond reading the job
+                description. Understanding the company, its engineering
+                environment, the hiring team, and candidate-reported interview
+                experiences—then connecting every signal to your specific
+                role—takes hours of manual digging.
+              </p>
+              <p className="text-neutral-400">
+                <strong className="font-semibold text-white">
+                  Interview KGB automates the entire investigation.
+                </strong>{" "}
+                Specialized AI agents gather and cross-reference public signals
+                while machine-learning analysis surfaces recurring patterns and
+                ranks the technical topics and questions most relevant to your
+                interview.
+              </p>
+            </div>
           </div>
-          <div className="space-y-3 lg:col-span-5">
-            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-              Interviewers work on real systems, solve real engineering problems
-              and evaluate candidates against specific role requirements.
-            </p>
-            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-              Their public engineering footprint and previous candidates&apos;
-              experiences can reveal valuable signals about what matters in the
-              interview. Interview KGB connects those signals automatically.
-            </p>
+
+          {/* Clean 3-stage Mechanism Flow Diagram */}
+          <div className="lg:col-span-5">
+            <div className="rounded-xl border border-neutral-800/90 bg-[#070809] p-5 sm:p-6">
+              <div className="flex flex-col items-center text-center">
+                <div className="flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  {MECHANISM_INPUTS.map((label, idx) => (
+                    <span key={label} className="inline-flex items-center gap-1.5">
+                      <span className="rounded-md border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-neutral-200">
+                        {label}
+                      </span>
+                      {idx < MECHANISM_INPUTS.length - 1 && (
+                        <span aria-hidden="true" className="text-neutral-600">
+                          +
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="my-2.5 font-mono text-sm text-emerald-400"
+                >
+                  ↓
+                </span>
+
+                <div className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                  Specialized AI Agents &amp; Machine-Learning Analysis
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="my-2.5 font-mono text-sm text-emerald-400"
+                >
+                  ↓
+                </span>
+
+                <div className="rounded-md border border-emerald-400/40 bg-[#052e16]/70 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white">
+                  Evidence-Backed Interview Dossier
+                </div>
+
+                <p className="mt-3 text-xs text-neutral-400">
+                  Questions prioritized according to their alignment with the
+                  available research evidence.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -156,6 +216,16 @@ export function WorkflowSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Compact closing bar */}
+        <div className="mt-10 rounded-xl border border-neutral-800/80 bg-neutral-950/80 px-6 py-4 text-center">
+          <p className="text-sm sm:text-base font-medium text-neutral-200">
+            Hours of manual research, condensed into one structured briefing.{" "}
+            <span className="text-emerald-400">
+              Know what deserves your preparation time before you walk in.
+            </span>
+          </p>
         </div>
       </div>
     </Reveal>

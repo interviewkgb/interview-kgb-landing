@@ -5,23 +5,23 @@ import { Reveal } from "@/components/ui/reveal";
 const COMPARISON_ROWS = [
   {
     index: "01",
-    generic: "Broad interview questions.",
-    kgb: "Company-specific research.",
+    generic: "Broad, generic interview questions.",
+    kgb: "Company- and role-specific interview intelligence.",
   },
   {
     index: "02",
-    generic: "Common technical topics.",
-    kgb: "Candidate-reported interview experiences.",
+    generic: "No awareness of past candidate loops.",
+    kgb: "Insights from candidate-reported interview experiences.",
   },
   {
     index: "03",
-    generic: "Generic preparation lists.",
-    kgb: "Hiring team and engineering footprint analysis.",
+    generic: "Zero visibility into the engineering team.",
+    kgb: "Context on the company's engineering environment & priorities.",
   },
   {
     index: "04",
-    generic: "Manual research across multiple sources.",
-    kgb: "Ranked, source-supported preparation topics.",
+    generic: "Unranked lists you have to verify manually.",
+    kgb: "Ranked preparation priorities backed by supporting evidence.",
   },
 ];
 
@@ -37,7 +37,7 @@ export function ComparisonSection() {
             index="04"
             label="Generic AI vs. Interview KGB"
             tone="emerald"
-            meta="Prompting vs. Investigation"
+            meta="Why Specific Research Wins"
           />
           <h2 className="heading-section mt-5 font-bold text-white">
             ChatGPT gives you questions.{" "}

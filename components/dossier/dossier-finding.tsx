@@ -24,7 +24,7 @@ export function DossierFinding({ question }: DossierFindingProps) {
             — {question.title}
           </span>
           <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-            {question.matchScore}
+            {question.priorityBadge}
           </span>
         </div>
 

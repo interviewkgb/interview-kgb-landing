@@ -4,10 +4,10 @@ import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
 
 const BENEFITS = [
-  "Your Kickstarter launch notification.",
-  "Access to the exclusive Founder's Early-Bird offer.",
-  "Product development updates.",
-  "Priority beta-testing invitations.",
+  "First-day Kickstarter launch alert before early-bird tiers close.",
+  "Access to the Founder's Early-Bird offer.",
+  "Priority invitations to pre-launch beta testing.",
+  "Concise product milestones—no spam.",
 ];
 
 export function EarlyAccessSection() {
@@ -35,13 +35,17 @@ export function EarlyAccessSection() {
               />
 
               <h2 className="heading-section mt-5 font-bold text-white">
-                Your next interview deserves{" "}
-                <span className="text-emerald-400">better preparation.</span>
+                Stop preparing blind.{" "}
+                <span className="text-emerald-400">
+                  Get Founder&apos;s Early Access.
+                </span>
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
-                Interview KGB is preparing for its Kickstarter launch. Join the
-                Founder&apos;s Early-Access List to receive:
+                We&apos;re preparing Interview KGB for Kickstarter. Join the
+                free Founder&apos;s Early-Access List to be notified the moment
+                the campaign opens—and get first access to early-bird rewards
+                and beta testing.
               </p>
 
               <ul className="mt-6 space-y-3">
@@ -76,8 +80,8 @@ export function EarlyAccessSection() {
                 <EarlyAccessForm />
 
                 <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
-                  No payment required. Joining the list does not automatically
-                  reserve a Kickstarter reward.
+                  Free to join—no payment required. Joining the list does not
+                  automatically reserve a Kickstarter reward.
                 </p>
               </div>
             </div>

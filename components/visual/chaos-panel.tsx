@@ -116,7 +116,7 @@ export function ChaosPanel({ className }: { className?: string }) {
             className="h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"
           />
           <span className="font-semibold tracking-wider uppercase">
-            Unstructured Prep · 42 Open Tabs
+            Fragmented Prep · 40+ Open Tabs
           </span>
         </div>
         <span className="text-[10px] uppercase tracking-wider text-neutral-500">

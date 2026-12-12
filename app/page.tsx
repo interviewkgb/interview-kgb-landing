@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProblemSection } from "@/components/sections/problem-section";
 import { SunTzuQuoteSection } from "@/components/sections/sun-tzu-quote-section";
-import { ManualResearchSection } from "@/components/sections/manual-research-section";
 import { WorkflowSection } from "@/components/sections/workflow-section";
 import { DossierSection } from "@/components/sections/dossier-section";
 import { ComparisonSection } from "@/components/sections/comparison-section";
@@ -18,14 +17,14 @@ import { FAQSection } from "@/components/sections/faq-section";
 export const metadata: Metadata = {
   title: "Interview KGB — Interview Intelligence for Software Engineers",
   description:
-    "Investigate companies, discover documented interview experiences and prepare strategically for your next technical interview with Interview KGB.",
+    "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Interview KGB",
     title: "Interview KGB — Interview Intelligence for Software Engineers",
     description:
-      "Investigate companies, discover documented interview experiences and prepare strategically for your next technical interview with Interview KGB.",
+      "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
   },
 };
 
@@ -37,7 +36,6 @@ export default function Home() {
         <HeroSection />
         <ProblemSection />
         <SunTzuQuoteSection />
-        <ManualResearchSection />
         <WorkflowSection />
         <DossierSection />
         <ComparisonSection />

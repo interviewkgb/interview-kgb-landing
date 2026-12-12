@@ -12,16 +12,16 @@ export const FAQS: FAQ[] = [
       "It combines candidate-reported interview experiences, public engineering signals and the requirements of your target role to identify relevant topics and formulate targeted questions.",
   },
   {
-    id: "faq-match-percentage",
-    question: "What does the match percentage mean?",
+    id: "faq-ranking",
+    question: "How does Interview KGB rank questions and topics?",
     answer:
-      "It represents how closely a suggested question aligns with the available research signals. It should not be interpreted as a guaranteed probability of being asked.",
+      "Machine-learning analysis scores topics based on how strongly they align with available company, engineering, role, and candidate-reported signals. Rankings reflect research alignment—not a guaranteed probability that a specific question will be asked.",
   },
   {
     id: "faq-real-experiences",
-    question: "Does it use real interview experiences?",
+    question: "Does it use real interview experiences—and only public sources?",
     answer:
-      "It investigates publicly available candidate reports and discussions where relevant information exists. It distinguishes documented experiences from research-based inferences.",
+      "Yes. Interview KGB analyzes publicly available candidate reports, engineering signals, and role requirements where relevant information exists. It never accesses private accounts or confidential data, and clearly distinguishes documented experiences from research-based inferences.",
   },
   {
     id: "faq-guarantee",

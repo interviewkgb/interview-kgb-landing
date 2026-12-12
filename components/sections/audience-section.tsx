@@ -23,7 +23,7 @@ export function AudienceSection() {
               index="06"
               label="Who It's For"
               tone="neutral"
-              meta="Candidate Profile"
+              meta="Experienced Engineers"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
               Built for engineers who already know how to build software.
@@ -48,7 +48,7 @@ export function AudienceSection() {
           {/* Right clean editorial index */}
           <div className="lg:col-span-7">
             <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Built for
+              Ideal for
             </p>
             <ul className="divide-y divide-neutral-800/80 border-y border-neutral-800/80">
               {AUDIENCE.map((item, index) => (

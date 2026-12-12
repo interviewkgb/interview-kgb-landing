@@ -16,14 +16,14 @@ import { DossierFinding } from "./dossier-finding";
 type DossierTab = "all" | "modules" | "questions" | "sources";
 
 const TABS: Array<{ id: DossierTab; label: string }> = [
+  { id: "questions", label: "Ranked Questions" },
+  { id: "modules", label: "Briefing Sections (5)" },
+  { id: "sources", label: "Supporting Sources" },
   { id: "all", label: "Full Briefing" },
-  { id: "modules", label: "5 Dossier Sections" },
-  { id: "questions", label: "Example Question Ranking" },
-  { id: "sources", label: "Supporting Sources [1–6]" },
 ];
 
 export function DossierPreview() {
-  const [activeTab, setActiveTab] = useState<DossierTab>("all");
+  const [activeTab, setActiveTab] = useState<DossierTab>("questions");
 
   const showModules = activeTab === "all" || activeTab === "modules";
   const showQuestions = activeTab === "all" || activeTab === "questions";
@@ -39,10 +39,10 @@ export function DossierPreview() {
           <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-neutral-400">
-                Executive Summary (Version {DOSSIER_SAMPLE_META.version})
+                Executive Summary
               </h3>
               <span className="font-mono text-[11px] text-emerald-400">
-                5 briefing sections · 6 source groups
+                5 briefing sections · Evidence-backed
               </span>
             </div>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-neutral-100">

@@ -19,7 +19,7 @@ export function DossierSection() {
               index="03"
               label="The Intelligence Dossier"
               tone="emerald"
-              meta="State B · Intelligence"
+              meta="Sample Briefing"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
               Your interview research.{" "}
@@ -28,9 +28,9 @@ export function DossierSection() {
               </span>
             </h2>
             <p className="mt-5 max-w-2xl text-base sm:text-lg text-neutral-300 leading-relaxed">
-              Stop jumping between browser tabs, discussion threads and generic
-              AI conversations. Interview KGB consolidates relevant findings
-              into a structured company-specific dossier.
+              See what an Interview KGB briefing looks like—with ranked
+              questions, company and engineering context, and clear
+              source-linked evidence.
             </p>
           </div>
 

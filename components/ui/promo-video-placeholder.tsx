@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface PromoVideoPlaceholderProps {
@@ -125,7 +126,7 @@ export function PromoVideoPlaceholder({
                     </span>
                   </div>
                   <p className="mt-2 text-xs font-medium text-neutral-200">
-                    6 sources cross-referenced · Ranked prep brief
+                    Signals cross-referenced · Ranked prep brief
                   </p>
                   <div className="mt-2 flex gap-1.5 font-mono text-[9px] text-neutral-400">
                     <span className="rounded border border-neutral-800 bg-neutral-900 px-1.5 py-0.5">
@@ -146,8 +147,12 @@ export function PromoVideoPlaceholder({
             />
 
             {/* Foreground centerpiece play lockup */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6 text-center">
-              <div className="flex h-12 w-12 sm:h-16 sm:w-16 lg:h-20 lg:w-20 items-center justify-center rounded-full border border-emerald-400/35 bg-black/80 shadow-[0_0_40px_rgba(16,185,129,0.22)]">
+            <Link
+              href="#the-dossier"
+              aria-label="Preview the sample dossier below"
+              className="group absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6 text-center focus-visible:outline-2 focus-visible:outline-emerald-400 focus-visible:outline-offset-[-4px]"
+            >
+              <div className="flex h-12 w-12 sm:h-16 sm:w-16 lg:h-20 lg:w-20 items-center justify-center rounded-full border border-emerald-400/35 bg-black/80 shadow-[0_0_40px_rgba(16,185,129,0.22)] transition-transform duration-300 group-hover:scale-105 group-hover:border-emerald-400/60">
                 <svg
                   className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 translate-x-0.5 text-emerald-400"
                   viewBox="0 0 24 24"
@@ -158,15 +163,18 @@ export function PromoVideoPlaceholder({
                 </svg>
               </div>
 
-              <div className="mt-2.5 sm:mt-5 rounded-xl border border-neutral-800/90 bg-black/85 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xs max-w-[300px] sm:max-w-none">
+              <div className="mt-2.5 sm:mt-5 rounded-xl border border-neutral-800/90 bg-black/85 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xs max-w-[320px] sm:max-w-none transition-colors group-hover:border-emerald-500/35">
                 <p className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-emerald-400">
-                  Promotional Video Coming Soon
+                  Product Walkthrough · Pre-Launch Preview
                 </p>
                 <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-300 leading-snug">
-                  From 40+ scattered browser tabs to an evidence-backed interview dossier
+                  See how scattered company research becomes a ranked interview briefing
+                </p>
+                <p className="mt-1 font-mono text-[10px] text-neutral-400 group-hover:text-emerald-300 transition-colors">
+                  Preview the sample dossier below ↓
                 </p>
               </div>
-            </div>
+            </Link>
           </>
         )}
       </div>
@@ -174,10 +182,10 @@ export function PromoVideoPlaceholder({
       {/* Bottom technical metadata strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-800/80 bg-neutral-950/90 px-4 py-2.5 font-mono text-[11px] text-neutral-500">
         <span>
-          SOURCES: LINKEDIN · GLASSDOOR · REDDIT · ENGINEERING BLOGS · JOB DESCRIPTION
+          AI-POWERED INTERVIEW INTELLIGENCE · EVIDENCE-BACKED PREP
         </span>
         <span className="text-emerald-400/90">
-          GROUNDING: DIRECT EVIDENCE · INFERRED · GENERAL KNOWLEDGE
+          DOCUMENTED FINDINGS · INFERRED SIGNALS · RANKED PRIORITIES
         </span>
       </div>
     </div>

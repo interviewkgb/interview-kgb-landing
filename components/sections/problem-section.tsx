@@ -19,7 +19,7 @@ export function ProblemSection() {
               index="01"
               label="The Problem"
               tone="crimson"
-              meta="State A · Chaos"
+              meta="Preparation Blind Spots"
             />
 
             <h2 className="heading-section mt-5 font-bold text-white">
@@ -31,23 +31,23 @@ export function ProblemSection() {
 
             <div className="mt-6 space-y-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
               <p>
-                You have 40 browser tabs open. One Glassdoor review says System
-                Design. Reddit says LeetCode. ChatGPT gives you another generic
-                list of 50 questions.
+                Dozens of browser tabs open. One review says System Design.
+                Another thread says algorithms. Generic AI gives you the same
+                50-question list every other candidate gets.
               </p>
               <p className="text-neutral-400">
-                You spend your evenings preparing, but you still don&apos;t know
-                what the actual engineering team cares about.
-              </p>
-              <p className="text-neutral-400">
-                The problem isn&apos;t necessarily your technical ability.
+                Properly investigating a company, its engineering team, and past
+                candidate experiences takes hours of manual digging—and most
+                engineers still walk into the room guessing what actually
+                matters.
               </p>
             </div>
 
             <div className="mt-8 rounded-xl border-l-2 border-l-rose-500 border border-neutral-800/80 bg-neutral-950/80 p-5 sm:p-6">
               <p className="text-base sm:text-lg font-semibold text-white leading-snug">
-                It&apos;s that you&apos;re preparing without knowing enough
-                about the company you&apos;re interviewing with.
+                The problem isn&apos;t your engineering skill. It&apos;s
+                preparing without real intelligence on the company interviewing
+                you.
               </p>
             </div>
           </div>

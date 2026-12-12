@@ -100,16 +100,29 @@ export function TestimonialCard({
   quote,
 }: TestimonialCardProps) {
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-5 transition-colors hover:border-neutral-700/80">
+    <article className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-950/70 p-6 transition-colors hover:border-neutral-700/80">
       <div>
-        <TestimonialVideo src={src} poster={poster} indexLabel={indexLabel} />
+        {src ? (
+          <TestimonialVideo
+            src={src}
+            poster={poster}
+            indexLabel={indexLabel}
+            className="mb-5"
+          />
+        ) : (
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+              Rockstar Programmer Mentoring Client
+            </span>
+          </div>
+        )}
 
-        <blockquote className="mt-5 text-sm leading-relaxed text-neutral-200">
+        <blockquote className="text-sm sm:text-base leading-relaxed text-neutral-200">
           &ldquo;{quote}&rdquo;
         </blockquote>
       </div>
 
-      <div className="mt-5 border-t border-neutral-800/70 pt-3.5">
+      <div className="mt-6 border-t border-neutral-800/70 pt-3.5">
         <p className="text-sm font-semibold text-white">{name}</p>
         <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
           {title}

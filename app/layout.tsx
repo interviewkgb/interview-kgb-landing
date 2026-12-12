@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     default: "Interview KGB — Interview Intelligence for Software Engineers",
   },
   description:
-    "Investigate companies, discover documented interview experiences and prepare strategically for your next technical interview with Interview KGB.",
+    "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Interview KGB",
     title: "Interview KGB — Interview Intelligence for Software Engineers",
     description:
-      "Investigate companies, discover documented interview experiences and prepare strategically for your next technical interview with Interview KGB.",
+      "AI-powered interview intelligence for experienced software engineers. Specialized AI agents and machine-learning analysis turn company research and candidate-reported experiences into ranked interview briefings. Join the Kickstarter early-access list.",
   },
 };
 

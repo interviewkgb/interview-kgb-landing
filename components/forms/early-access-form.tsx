@@ -91,7 +91,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() => setTouched(true)}
-          placeholder="you@company.com"
+          placeholder="you@email.com"
         />
         {showValidationError && (
           <p className="text-xs text-rose-400" role="alert">
@@ -110,7 +110,7 @@ export function EarlyAccessForm({ onSuccess }: EarlyAccessFormProps = {}) {
         <span>
           {status === "submitting"
             ? "Joining…"
-            : "Get Founder's Early Access"}
+            : "Join Founder's Early Access"}
         </span>
         {status !== "submitting" && <span aria-hidden="true">→</span>}
       </Button>

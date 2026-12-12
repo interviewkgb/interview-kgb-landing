@@ -16,7 +16,7 @@ export function TestimonialsSection() {
               index="05"
               label="The Experience Behind the Method"
               tone="emerald"
-              meta="Mentoring Origins"
+              meta="Built From Real Coaching"
             />
             <h2 className="heading-section mt-5 font-bold text-white">
               Years of helping engineers prepare for{" "}
