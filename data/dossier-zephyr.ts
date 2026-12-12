@@ -17,7 +17,7 @@ export interface ResearchFinding {
   color: "neutral" | "critical";
   /** SVG x-coordinate (out of 1200) of the QRS apex */
   apexX: number;
-  /** SVG y-coordinate (out of 380) of the QRS apex — distinct heights so peaks & labels never overlap */
+  /** SVG y-coordinate (out of 400) of the QRS apex — six distinct heights so peaks & labels never overlap */
   apexY: number;
   /** SVG x-coordinate past the QRS apex where the label becomes visible */
   revealAtX: number;
@@ -127,7 +127,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 135,
-    apexY: 200,
+    apexY: 188,
     revealAtX: 160,
     revealAtMs: 2000,
   },
@@ -145,7 +145,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "critical",
     apexX: 330,
-    apexY: 74,
+    apexY: 66,
     revealAtX: 360,
     revealAtMs: 5000,
   },
@@ -163,7 +163,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 525,
-    apexY: 276,
+    apexY: 290,
     revealAtX: 550,
     revealAtMs: 8500,
   },
@@ -181,7 +181,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 715,
-    apexY: 148,
+    apexY: 166,
     revealAtX: 740,
     revealAtMs: 12000,
   },
@@ -200,7 +200,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 900,
-    apexY: 224,
+    apexY: 256,
     revealAtX: 924,
     revealAtMs: 15500,
   },
@@ -219,9 +219,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     sourceLabel: SRC_WEBSITE.domain,
     grounding: "direct_evidence",
     color: "neutral",
-    apexX: 1075,
-    apexY: 76,
-    revealAtX: 1100,
+    apexX: 1070,
+    apexY: 88,
+    revealAtX: 1096,
     revealAtMs: 19000,
   },
 ];

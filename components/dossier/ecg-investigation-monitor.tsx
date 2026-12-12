@@ -13,71 +13,71 @@ export interface EcgInvestigationMonitorProps {
 
 const TOTAL_DURATION_MS = 22000;
 const VIEWBOX_WIDTH = 1200;
-const VIEWBOX_HEIGHT = 380;
+const VIEWBOX_HEIGHT = 400;
 
 /**
- * Six distinct-height medical ECG heartbeats across viewBox="0 0 1200 380" (baseline y=315).
+ * Six distinct-height medical ECG heartbeats across viewBox="0 0 1200 400" (baseline y=342).
  * Every heartbeat peaks at a distinct height so each apex dot and wrapped phrase
  * sits directly above its own spike with zero visual overlap:
- * - HB 01 (grey, medium):      apex (135, 200)
- * - HB 02 (RED, tallest peak): apex (330, 74)
- * - HB 03 (grey, low):         apex (525, 276)
- * - HB 04 (grey, high):        apex (715, 148)
- * - HB 05 (grey, medium-low):  apex (900, 224)
- * - HB 06 (grey, very-high):   apex (1075, 76)
+ * - HB 01 (grey, medium):      apex (135, 188)
+ * - HB 02 (RED, tallest peak): apex (330, 66)
+ * - HB 03 (grey, low):         apex (525, 290)
+ * - HB 04 (grey, medium-high): apex (715, 166)
+ * - HB 05 (grey, low-medium):  apex (900, 256)
+ * - HB 06 (grey, high):        apex (1070, 88)
  */
 const ECG_GREY_BEFORE_RED = [
-  "M 0 315",
+  "M 0 342",
   "H 86",
-  "Q 96 307 106 315",
+  "Q 96 334 106 342",
   "H 116",
-  "L 124 323 L 135 200 L 147 340 L 158 315",
+  "L 124 350 L 135 188 L 147 366 L 158 342",
   "H 172",
-  "Q 184 304 196 315",
+  "Q 184 331 196 342",
   "H 268",
 ].join(" ");
 
 const ECG_CRITICAL_SECOND_SPIKE = [
-  "M 268 315",
+  "M 268 342",
   "H 280",
-  "Q 290 302 300 315",
+  "Q 290 329 300 342",
   "H 309",
-  "L 318 329 L 330 74 L 344 366 L 358 315",
+  "L 318 356 L 330 66 L 344 388 L 358 342",
   "H 372",
-  "Q 385 299 398 315",
+  "Q 385 326 398 342",
   "H 406",
 ].join(" ");
 
 const ECG_GREY_AFTER_RED = [
-  "M 406 315",
+  "M 406 342",
   "H 476",
-  // HB 03 — low grey peak (525, 276)
-  "Q 486 309 496 315",
+  // HB 03 — low grey peak (525, 290)
+  "Q 486 336 496 342",
   "H 506",
-  "L 514 320 L 525 276 L 536 330 L 546 315",
+  "L 514 347 L 525 290 L 536 354 L 546 342",
   "H 560",
-  "Q 572 308 584 315",
+  "Q 572 335 584 342",
   "H 662",
-  // HB 04 — high grey peak (715, 148)
-  "Q 672 305 682 315",
+  // HB 04 — medium-high grey peak (715, 166)
+  "Q 672 332 682 342",
   "H 693",
-  "L 702 326 L 715 148 L 729 352 L 740 315",
+  "L 702 352 L 715 166 L 729 372 L 740 342",
   "H 754",
-  "Q 766 303 778 315",
+  "Q 766 330 778 342",
   "H 852",
-  // HB 05 — medium-low grey peak (900, 224)
-  "Q 862 307 872 315",
+  // HB 05 — low-medium grey peak (900, 256)
+  "Q 862 335 872 342",
   "H 882",
-  "L 890 322 L 900 224 L 912 338 L 922 315",
+  "L 890 348 L 900 256 L 912 360 L 922 342",
   "H 936",
-  "Q 948 305 960 315",
-  "H 1020",
-  // HB 06 — very-high grey peak (1075, 76)
-  "Q 1030 303 1040 315",
-  "H 1051",
-  "L 1061 328 L 1075 76 L 1089 362 L 1102 315",
-  "H 1116",
-  "Q 1128 301 1140 315",
+  "Q 948 333 960 342",
+  "H 1015",
+  // HB 06 — high grey peak (1070, 88)
+  "Q 1025 330 1035 342",
+  "H 1046",
+  "L 1056 354 L 1070 88 L 1084 384 L 1097 342",
+  "H 1112",
+  "Q 1124 328 1136 342",
   "H 1200",
 ].join(" ");
 
@@ -242,7 +242,7 @@ export function EcgInvestigationMonitor({
             })}
           </div>
 
-          {/* Unified 1200x260 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
+          {/* Unified 1200x400 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
           <div className="ecg-monitor__canvas">
             <svg
               viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
@@ -264,9 +264,9 @@ export function EcgInvestigationMonitor({
 
               <line
                 x1="0"
-                y1="315"
+                y1="342"
                 x2={VIEWBOX_WIDTH}
-                y2="315"
+                y2="342"
                 stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />

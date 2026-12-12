@@ -36,7 +36,7 @@
   );
 }
 
-/* Single unified coordinate stage matching the 1200x260 SVG 1:1 */
+/* Single unified coordinate stage matching the 1200x400 SVG 1:1 */
 .ecg-monitor__stage {
   position: relative;
   width: 92%;
@@ -46,7 +46,7 @@
 .ecg-monitor__canvas {
   position: relative;
   width: 100%;
-  height: 380px;
+  height: 400px;
 }
 
 .research-ecg {
@@ -136,6 +136,7 @@
 /* Minimal phrase anchored directly above its own heartbeat peak height */
 .ecg-monitor__phrase {
   position: absolute;
+  width: max-content;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 6px);
@@ -150,26 +151,27 @@
 }
 
 .ecg-monitor__phrase--edge-left {
-  transform: translate(-15%, 6px);
+  transform: translate(-38%, 6px);
 }
 
 .ecg-monitor__phrase--edge-left.ecg-monitor__phrase--visible {
-  transform: translate(-15%, 0);
+  transform: translate(-38%, 0);
 }
 
 .ecg-monitor__phrase--edge-right {
-  transform: translate(-85%, 6px);
+  transform: translate(-80%, 6px);
 }
 
 .ecg-monitor__phrase--edge-right.ecg-monitor__phrase--visible {
-  transform: translate(-85%, 0);
+  transform: translate(-80%, 0);
 }
 
 .ecg-monitor__phrase-pill {
   display: inline-flex;
   flex-direction: column;
   gap: 2px;
-  max-width: 205px;
+  width: max-content;
+  max-width: 215px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 7px;
   background: rgba(6, 6, 7, 0.92);
@@ -180,7 +182,7 @@
 }
 
 .ecg-monitor__phrase-pill--critical {
-  max-width: 245px;
+  max-width: 270px;
   border: 1px solid rgba(200, 50, 67, 0.5);
   background: rgba(20, 7, 10, 0.96);
   padding: 6px 10px;
@@ -192,7 +194,7 @@
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .ecg-monitor__phrase {
     display: none;
   }
