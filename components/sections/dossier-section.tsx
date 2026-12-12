@@ -74,11 +74,15 @@ export function DossierSection() {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-5xl px-1 sm:px-4 lg:px-6">
+        <div className="relative mx-auto my-12 max-w-5xl px-4 py-4 sm:px-8 sm:py-6 lg:px-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_50%_50%,rgba(14,165,233,0.18),rgba(6,182,212,0.07)_48%,transparent_76%)] blur-2xl"
+          />
           <ZephyrInvestigationDemo />
         </div>
 
-        <div className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
+        <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">
           <p className="text-sm text-neutral-300">
             Want a briefing like this for your next target company?{" "}
             <span className="font-mono text-xs text-emerald-400">
