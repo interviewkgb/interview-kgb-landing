@@ -25,7 +25,7 @@ export function DossierSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionIndex
-              index="03"
+              index="01"
               label="The Intelligence Dossier"
               tone="emerald"
               meta="Sample Briefing"

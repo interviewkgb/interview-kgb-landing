@@ -34,10 +34,10 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1 w-full">
         <HeroSection />
+        <DossierSection />
         <ProblemSection />
         <SunTzuQuoteSection />
         <WorkflowSection />
-        <DossierSection />
         <ComparisonSection />
         <TestimonialsSection />
         <AudienceSection />

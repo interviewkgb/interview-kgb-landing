@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const FOOTER_LINKS = [
-  { href: "#how-it-works", label: "How It Works" },
   { href: "#the-dossier", label: "The Dossier" },
+  { href: "#how-it-works", label: "How It Works" },
   { href: "#the-difference", label: "The Difference" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },

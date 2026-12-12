@@ -4,8 +4,8 @@ export interface NavItem {
 }
 
 export const NAVIGATION: NavItem[] = [
-  { href: "#how-it-works", label: "How It Works" },
   { href: "#the-dossier", label: "The Dossier" },
+  { href: "#how-it-works", label: "How It Works" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
 ];
