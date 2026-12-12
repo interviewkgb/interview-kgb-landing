@@ -203,7 +203,7 @@ export function PromoVideoPlaceholder({
                 onClick={handlePreviewDossierClick}
                 className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-emerald-300"
               >
-                Preview the sample dossier below ↓
+                Try the interactive demo above ↑
               </Link>
             </div>
           </div>
@@ -254,8 +254,8 @@ export function PromoVideoPlaceholder({
                 onClick={handleModalDossierClick}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
               >
-                <span>Preview the sample dossier below</span>
-                <span aria-hidden="true">↓</span>
+                <span>Try the interactive demo above</span>
+                <span aria-hidden="true">↑</span>
               </Link>
             </div>
           </div>

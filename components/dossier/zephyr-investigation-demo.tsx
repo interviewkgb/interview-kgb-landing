@@ -66,7 +66,7 @@ export function ZephyrInvestigationDemo() {
   const { meta } = ZEPHYR_DOSSIER_DATASET;
 
   return (
-    <DossierFrame>
+    <DossierFrame className="border-emerald-500/35 shadow-[0_0_0_1px_rgba(16,185,129,0.2),0_28px_90px_rgba(0,0,0,0.95),0_0_90px_rgba(16,185,129,0.16)]">
       {/* Top Cockpit Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 px-5 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
@@ -169,9 +169,17 @@ export function ZephyrInvestigationDemo() {
                 <div className="flex flex-wrap items-center gap-2 ml-auto">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-all hover:bg-neutral-200 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none shadow-sm cursor-pointer"
+                    className="animate-emerald-halo inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-neutral-200 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                   >
-                    Run Sample Investigation
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-3.5 w-3.5 text-emerald-600"
+                    >
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                    <span>Run Sample Investigation</span>
                   </button>
                 </div>
               </div>
