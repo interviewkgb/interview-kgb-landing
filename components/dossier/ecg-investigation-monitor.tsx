@@ -11,74 +11,72 @@ export interface EcgInvestigationMonitorProps {
   onSkip: () => void;
 }
 
-const TOTAL_DURATION_MS = 22000;
+const TOTAL_DURATION_MS = 20450;
 const VIEWBOX_WIDTH = 1200;
-const VIEWBOX_HEIGHT = 276;
+const VIEWBOX_HEIGHT = 216;
 
 /**
- * Six natural-amplitude medical ECG heartbeats across viewBox="0 0 1200 276" (baseline y=228).
- * Balanced 3-tier peak heights (medium / high / compact) keep the waveform looking
- * like an authentic ECG monitor while keeping 2-line balanced phrases cleanly separated
- * from neighboring pills and vertical QRS dotted lines:
- * - HB 01 (grey, medium):      apex (120, 126)
- * - HB 02 (RED, tallest peak): apex (320, 66)
- * - HB 03 (grey, compact):     apex (515, 178)
- * - HB 04 (grey, medium):      apex (705, 124)
- * - HB 05 (grey, tall):        apex (895, 74)
- * - HB 06 (grey, compact):     apex (1085, 176)
+ * Six compact, low-amplitude medical ECG heartbeats across viewBox="0 0 1200 216" (baseline y=178).
+ * Tightly packed 3-tier peak heights keep labels close together while preventing overlaps:
+ * - HB 01 (grey, medium):      apex (120, 104)
+ * - HB 02 (RED, tallest peak): apex (320, 58)
+ * - HB 03 (grey, compact):     apex (515, 144)
+ * - HB 04 (grey, medium):      apex (705, 104)
+ * - HB 05 (grey, tall):        apex (895, 64)
+ * - HB 06 (grey, compact):     apex (1085, 142)
  */
 const ECG_GREY_BEFORE_RED = [
-  "M 0 228",
+  "M 0 178",
   "H 72",
-  "Q 82 221 92 228",
+  "Q 82 172 92 178",
   "H 102",
-  "L 110 234 L 120 126 L 131 250 L 141 228",
+  "L 110 183 L 120 104 L 131 194 L 141 178",
   "H 155",
-  "Q 167 219 179 228",
+  "Q 167 171 179 178",
   "H 258",
 ].join(" ");
 
 const ECG_CRITICAL_SECOND_SPIKE = [
-  "M 258 228",
+  "M 258 178",
   "H 270",
-  "Q 280 218 290 228",
+  "Q 280 170 290 178",
   "H 299",
-  "L 308 240 L 320 66 L 334 268 L 346 228",
+  "L 308 187 L 320 58 L 334 208 L 346 178",
   "H 360",
-  "Q 373 215 386 228",
+  "Q 373 168 386 178",
   "H 396",
 ].join(" ");
 
 const ECG_GREY_AFTER_RED = [
-  "M 396 228",
+  "M 396 178",
   "H 468",
-  // HB 03 — compact grey peak (515, 178)
-  "Q 478 222 488 228",
+  // HB 03 — compact grey peak (515, 144)
+  "Q 478 173 488 178",
   "H 497",
-  "L 504 233 L 515 178 L 525 243 L 535 228",
+  "L 504 182 L 515 144 L 525 189 L 535 178",
   "H 549",
-  "Q 561 220 573 228",
+  "Q 561 172 573 178",
   "H 654",
-  // HB 04 — medium grey peak (705, 124)
-  "Q 664 221 674 228",
+  // HB 04 — medium grey peak (705, 104)
+  "Q 664 172 674 178",
   "H 685",
-  "L 694 234 L 705 124 L 716 250 L 726 228",
+  "L 694 183 L 705 104 L 716 194 L 726 178",
   "H 740",
-  "Q 752 219 764 228",
+  "Q 752 171 764 178",
   "H 841",
-  // HB 05 — tall grey peak (895, 74)
-  "Q 851 219 861 228",
+  // HB 05 — tall grey peak (895, 64)
+  "Q 851 171 861 178",
   "H 873",
-  "L 883 238 L 895 74 L 908 264 L 920 228",
+  "L 883 186 L 895 64 L 908 204 L 920 178",
   "H 934",
-  "Q 946 217 958 228",
+  "Q 946 169 958 178",
   "H 1036",
-  // HB 06 — compact grey peak (1085, 176)
-  "Q 1046 222 1056 228",
+  // HB 06 — compact grey peak (1085, 142)
+  "Q 1046 173 1056 178",
   "H 1066",
-  "L 1074 233 L 1085 176 L 1095 244 L 1105 228",
+  "L 1074 182 L 1085 142 L 1095 190 L 1105 178",
   "H 1120",
-  "Q 1132 220 1144 228",
+  "Q 1132 172 1144 178",
   "H 1200",
 ].join(" ");
 
@@ -188,7 +186,6 @@ export function EcgInvestigationMonitor({
 
   const effectiveRevealed = reducedMotion ? findings.length : revealedCount;
   const isSequenceComplete = effectiveRevealed >= findings.length;
-  const isCriticalIntercepted = effectiveRevealed >= 2;
 
   return (
     <div
@@ -199,37 +196,6 @@ export function EcgInvestigationMonitor({
       <div className="ecg-monitor__frame">
         <div aria-hidden="true" className="ecg-monitor__grid" />
         <div aria-hidden="true" className="ecg-monitor__vignette" />
-
-        {/* Subtle top-left live scanner status mirroring top-right Skip */}
-        <div className="pointer-events-none absolute left-4 top-3 z-20 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em]">
-          <span className="relative inline-flex h-2 w-2 shrink-0">
-            <span
-              aria-hidden="true"
-              className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-70 motion-reduce:animate-none ${
-                isCriticalIntercepted ? "bg-[#C83243]" : "bg-emerald-400"
-              }`}
-            />
-            <span
-              aria-hidden="true"
-              className={`relative inline-flex h-2 w-2 rounded-full ${
-                isCriticalIntercepted
-                  ? "bg-[#C83243] shadow-[0_0_8px_rgba(200,50,67,0.85)]"
-                  : "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"
-              }`}
-            />
-          </span>
-          <span
-            className={
-              isCriticalIntercepted
-                ? "font-semibold text-[#F48B96]"
-                : "text-neutral-400"
-            }
-          >
-            {isCriticalIntercepted
-              ? "CRITICAL SIGNAL INTERCEPTED"
-              : "SCANNING PUBLIC SIGNALS · ZEPHYR CLOUD"}
-          </span>
-        </div>
 
         {/* Unobtrusive hover/focus-only skip control */}
         <button
@@ -276,7 +242,7 @@ export function EcgInvestigationMonitor({
             })}
           </div>
 
-          {/* Unified 1200x276 ECG Canvas + Apex Dots + Height-Staggered Phrases */}
+          {/* Unified 1200x216 ECG Canvas + Apex Dots + Tightly Packed Phrases */}
           <div className="ecg-monitor__canvas">
             <svg
               viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
@@ -298,9 +264,9 @@ export function EcgInvestigationMonitor({
 
               <line
                 x1="0"
-                y1="228"
+                y1="178"
                 x2={VIEWBOX_WIDTH}
-                y2="228"
+                y2="178"
                 stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />
@@ -366,7 +332,7 @@ export function EcgInvestigationMonitor({
                     } ${focusClass}`}
                     style={{
                       left: `${leftPct.toFixed(2)}%`,
-                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 12px)`,
+                      bottom: `calc(${bottomFromApexPct.toFixed(2)}% + 9px)`,
                     }}
                     aria-hidden={!isRevealed}
                   >

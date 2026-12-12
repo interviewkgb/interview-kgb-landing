@@ -17,7 +17,7 @@ export interface ResearchFinding {
   color: "neutral" | "critical";
   /** SVG x-coordinate (out of 1200) of the QRS apex */
   apexX: number;
-  /** SVG y-coordinate (out of 276) of the QRS apex — natural varied heartbeat heights so labels never overlap */
+  /** SVG y-coordinate (out of 216) of the QRS apex — low, tightly packed heartbeat heights */
   apexY: number;
   /** SVG x-coordinate past the QRS apex where the label becomes visible */
   revealAtX: number;
@@ -134,9 +134,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 120,
-    apexY: 126,
+    apexY: 104,
     revealAtX: 142,
-    revealAtMs: 2000,
+    revealAtMs: 450,
   },
   {
     id: "public-interview-challenge",
@@ -151,9 +151,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "critical",
     apexX: 320,
-    apexY: 66,
+    apexY: 58,
     revealAtX: 348,
-    revealAtMs: 5000,
+    revealAtMs: 3450,
   },
   {
     id: "module-federation",
@@ -168,9 +168,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 515,
-    apexY: 178,
+    apexY: 144,
     revealAtX: 537,
-    revealAtMs: 8500,
+    revealAtMs: 6950,
   },
   {
     id: "bundler-ecosystem",
@@ -185,9 +185,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 705,
-    apexY: 124,
+    apexY: 104,
     revealAtX: 728,
-    revealAtMs: 12000,
+    revealAtMs: 10450,
   },
   {
     id: "release-management",
@@ -202,9 +202,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 895,
-    apexY: 74,
+    apexY: 64,
     revealAtX: 922,
-    revealAtMs: 15500,
+    revealAtMs: 13950,
   },
   {
     id: "agentic-engineering",
@@ -219,9 +219,9 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     grounding: "direct_evidence",
     color: "neutral",
     apexX: 1085,
-    apexY: 176,
+    apexY: 142,
     revealAtX: 1106,
-    revealAtMs: 19000,
+    revealAtMs: 17450,
   },
 ];
 
