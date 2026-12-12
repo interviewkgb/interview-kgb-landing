@@ -46,7 +46,7 @@ export function HeroSection() {
 
           {/* Right column (~42%): Cinematic product walkthrough video preview */}
           <div className="lg:col-span-5">
-            <PromoVideoPlaceholder />
+            <PromoVideoPlaceholder src="/FIRST%20EXPORT.mp4" />
             <div className="relative z-10 mx-auto -mt-3.5 w-fit max-w-full rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-center shadow-[0_14px_36px_rgba(0,0,0,0.7)]">
               <span
                 aria-hidden="true"
