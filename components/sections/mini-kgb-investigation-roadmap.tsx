@@ -539,8 +539,9 @@ export function MiniKgbInvestigationRoadmap() {
   const [pathGeometry, setPathGeometry] = useState<{
     width: number;
     height: number;
+    leadIn: string;
     segments: string[];
-  }>({ width: 0, height: 0, segments: [] });
+  }>({ width: 0, height: 0, leadIn: "", segments: [] });
 
   // Reveal steps and finale via IntersectionObserver (with fallback).
   useEffect(() => {
@@ -621,6 +622,13 @@ export function MiniKgbInvestigationRoadmap() {
 
       if (centers.length < 2) return;
 
+      const first = centers[0];
+      const railCenterX = trackRect.width / 2;
+      const startX =
+        Math.abs(first.x - railCenterX) < 120 ? railCenterX : first.x;
+      const leadMidY = first.y * 0.5;
+      const leadIn = `M ${startX.toFixed(1)} 0 C ${startX.toFixed(1)} ${leadMidY.toFixed(1)}, ${first.x.toFixed(1)} ${leadMidY.toFixed(1)}, ${first.x.toFixed(1)} ${first.y.toFixed(1)}`;
+
       const segments: string[] = [];
       for (let i = 0; i < centers.length - 1; i++) {
         const a = centers[i];
@@ -634,6 +642,7 @@ export function MiniKgbInvestigationRoadmap() {
       setPathGeometry({
         width: trackRect.width,
         height: trackRect.height,
+        leadIn,
         segments,
       });
     };
@@ -691,6 +700,20 @@ export function MiniKgbInvestigationRoadmap() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
+              {pathGeometry.leadIn && (
+                <g>
+                  <path d={pathGeometry.leadIn} className="mk-roadmap-path-base" />
+                  <path
+                    d={pathGeometry.leadIn}
+                    pathLength={100}
+                    className="mk-roadmap-path-progress"
+                    style={{
+                      strokeDasharray: 100,
+                      strokeDashoffset: 0,
+                    }}
+                  />
+                </g>
+              )}
               {pathGeometry.segments.map((segment, index) => (
                 <g key={index}>
                   <path d={segment} className="mk-roadmap-path-base" />
