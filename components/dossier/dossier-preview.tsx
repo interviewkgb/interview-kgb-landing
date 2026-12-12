@@ -118,10 +118,10 @@ export function DossierPreview() {
                 className="flex items-center gap-1 rounded-lg border border-neutral-800 bg-black p-1 text-[11px]"
               >
                 <span className="rounded-md bg-white px-2 py-0.5 font-semibold text-black">
-                  Sample Top 3
+                  Top 10
                 </span>
-                <span className="px-2 py-0.5 text-neutral-500">Top 10</span>
-                <span className="px-2 py-0.5 text-neutral-500">Top 20</span>
+                <span className="px-2 py-0.5 text-neutral-500">Top 25</span>
+                <span className="px-2 py-0.5 text-neutral-500">Top 50</span>
               </div>
             </div>
 
@@ -130,6 +130,15 @@ export function DossierPreview() {
                 <DossierFinding key={question.rank} question={question} />
               ))}
             </ol>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-neutral-800 bg-neutral-950/50 px-3.5 py-2.5 font-mono text-[11px] text-neutral-400">
+              <span>
+                Showing 3 of 50 ranked questions in this sample briefing.
+              </span>
+              <span className="text-emerald-400/90">
+                Full dossiers include Top 10, Top 25 &amp; Top 50 prioritized questions
+              </span>
+            </div>
           </div>
         )}
 
