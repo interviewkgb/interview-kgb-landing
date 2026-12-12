@@ -1,4 +1,4 @@
-/* Minimal Forensic ECG Investigation Monitor — progressive left-to-right reveal */
+/* Minimal Forensic ECG Investigation Monitor — 6 synchronized heartbeat discoveries */
 .ecg-monitor {
   position: relative;
   overflow: hidden;
@@ -12,6 +12,7 @@
   border: 1px solid #222222;
   border-radius: 14px;
   background-color: #050505;
+  padding: 20px 0 24px;
 }
 
 .ecg-monitor__grid {
@@ -29,34 +30,75 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    ellipse at 50% 52%,
-    transparent 36%,
+    ellipse at 50% 55%,
+    transparent 38%,
     rgba(5, 5, 5, 0.86) 98%
   );
 }
 
-/* Reserved discovery header inside the unified ECG frame (prevents layout shift) */
-.ecg-monitor__discovery {
+/* Shared 92% width coordinate stage so anchored labels align 1:1 with SVG apexX */
+.ecg-monitor__stage {
   position: relative;
-  min-height: 68px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px 20px 6px;
-  opacity: 0;
-  transform: translateY(4px);
-  pointer-events: none;
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 92%;
+  margin: 0 auto;
 }
 
-.ecg-monitor__discovery--visible {
+/* Fixed-height upper band for the anchored callout above the active heartbeat */
+.ecg-monitor__callout-band {
+  position: relative;
+  height: 156px;
+}
+
+.ecg-monitor__callout {
+  position: absolute;
+  bottom: 22px;
+  width: min(350px, 100%);
+  border: 1px solid #262626;
+  border-radius: 10px;
+  background: rgba(10, 10, 10, 0.94);
+  padding: 11px 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecg-monitor__callout--visible {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+.ecg-monitor__callout--critical {
+  border-color: rgba(200, 50, 67, 0.58);
+  background: rgba(22, 8, 11, 0.96);
+  box-shadow: 0 0 32px rgba(200, 50, 67, 0.25);
+}
+
+/* Vertical hairline stem anchored at exact apexX% connecting callout to spike */
+.ecg-monitor__stem {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 22px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ecg-monitor__stem--visible {
+  opacity: 1;
+}
+
+.ecg-monitor__stem--neutral {
+  background: linear-gradient(to bottom, #525252, rgba(119, 119, 119, 0.25));
+}
+
+.ecg-monitor__stem--critical {
+  background: linear-gradient(to bottom, #c83243, rgba(200, 50, 67, 0.25));
 }
 
 /* Restrained pulsing blood-red discovery dot */
@@ -68,7 +110,7 @@
   height: 9px;
   border-radius: 50%;
   background: #c83243;
-  box-shadow: 0 0 10px rgba(200, 50, 67, 0.6);
+  box-shadow: 0 0 10px rgba(200, 50, 67, 0.65);
 }
 
 .discovery-pulse::before,
@@ -76,7 +118,7 @@
   content: "";
   position: absolute;
   inset: -3px;
-  border: 1px solid rgba(200, 50, 67, 0.7);
+  border: 1px solid rgba(200, 50, 67, 0.72);
   border-radius: 50%;
   animation: discovery-ring 2.2s ease-out infinite;
 }
@@ -88,7 +130,7 @@
 @keyframes discovery-ring {
   from {
     transform: scale(1);
-    opacity: 0.75;
+    opacity: 0.78;
   }
   to {
     transform: scale(3.5);
@@ -96,18 +138,15 @@
   }
 }
 
-/* Unified SVG waveform container (80-90% of frame width) */
+/* Waveform SVG */
 .ecg-monitor__wave-wrap {
   position: relative;
-  width: 90%;
-  margin: 0 auto;
-  padding: 8px 0 26px;
 }
 
 .research-ecg {
   display: block;
   width: 100%;
-  height: 168px;
+  height: 164px;
 }
 
 .research-ecg__path {
@@ -131,19 +170,38 @@
 
 .ecg-monitor__reveal-rect {
   transform-origin: 0 0;
-  transition: transform 1.6s linear;
 }
 
-.ecg-monitor__apex-marker {
+.ecg-monitor__apex-dot {
   position: absolute;
   pointer-events: none;
   transform: translate(-50%, -50%);
   opacity: 0;
-  transition: opacity 0.45s ease 0.25s;
+  transition: opacity 0.35s ease;
 }
 
-.ecg-monitor__apex-marker--visible {
+.ecg-monitor__apex-dot--visible {
   opacity: 1;
+}
+
+.ecg-monitor__neutral-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #777777;
+  box-shadow: 0 0 6px rgba(161, 161, 170, 0.4);
+}
+
+@media (max-width: 640px) {
+  .ecg-monitor__callout-band {
+    height: 176px;
+  }
+
+  .ecg-monitor__callout {
+    left: 0 !important;
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,8 +211,9 @@
   }
 
   .ecg-monitor__reveal-rect,
-  .ecg-monitor__discovery,
-  .ecg-monitor__apex-marker {
+  .ecg-monitor__callout,
+  .ecg-monitor__stem,
+  .ecg-monitor__apex-dot {
     transition: none !important;
   }
 }

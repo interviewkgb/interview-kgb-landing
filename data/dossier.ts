@@ -73,6 +73,6 @@ export const GROUNDING_LABELS: Record<Grounding, string> = {
 
 export {
   ZEPHYR_DOSSIER_DATASET,
-  ZEPHYR_INVESTIGATION_STAGES,
-  type InvestigationStage,
+  ZEPHYR_RESEARCH_FINDINGS,
+  type ResearchFinding,
 } from "./dossier-zephyr";

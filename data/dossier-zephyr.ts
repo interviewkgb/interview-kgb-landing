@@ -3,113 +3,29 @@ import type {
   DossierSource,
 } from "./dossier";
 
-export interface InvestigationStage {
+export interface ResearchFinding {
+  id: string;
   number: string;
-  label: string;
-  description: string;
-  durationMs: number;
-  statusLabel: string;
-  sourceLabel?: string;
-  sourceUrl?: string;
-  highlight?: "challenge" | "glassdoor" | "ready";
+  category: string;
+  title: string;
+  shortLabel: string;
+  summary: string;
+  sourceUrl: string;
+  sourceLabel: string;
+  grounding: "direct_evidence" | "inferred";
+  color: "neutral" | "critical";
+  /** SVG x-coordinate (out of 1200) of the QRS apex */
+  apexX: number;
+  /** SVG x-coordinate immediately after this heartbeat finishes */
+  endX: number;
+  /** Fast scanning + spike draw duration before holding on the finding */
+  travelDurationMs: number;
+  /** Deliberate hold duration so visitors can read the finding */
+  holdDurationMs: number;
+  ownerName?: string;
+  ownerUrl?: string;
+  ownerRole?: string;
 }
-
-export const ZEPHYR_INVESTIGATION_STAGES: InvestigationStage[] = [
-  {
-    number: "01",
-    label: "Company Intelligence",
-    description:
-      "Inspecting Zephyr Cloud's website, product positioning and public company information.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-    sourceLabel: "zephyr-cloud.io",
-    sourceUrl: "https://zephyr-cloud.io/",
-  },
-  {
-    number: "02",
-    label: "Engineering Architecture",
-    description:
-      "Identifying Module Federation, micro-frontends, deployment architecture, bundlers and infrastructure signals.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-    sourceLabel: "docs.zephyr-cloud.io",
-    sourceUrl: "https://docs.zephyr-cloud.io/",
-  },
-  {
-    number: "03",
-    label: "Engineering Team Research",
-    description:
-      "Analyzing relevant public profiles and technical contributions.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-    sourceLabel: "github.com/ZephyrCloudIO",
-    sourceUrl: "https://github.com/ZephyrCloudIO",
-  },
-  {
-    number: "04",
-    label: "Public Interview Challenge Found",
-    description:
-      "A public coding challenge associated with a Zephyr Cloud engineer (Rodrigo Yokota) was discovered — covering bundling, styling configuration, federated applications, and testing.",
-    durationMs: 4000,
-    statusLabel: "CRITICAL SIGNAL FOUND",
-    sourceLabel: "github.com/ryok90/zephyr-interview",
-    sourceUrl: "https://github.com/ryok90/zephyr-interview",
-    highlight: "challenge",
-  },
-  {
-    number: "05",
-    label: "Candidate Experience Research",
-    description:
-      "Checking Glassdoor interview records; company identity could not be verified as Zephyr Cloud, so unrelated results are excluded from ranking.",
-    durationMs: 2000,
-    statusLabel: "UNVERIFIED · EXCLUDED",
-    sourceLabel: "glassdoor.com",
-    sourceUrl:
-      "https://www.glassdoor.com/Interview/Zephyr-Interview-Questions-E296695.htm",
-    highlight: "glassdoor",
-  },
-  {
-    number: "06",
-    label: "Cross-Referencing Signals",
-    description:
-      "Connecting company architecture, team expertise, public interview challenge scope and role requirements.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-  },
-  {
-    number: "07",
-    label: "Technical Topic Extraction",
-    description:
-      "Identifying relevant engineering subjects and likely interview areas.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-  },
-  {
-    number: "08",
-    label: "Question Ranking",
-    description:
-      "Prioritizing questions according to evidence strength, role relevance and independent supporting signals.",
-    durationMs: 2000,
-    statusLabel: "MONITORING",
-  },
-  {
-    number: "09",
-    label: "Generating Practice Questions",
-    description:
-      "Creating realistic technical practice questions with source references.",
-    durationMs: 2200,
-    statusLabel: "SYNTHESIZING",
-  },
-  {
-    number: "10",
-    label: "Intelligence Briefing Ready",
-    description:
-      "Organizing findings into the final company-specific dossier.",
-    durationMs: 2000,
-    statusLabel: "BRIEFING READY",
-    highlight: "ready",
-  },
-];
 
 const SRC_WEBSITE: DossierSource = {
   citeIndex: 1,
@@ -192,6 +108,119 @@ const SRC_GLASSDOOR_CA: DossierSource = {
   url: "https://www.glassdoor.com/Interview/Zephyr-CA-Interview-Questions-E1551802.htm",
   verificationStatus: "unverified_excluded",
 };
+
+/**
+ * Six meaningful Zephyr Cloud research findings mapped 1-to-1 to the six
+ * major heartbeats in the ECG monitor. Heartbeat 02 is the critical red
+ * public interview challenge discovery.
+ */
+export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
+  {
+    id: "deployment-architecture",
+    number: "01",
+    category: "Deployment Architecture",
+    title: "Every build gets its own live URL.",
+    shortLabel: "Every build gets its own live URL",
+    summary:
+      "Zephyr's public product docs describe independent build deployments, letting teams preview and test every build before explicitly releasing to production.",
+    sourceUrl: SRC_WEBSITE.url!,
+    sourceLabel: SRC_WEBSITE.domain,
+    grounding: "direct_evidence",
+    color: "neutral",
+    apexX: 165,
+    endX: 230,
+    travelDurationMs: 450,
+    holdDurationMs: 2800,
+  },
+  {
+    id: "public-interview-challenge",
+    number: "02",
+    category: "Public Interview Challenge Found",
+    title: "PUBLIC INTERVIEW CHALLENGE FOUND",
+    shortLabel: "PUBLIC INTERVIEW CHALLENGE FOUND",
+    summary:
+      "A public coding challenge associated with a Zephyr Cloud Platform Engineer was found on GitHub.",
+    sourceUrl: SRC_CHALLENGE.url!,
+    sourceLabel: "ryok90/zephyr-interview",
+    grounding: "direct_evidence",
+    color: "critical",
+    apexX: 355,
+    endX: 430,
+    travelDurationMs: 1150,
+    holdDurationMs: 4000,
+    ownerName: "Rodrigo Yokota",
+    ownerUrl: SRC_RODRIGO.url!,
+    ownerRole: "Platform Engineer · Zephyr Cloud",
+  },
+  {
+    id: "module-federation",
+    number: "03",
+    category: "Module Federation",
+    title: "Module Federation is central to Zephyr's engineering ecosystem.",
+    shortLabel: "Module Federation signals",
+    summary:
+      "Zephyr's product and engineering footprint emphasize federated applications, independently deployed frontend modules, and runtime integration.",
+    sourceUrl: SRC_WEBSITE.url!,
+    sourceLabel: SRC_WEBSITE.domain,
+    grounding: "direct_evidence",
+    color: "neutral",
+    apexX: 545,
+    endX: 610,
+    travelDurationMs: 550,
+    holdDurationMs: 2400,
+  },
+  {
+    id: "bundler-ecosystem",
+    number: "04",
+    category: "Bundler Ecosystem",
+    title: "Multiple bundlers are supported.",
+    shortLabel: "Multi-bundler ecosystem",
+    summary:
+      "Public Zephyr materials identify integrations involving Vite, Rspack, Rsbuild, Webpack, and other modern build tools.",
+    sourceUrl: SRC_WEBSITE.url!,
+    sourceLabel: SRC_WEBSITE.domain,
+    grounding: "direct_evidence",
+    color: "neutral",
+    apexX: 725,
+    endX: 790,
+    travelDurationMs: 550,
+    holdDurationMs: 2400,
+  },
+  {
+    id: "release-management",
+    number: "05",
+    category: "Release Management",
+    title: "Production releases are separated from deployments.",
+    shortLabel: "Separated production releases",
+    summary:
+      "Zephyr describes immutable builds, controlled environment releases, rollbacks, and permanent preview URLs.",
+    sourceUrl: SRC_WEBSITE.url!,
+    sourceLabel: SRC_WEBSITE.domain,
+    grounding: "direct_evidence",
+    color: "neutral",
+    apexX: 900,
+    endX: 965,
+    travelDurationMs: 550,
+    holdDurationMs: 2400,
+  },
+  {
+    id: "agentic-engineering",
+    number: "06",
+    category: "Agentic Engineering",
+    title: "Coding agents can deploy while people control production releases.",
+    shortLabel: "Agentic deployment guardrails",
+    summary:
+      "Zephyr publicly describes agent deployment workflows, isolated previews, team review, and human-controlled release guardrails.",
+    sourceUrl: SRC_WEBSITE.url!,
+    sourceLabel: SRC_WEBSITE.domain,
+    grounding: "direct_evidence",
+    color: "neutral",
+    apexX: 1075,
+    endX: 1140,
+    travelDurationMs: 600,
+    holdDurationMs: 2400,
+  },
+];
 
 export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
   meta: {
