@@ -146,19 +146,18 @@ body {
   }
 }
 
-@keyframes run-cta-ring {
+@keyframes run-cta-pulse {
   0% {
-    inset: 0;
-    border-color: rgba(167, 243, 208, 0.42);
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.16);
-    opacity: 0.9;
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
   }
-  80%,
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
   100% {
-    inset: -10px;
-    border-color: rgba(167, 243, 208, 0);
-    box-shadow: 0 0 14px 1px rgba(52, 211, 153, 0);
-    opacity: 0;
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
   }
 }
 
@@ -174,29 +173,16 @@ body {
   animation: demo-frame-aura 4.5s ease-in-out infinite;
 }
 
-.btn-run-cta {
-  position: relative;
+.btn-run-pulse {
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  animation: run-cta-pulse 1.8s ease-out infinite;
+  will-change: transform, box-shadow;
 }
 
-.btn-run-cta::before,
-.btn-run-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(167, 243, 208, 0.4);
-  pointer-events: none;
-  animation: run-cta-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.btn-run-cta::after {
-  animation-delay: 1.4s;
-}
-
-.btn-run-cta:hover::before,
-.btn-run-cta:hover::after {
+.btn-run-pulse:hover,
+.btn-run-pulse:focus-visible {
   animation: none;
-  opacity: 0;
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,14 +199,8 @@ body {
   .animate-scan-sweep,
   .animate-signal-dash,
   .animate-demo-aura,
-  .btn-run-cta::before,
-  .btn-run-cta::after {
+  .btn-run-pulse {
     animation: none;
-  }
-
-  .btn-run-cta::before,
-  .btn-run-cta::after {
-    opacity: 0;
   }
 }
 

@@ -182,7 +182,9 @@ export function ZephyrInvestigationDemo() {
 
                 <button
                   type="submit"
-                  className="btn-run-cta inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-zinc-100 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                  className={`${
+                    isIdle ? "btn-run-pulse" : ""
+                  } inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-100 disabled:opacity-40 disabled:pointer-events-none cursor-pointer`}
                 >
                   Run Sample Investigation
                 </button>
