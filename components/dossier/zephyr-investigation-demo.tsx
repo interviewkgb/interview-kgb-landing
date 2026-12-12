@@ -168,17 +168,31 @@ export function ZephyrInvestigationDemo() {
                 <label htmlFor="depth" className={LABEL_CLASSES}>
                   Depth
                 </label>
-                <select
-                  id="depth"
-                  name="depth"
-                  value={depth}
-                  onChange={(e) => setDepth(e.target.value)}
-                  className={INPUT_CLASSES}
-                >
-                  <option value="quick">Quick</option>
-                  <option value="standard">Standard</option>
-                  <option value="deep">Deep</option>
-                </select>
+                <div className="relative">
+                  <select
+                    id="depth"
+                    name="depth"
+                    value={depth}
+                    onChange={(e) => setDepth(e.target.value)}
+                    className={`${INPUT_CLASSES} w-full appearance-none pr-9`}
+                  >
+                    <option value="quick">Quick</option>
+                    <option value="standard">Standard</option>
+                    <option value="deep">Deep</option>
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
               </div>
 
               <div className="sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-2">
