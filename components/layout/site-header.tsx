@@ -36,10 +36,26 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-neutral-400 transition-colors hover:text-white focus-visible:text-emerald-400"
+                className={
+                  item.highlight
+                    ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.2)] transition-all hover:border-emerald-400/70 hover:bg-emerald-500/20 hover:text-emerald-200"
+                    : "text-neutral-400 transition-colors hover:text-white focus-visible:text-emerald-400"
+                }
                 onClick={() => setIsOpen(false)}
               >
-                {item.label}
+                {item.highlight && (
+                  <span className="relative inline-flex h-1.5 w-1.5 shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"
+                    />
+                  </span>
+                )}
+                <span>{item.label}</span>
               </Link>
             ))}
             <Link
@@ -87,10 +103,20 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors"
+                className={
+                  item.highlight
+                    ? "flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15 hover:text-emerald-200"
+                    : "block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors"
+                }
                 onClick={() => setIsOpen(false)}
               >
-                {item.label}
+                {item.highlight && (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"
+                  />
+                )}
+                <span>{item.label}</span>
               </Link>
             ))}
             <div className="pt-2">

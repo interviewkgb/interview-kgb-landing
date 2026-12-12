@@ -1,10 +1,11 @@
 export interface NavItem {
   href: string;
   label: string;
+  highlight?: boolean;
 }
 
 export const NAVIGATION: NavItem[] = [
-  { href: "#the-dossier", label: "The Dossier" },
+  { href: "#the-dossier", label: "Try it yourself!", highlight: true },
   { href: "#how-it-works", label: "How It Works" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
