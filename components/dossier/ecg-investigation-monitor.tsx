@@ -11,7 +11,7 @@ export interface EcgInvestigationMonitorProps {
   onSkip: () => void;
 }
 
-const TOTAL_DURATION_MS = 20450;
+const TOTAL_DURATION_MS = 10225;
 const VIEWBOX_WIDTH = 1200;
 const VIEWBOX_HEIGHT = 216;
 

@@ -136,7 +136,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 120,
     apexY: 104,
     revealAtX: 142,
-    revealAtMs: 450,
+    revealAtMs: 225,
   },
   {
     id: "public-interview-challenge",
@@ -153,7 +153,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 320,
     apexY: 58,
     revealAtX: 348,
-    revealAtMs: 3450,
+    revealAtMs: 1725,
   },
   {
     id: "module-federation",
@@ -170,7 +170,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 515,
     apexY: 144,
     revealAtX: 537,
-    revealAtMs: 6950,
+    revealAtMs: 3475,
   },
   {
     id: "bundler-ecosystem",
@@ -187,7 +187,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 705,
     apexY: 104,
     revealAtX: 728,
-    revealAtMs: 10450,
+    revealAtMs: 5225,
   },
   {
     id: "release-management",
@@ -204,7 +204,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 895,
     apexY: 64,
     revealAtX: 922,
-    revealAtMs: 13950,
+    revealAtMs: 6975,
   },
   {
     id: "agentic-engineering",
@@ -221,7 +221,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     apexX: 1085,
     apexY: 142,
     revealAtX: 1106,
-    revealAtMs: 17450,
+    revealAtMs: 8725,
   },
 ];
 
