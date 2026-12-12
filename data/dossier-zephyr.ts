@@ -207,7 +207,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
   challengeDiscovery: {
     badgeLabel: "PUBLIC INTERVIEW CHALLENGE FOUND",
     summary:
-      "A public Zephyr interview challenge repository is associated with a Platform Engineer at Zephyr Cloud.",
+      "A publicly available coding challenge associated with a Platform Engineer at Zephyr Cloud was discovered during the investigation.",
     repoName: "ryok90/zephyr-interview",
     repoUrl: "https://github.com/ryok90/zephyr-interview",
     ownerName: "Rodrigo Yokota",
@@ -217,7 +217,7 @@ export const ZEPHYR_DOSSIER_DATASET: DossierDataset = {
       "Bundling process debugging",
       "Styling configuration",
       "Federated applications",
-      "Automated testing",
+      "Testing",
     ],
     qualification:
       "Important qualification: Verifies a public repository titled Zephyr Interview Challenge owned by an engineer whose public profile identifies him as a Platform Engineer at Zephyr Cloud. It does not establish that every candidate receives this exact assessment or that Rodrigo is the interviewer.",
