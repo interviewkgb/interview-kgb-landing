@@ -11,7 +11,6 @@ import { ComparisonSection } from "@/components/sections/comparison-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { AudienceSection } from "@/components/sections/audience-section";
 import { EarlyAccessSection } from "@/components/sections/early-access-section";
-import { MiniKgbSection } from "@/components/sections/mini-kgb-section";
 import { FAQSection } from "@/components/sections/faq-section";
 
 export const metadata: Metadata = {
@@ -42,7 +41,6 @@ export default function Home() {
         <TestimonialsSection />
         <AudienceSection />
         <EarlyAccessSection />
-        <MiniKgbSection />
         <FAQSection />
       </main>
       <SiteFooter />
