@@ -13,7 +13,7 @@ export function DossierFrame({ children, className }: DossierFrameProps) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-neutral-800 bg-[#070708] shadow-[0_32px_100px_rgba(0,0,0,0.85)]",
+        "relative overflow-hidden rounded-2xl border border-neutral-700/80 bg-[#070708] shadow-[0_0_0_1px_rgba(16,185,129,0.14),0_28px_90px_rgba(0,0,0,0.95),0_0_75px_rgba(16,185,129,0.13)]",
         className
       )}
     >

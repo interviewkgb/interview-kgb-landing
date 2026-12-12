@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   ZEPHYR_DOSSIER_DATASET,
   ZEPHYR_INVESTIGATION_STAGES,
@@ -12,13 +12,29 @@ type DemoPhase = "idle" | "investigating" | "ready";
 
 const STAGE_INTERVAL_MS = 380;
 
+const INPUT_CLASSES =
+  "rounded-lg border border-neutral-800 bg-black px-3.5 py-2 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:border-neutral-500 focus:ring-1 focus:ring-neutral-500";
+
+const LABEL_CLASSES =
+  "text-xs font-medium uppercase tracking-wide text-neutral-300";
+
 /**
- * Interactive preconfigured Zephyr Cloud investigation demo modeled on
- * GranularSourceControls.tsx + Live Progress in interview-questions-investigator/frontend.
+ * Interactive preconfigured Zephyr Cloud investigation demo using the exact
+ * form & control styling from GranularSourceControls.tsx in
+ * interview-questions-investigator/frontend.
  */
 export function ZephyrInvestigationDemo() {
   const [phase, setPhase] = useState<DemoPhase>("idle");
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
+
+  // Interactive form controls matching GranularSourceControls.tsx
+  const [depth, setDepth] = useState("deep");
+  const [profilesLimit, setProfilesLimit] = useState("25");
+  const [scraperMode, setScraperMode] = useState("Full ($8 per 1k)");
+  const [glassdoorLimit, setGlassdoorLimit] = useState("25");
+  const [glassdoorCommand, setGlassdoorCommand] = useState("interviews");
+  const [enrichmentOpen, setEnrichmentOpen] = useState(false);
+  const [jdKind, setJdKind] = useState<"text" | "url">("text");
 
   const startDemo = useCallback(() => {
     if (
@@ -31,6 +47,14 @@ export function ZephyrInvestigationDemo() {
     setCurrentStageIndex(0);
     setPhase("investigating");
   }, []);
+
+  const handleSubmit = useCallback(
+    (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      startDemo();
+    },
+    [startDemo]
+  );
 
   const skipToBriefing = useCallback(() => {
     setPhase("ready");
@@ -97,7 +121,7 @@ export function ZephyrInvestigationDemo() {
           <span className="text-neutral-700">/</span>
           <span className="font-mono text-xs text-neutral-400">
             {phase === "idle"
-              ? "Investigation Cockpit"
+              ? "New Investigation"
               : "Running Sample Investigation"}
           </span>
         </div>
@@ -113,106 +137,298 @@ export function ZephyrInvestigationDemo() {
       </div>
 
       {phase === "idle" ? (
-        <div className="p-5 sm:px-8 sm:py-7 space-y-5">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-400">
-              Interactive Product Walkthrough
-            </p>
-            <h3 className="mt-1 text-lg sm:text-xl font-semibold tracking-tight text-white">
-              Investigate your next interview
-            </h3>
-            <p className="mt-1 text-xs sm:text-sm text-neutral-400">
-              Run a preconfigured demonstration on{" "}
-              <span className="text-neutral-200 font-medium">
-                {meta.company}
-              </span>{" "}
-              to see how Interview KGB connects public company, team, and
-              repository signals into one briefing.
-            </p>
-          </div>
+        <div className="p-5 sm:px-8 sm:py-6">
+          <div className="rounded-xl border border-neutral-800/80 bg-neutral-950/40 p-5 backdrop-blur-sm transition-all hover:border-neutral-700/80">
+            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-4">
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor="demo-company" className={LABEL_CLASSES}>
+                  Company
+                </label>
+                <input
+                  id="demo-company"
+                  name="company"
+                  value={meta.company}
+                  readOnly
+                  aria-invalid="false"
+                  placeholder="Google"
+                  className={INPUT_CLASSES}
+                />
+              </div>
 
-          {/* Prefilled Cockpit Form (mirrors GranularSourceControls.tsx) */}
-          <div className="grid gap-3.5 sm:grid-cols-12">
-            <div className="flex flex-col gap-1.5 sm:col-span-5">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-neutral-300">
-                Company
-              </span>
-              <div className="flex h-11 items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-black px-3.5 text-sm text-neutral-100">
-                <span className="font-medium">{meta.company}</span>
-                <a
-                  href={meta.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors"
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="demo-role" className={LABEL_CLASSES}>
+                  Role
+                </label>
+                <input
+                  id="demo-role"
+                  name="role"
+                  value={meta.role}
+                  readOnly
+                  aria-invalid="false"
+                  placeholder="Senior Software Engineer"
+                  className={INPUT_CLASSES}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="depth" className={LABEL_CLASSES}>
+                  Depth
+                </label>
+                <select
+                  id="depth"
+                  name="depth"
+                  value={depth}
+                  onChange={(e) => setDepth(e.target.value)}
+                  className={INPUT_CLASSES}
                 >
-                  {meta.websiteDomain} ↗
-                </a>
+                  <option value="quick">Quick</option>
+                  <option value="standard">Standard</option>
+                  <option value="deep">Deep</option>
+                </select>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-1.5 sm:col-span-4">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-neutral-300">
-                Target Role
-              </span>
-              <div className="flex h-11 items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-black px-3.5 text-sm text-neutral-100">
-                <span className="font-medium">{meta.role}</span>
-                <span className="rounded border border-amber-500/25 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
-                  Demo Role
-                </span>
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label
+                  htmlFor="linkedin-profiles-limit"
+                  className={LABEL_CLASSES}
+                >
+                  Profile Count
+                </label>
+                <select
+                  id="linkedin-profiles-limit"
+                  name="linkedin-profiles-limit"
+                  value={profilesLimit}
+                  onChange={(e) => setProfilesLimit(e.target.value)}
+                  className={INPUT_CLASSES}
+                >
+                  <option value="10">10 profiles (Quick / Focused)</option>
+                  <option value="25">25 profiles (Standard / Recommended)</option>
+                  <option value="50">50 profiles (Deep / Comprehensive)</option>
+                  <option value="100">100 profiles (Enterprise Max)</option>
+                </select>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-1.5 sm:col-span-3">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-neutral-300">
-                Depth
-              </span>
-              <div
-                aria-label="Investigation depth: Deep"
-                className="grid h-11 grid-cols-3 items-center gap-1 rounded-lg border border-neutral-800 bg-black p-1 font-mono text-[11px]"
-              >
-                <span className="text-center text-neutral-500">Quick</span>
-                <span className="text-center text-neutral-500">Std</span>
-                <span className="rounded bg-neutral-800 py-1 text-center font-semibold text-emerald-300">
-                  Deep
-                </span>
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label
+                  htmlFor="linkedin-profile-scraper-mode"
+                  className={LABEL_CLASSES}
+                >
+                  Scraper Mode
+                </label>
+                <select
+                  id="linkedin-profile-scraper-mode"
+                  name="linkedin-profile-scraper-mode"
+                  value={scraperMode}
+                  onChange={(e) => setScraperMode(e.target.value)}
+                  className={INPUT_CLASSES}
+                >
+                  <option value="Full ($8 per 1k)">
+                    Full Profile ($8 / 1k) — Complete history &amp; skills
+                    (Recommended)
+                  </option>
+                  <option value="Short ($4 per 1k)">
+                    Short Profile ($4 / 1k) — Name, title, location
+                  </option>
+                  <option value="Full + email search ($12 per 1k)">
+                    Full + Email ($12 / 1k) — Full data + email discovery
+                  </option>
+                </select>
               </div>
-            </div>
-          </div>
 
-          {/* Enrichment / JD status row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-800/80 bg-neutral-950/70 px-3.5 py-2.5 text-xs text-neutral-400">
-            <span>
-              <strong className="font-medium text-neutral-200">
-                Job Description:
-              </strong>{" "}
-              None attached — demonstration uses verified public company,
-              team, and GitHub signals.
-            </span>
-            <span className="font-mono text-[11px] text-neutral-500">
-              {meta.roleNote}
-            </span>
-          </div>
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor="glassdoor-max-items" className={LABEL_CLASSES}>
+                  Glassdoor Record Count
+                </label>
+                <select
+                  id="glassdoor-max-items"
+                  name="glassdoor-max-items"
+                  value={glassdoorLimit}
+                  onChange={(e) => setGlassdoorLimit(e.target.value)}
+                  className={INPUT_CLASSES}
+                >
+                  <option value="10">10 records (Quick / Focused)</option>
+                  <option value="25">25 records (Standard / Recommended)</option>
+                  <option value="50">50 records (Deep / Comprehensive)</option>
+                  <option value="100">100 records (Maximum)</option>
+                </select>
+              </div>
 
-          {/* Launch CTA + Honest Concept Disclosure */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-            <button
-              type="button"
-              onClick={startDemo}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-400 px-6 py-3 text-sm font-semibold text-neutral-950 shadow-[0_0_30px_rgba(16,185,129,0.28)] transition-all hover:bg-emerald-300 cursor-pointer"
-            >
-              <span>Run Sample Investigation</span>
-              <span aria-hidden="true">→</span>
-            </button>
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor="glassdoor-command" className={LABEL_CLASSES}>
+                  Glassdoor Collection Type
+                </label>
+                <select
+                  id="glassdoor-command"
+                  name="glassdoor-command"
+                  value={glassdoorCommand}
+                  onChange={(e) => setGlassdoorCommand(e.target.value)}
+                  className={INPUT_CLASSES}
+                >
+                  <option value="interviews">Interview Experiences</option>
+                  <option value="reviews">Company Reviews</option>
+                </select>
+              </div>
 
-            <p className="font-mono text-[11px] text-neutral-500">
-              Concept preview with precomputed research data — not a live scrape
-              or API request.
-            </p>
+              <div className="sm:col-span-4">
+                <button
+                  type="button"
+                  aria-expanded={enrichmentOpen}
+                  onClick={() => setEnrichmentOpen((prev) => !prev)}
+                  className="flex w-full items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-sm font-medium text-neutral-300 transition-all hover:border-neutral-700 hover:bg-neutral-900/70 cursor-pointer"
+                >
+                  <span className="text-xs">{enrichmentOpen ? "▾" : "▸"}</span>
+                  <span>
+                    Enrich Opportunity (Job Description, Interviewer, Website)
+                  </span>
+                  <span className="ml-auto rounded-full bg-neutral-700 px-2 py-0.5 text-xs text-neutral-300">
+                    1 detail attached
+                  </span>
+                </button>
+              </div>
+
+              {enrichmentOpen && (
+                <div className="sm:col-span-4 grid gap-3 border-t border-neutral-800/80 pt-3">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="website-url" className={LABEL_CLASSES}>
+                      Company Website
+                    </label>
+                    <input
+                      id="website-url"
+                      name="website-url"
+                      value={meta.websiteUrl}
+                      readOnly
+                      placeholder="https://stripe.com"
+                      className={INPUT_CLASSES}
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="glassdoor-url" className={LABEL_CLASSES}>
+                      Glassdoor Company URL
+                    </label>
+                    <input
+                      id="glassdoor-url"
+                      name="glassdoor-url"
+                      value=""
+                      readOnly
+                      placeholder="https://www.glassdoor.com/Overview/Working-at-Company-EI_IE123456.htm"
+                      aria-describedby="glassdoor-url-help"
+                      className={INPUT_CLASSES}
+                    />
+                    <p id="glassdoor-url-help" className="text-xs text-neutral-400">
+                      Paste the company&apos;s Glassdoor profile URL. Used to
+                      collect company reviews and interview experiences.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <span className={LABEL_CLASSES}>Job Description</span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        aria-pressed={jdKind === "text"}
+                        onClick={() => setJdKind("text")}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                          jdKind === "text"
+                            ? "border-neutral-800 bg-neutral-900 text-white"
+                            : "border-neutral-800 bg-neutral-900/40 text-neutral-300 hover:border-neutral-700 hover:bg-neutral-900/70"
+                        }`}
+                      >
+                        Text
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={jdKind === "url"}
+                        onClick={() => setJdKind("url")}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                          jdKind === "url"
+                            ? "border-neutral-800 bg-neutral-900 text-white"
+                            : "border-neutral-800 bg-neutral-900/40 text-neutral-300 hover:border-neutral-700 hover:bg-neutral-900/70"
+                        }`}
+                      >
+                        URL
+                      </button>
+                    </div>
+                    <textarea
+                      id="jd-value"
+                      name="jd-value"
+                      rows={2}
+                      readOnly
+                      value=""
+                      placeholder="Optional in this demo — click Run Sample Investigation to inspect public Zephyr Cloud signals…"
+                      className={INPUT_CLASSES}
+                    />
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="interviewer-name" className={LABEL_CLASSES}>
+                        Interviewer Name
+                      </label>
+                      <input
+                        id="interviewer-name"
+                        name="interviewer-name"
+                        value=""
+                        readOnly
+                        placeholder="Taylor Swift"
+                        className={INPUT_CLASSES}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="interviewer-email" className={LABEL_CLASSES}>
+                        Interviewer Email
+                      </label>
+                      <input
+                        id="interviewer-email"
+                        name="interviewer-email"
+                        value=""
+                        readOnly
+                        placeholder="hiring@stripe.com"
+                        className={INPUT_CLASSES}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="interviewer-github" className={LABEL_CLASSES}>
+                        GitHub / LinkedIn URL
+                      </label>
+                      <input
+                        id="interviewer-github"
+                        name="interviewer-github"
+                        value=""
+                        readOnly
+                        placeholder="https://github.com/stripe"
+                        className={INPUT_CLASSES}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div className="rounded border border-neutral-800 bg-neutral-900/80 px-2.5 py-1 text-xs text-neutral-300">
+                  Preconfigured demo: <strong>{meta.company}</strong> •{" "}
+                  {meta.role} (precomputed public signals)
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 ml-auto">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-all hover:bg-neutral-200 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none shadow-sm cursor-pointer"
+                  >
+                    Run Sample Investigation
+                  </button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       ) : (
         /* Live Progress Sequence (mirrors Live progress section in original frontend) */
-        <div className="p-5 sm:px-8 sm:py-7 space-y-5" role="status" aria-live="polite">
+        <div
+          className="p-5 sm:px-8 sm:py-7 space-y-5"
+          role="status"
+          aria-live="polite"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2.5">
@@ -302,8 +518,10 @@ export function ZephyrInvestigationDemo() {
             {ZEPHYR_INVESTIGATION_STAGES.map((stage, idx) => {
               const isDone = idx < currentStageIndex;
               const isActive = idx === currentStageIndex;
-              const isChallenge = stage.highlight === "challenge" && (isDone || isActive);
-              const isGlassdoor = stage.highlight === "glassdoor" && glassdoorChecked;
+              const isChallenge =
+                stage.highlight === "challenge" && (isDone || isActive);
+              const isGlassdoor =
+                stage.highlight === "glassdoor" && glassdoorChecked;
 
               return (
                 <li
