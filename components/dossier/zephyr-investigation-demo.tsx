@@ -76,6 +76,7 @@ export function ZephyrInvestigationDemo() {
           : undefined
       }
       topHighlightClassName={isIdle ? "via-accent-crimson-light/75" : undefined}
+      animatedBorder
     >
       {/* Top Cockpit Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 px-5 py-2.5 sm:px-8">

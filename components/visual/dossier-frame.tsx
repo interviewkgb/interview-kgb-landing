@@ -4,6 +4,7 @@ export interface DossierFrameProps {
   children: React.ReactNode;
   className?: string;
   topHighlightClassName?: string;
+  animatedBorder?: boolean;
 }
 
 /**
@@ -34,6 +35,7 @@ export function DossierFrame({
   children,
   className,
   topHighlightClassName,
+  animatedBorder = false,
 }: DossierFrameProps) {
   return (
     <div
@@ -51,6 +53,9 @@ export function DossierFrame({
         )}
       />
       <DossierCornerReticles />
+      {animatedBorder && (
+        <div aria-hidden="true" className="demo-animated-border" />
+      )}
       {children}
     </div>
   );

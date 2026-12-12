@@ -190,6 +190,75 @@ body {
   transform: scale(1);
 }
 
+/* Hero dossier frame — 1s perimeter draw-in + continuous 120deg noir shimmer.
+   Percentage-based clip-path and mask-composite keep the 2px border aligned
+   to rounded-2xl at any width and while the card expands. */
+@keyframes demo-border-gradient {
+  0% {
+    background-position: 14% 0%;
+  }
+  50% {
+    background-position: 87% 100%;
+  }
+  100% {
+    background-position: 14% 0%;
+  }
+}
+
+@keyframes demo-border-draw {
+  0% {
+    clip-path: polygon(50% 50%, 0% 100%, 0% 100%, 0% 100%, 0% 100%, 0% 100%);
+  }
+  25% {
+    clip-path: polygon(50% 50%, 0% 100%, 0% 0%, 0% 0%, 0% 0%, 0% 0%);
+  }
+  50% {
+    clip-path: polygon(50% 50%, 0% 100%, 0% 0%, 100% 0%, 100% 0%, 100% 0%);
+  }
+  75% {
+    clip-path: polygon(50% 50%, 0% 100%, 0% 0%, 100% 0%, 100% 100%, 100% 100%);
+  }
+  100% {
+    clip-path: polygon(50% 50%, 0% 100%, 0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+.demo-animated-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 20;
+  background: linear-gradient(
+    120deg,
+    rgba(239, 35, 60, 0.92),
+    rgba(212, 184, 120, 0.85),
+    rgba(225, 29, 46, 0.25),
+    rgba(212, 184, 120, 0.85),
+    rgba(239, 35, 60, 0.92)
+  );
+  background-size: 400% 400%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation:
+    demo-border-gradient 3s ease-in-out infinite,
+    demo-border-draw 1s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-animated-border {
+    animation: none;
+    clip-path: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
