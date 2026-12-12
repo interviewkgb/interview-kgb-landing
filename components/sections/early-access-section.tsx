@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 const BENEFITS = [
   "Free beta access during the founding testing period.",
+  "BYOK (Bring Your Own Key) support—test with your own LLM providers and API keys.",
   "Early product access before public release.",
   "Priority onboarding for your upcoming interview loops.",
   "Direct opportunity to influence product development.",
