@@ -1,0 +1,153 @@
+/* Forensic ECG Investigation Monitor — restricted monochromatic + #C83243 palette */
+.ecg-monitor {
+  position: relative;
+  overflow: hidden;
+  background-color: #050505;
+  color: #f3f4f6;
+}
+
+.ecg-monitor__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.ecg-monitor__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 32%,
+    rgba(5, 5, 5, 0.88) 96%
+  );
+}
+
+.ecg-monitor__alert {
+  position: relative;
+  border: 1px solid #222222;
+  background-color: #0a0a0a;
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    background-color 0.45s ease;
+}
+
+.ecg-monitor__alert--critical {
+  border-color: rgba(200, 50, 67, 0.6);
+  background-color: rgba(200, 50, 67, 0.07);
+  box-shadow: 0 0 36px rgba(200, 50, 67, 0.35);
+}
+
+.ecg-monitor__alert--persisted {
+  border-color: rgba(200, 50, 67, 0.38);
+  background-color: rgba(200, 50, 67, 0.04);
+}
+
+/* Pulsing blood-red discovery marker */
+.discovery-pulse {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c83243;
+  box-shadow: 0 0 12px rgba(200, 50, 67, 0.65);
+}
+
+.discovery-pulse::before,
+.discovery-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(200, 50, 67, 0.75);
+  border-radius: 50%;
+  animation: discovery-ring 2s ease-out infinite;
+}
+
+.discovery-pulse::after {
+  animation-delay: 1s;
+}
+
+@keyframes discovery-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.8);
+    opacity: 0;
+  }
+}
+
+/* ECG SVG waveform */
+.research-ecg {
+  display: block;
+  width: 100%;
+  height: 156px;
+}
+
+.ecg-secondary {
+  stroke: #414141;
+  animation: ecg-flow-slow 7s linear infinite;
+}
+
+.ecg-base {
+  stroke: #777777;
+  animation: ecg-flow 4s linear infinite;
+  transition: opacity 0.6s ease;
+}
+
+.ecg-base--settled {
+  opacity: 0.25;
+  animation-play-state: paused;
+}
+
+.ecg-flat {
+  stroke: #a1a1aa;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.ecg-flat--visible {
+  opacity: 0.9;
+}
+
+.ecg-discovery-spike {
+  stroke: #c83243;
+  filter: drop-shadow(0 0 8px rgba(200, 50, 67, 0.55));
+  animation: ecg-spike-flow 2.4s linear infinite;
+}
+
+@keyframes ecg-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes ecg-flow-slow {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes ecg-spike-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-pulse::before,
+  .discovery-pulse::after,
+  .ecg-secondary,
+  .ecg-base,
+  .ecg-discovery-spike {
+    animation: none !important;
+  }
+}

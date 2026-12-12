@@ -6,52 +6,108 @@ import type {
 export interface InvestigationStage {
   number: string;
   label: string;
-  detail: string;
-  highlight?: "challenge" | "glassdoor";
+  description: string;
+  durationMs: number;
+  statusLabel: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  highlight?: "challenge" | "glassdoor" | "ready";
 }
 
 export const ZEPHYR_INVESTIGATION_STAGES: InvestigationStage[] = [
   {
     number: "01",
-    label: "Company and product research",
-    detail: "zephyr-cloud.io · docs.zephyr-cloud.io · deployment & release model",
+    label: "Company Intelligence",
+    description:
+      "Inspecting Zephyr Cloud's website, product positioning and public company information.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
+    sourceLabel: "zephyr-cloud.io",
+    sourceUrl: "https://zephyr-cloud.io/",
   },
   {
     number: "02",
-    label: "Engineering architecture analysis",
-    detail: "Module Federation · Rspack · Webpack · Vite · Rsbuild · Nx",
+    label: "Engineering Architecture",
+    description:
+      "Identifying Module Federation, micro-frontends, deployment architecture, bundlers and infrastructure signals.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
+    sourceLabel: "docs.zephyr-cloud.io",
+    sourceUrl: "https://docs.zephyr-cloud.io/",
   },
   {
     number: "03",
-    label: "Public engineering-team profile analysis",
-    detail: "Rodrigo Yokota (GitHub) · Néstor López (LinkedIn)",
+    label: "Engineering Team Research",
+    description:
+      "Analyzing relevant public profiles and technical contributions.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
+    sourceLabel: "github.com/ZephyrCloudIO",
+    sourceUrl: "https://github.com/ZephyrCloudIO",
   },
   {
     number: "04",
-    label: "Public interview challenge discovery",
-    detail: "Repository located: ryok90/zephyr-interview",
+    label: "Public Interview Challenge Found",
+    description:
+      "A public coding challenge associated with a Zephyr Cloud engineer (Rodrigo Yokota) was discovered — covering bundling, styling configuration, federated applications, and testing.",
+    durationMs: 4000,
+    statusLabel: "CRITICAL SIGNAL FOUND",
+    sourceLabel: "github.com/ryok90/zephyr-interview",
+    sourceUrl: "https://github.com/ryok90/zephyr-interview",
     highlight: "challenge",
   },
   {
     number: "05",
-    label: "Candidate interview experience research",
-    detail: "Glassdoor records checked · company match unverified · excluded",
+    label: "Candidate Experience Research",
+    description:
+      "Checking Glassdoor interview records; company identity could not be verified as Zephyr Cloud, so unrelated results are excluded from ranking.",
+    durationMs: 2000,
+    statusLabel: "UNVERIFIED · EXCLUDED",
+    sourceLabel: "glassdoor.com",
+    sourceUrl:
+      "https://www.glassdoor.com/Interview/Zephyr-Interview-Questions-E296695.htm",
     highlight: "glassdoor",
   },
   {
     number: "06",
-    label: "Evidence cross-referencing",
-    detail: "Connecting public challenge scope with platform architecture",
+    label: "Cross-Referencing Signals",
+    description:
+      "Connecting company architecture, team expertise, public interview challenge scope and role requirements.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
   },
   {
     number: "07",
-    label: "Interview topic ranking",
-    detail: "Prioritizing technical themes by supporting evidence strength",
+    label: "Technical Topic Extraction",
+    description:
+      "Identifying relevant engineering subjects and likely interview areas.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
   },
   {
     number: "08",
-    label: "Intelligence briefing generation",
-    detail: "Assembling structured dossier, source links & practice questions",
+    label: "Question Ranking",
+    description:
+      "Prioritizing questions according to evidence strength, role relevance and independent supporting signals.",
+    durationMs: 2000,
+    statusLabel: "MONITORING",
+  },
+  {
+    number: "09",
+    label: "Generating Practice Questions",
+    description:
+      "Creating realistic technical practice questions with source references.",
+    durationMs: 2200,
+    statusLabel: "SYNTHESIZING",
+  },
+  {
+    number: "10",
+    label: "Intelligence Briefing Ready",
+    description:
+      "Organizing findings into the final company-specific dossier.",
+    durationMs: 2000,
+    statusLabel: "BRIEFING READY",
+    highlight: "ready",
   },
 ];
 
