@@ -14,7 +14,7 @@ export function ProblemSection() {
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex justify-center">
             <SectionIndex
-              index="03"
+              index="04"
               label="The Problem"
               tone="crimson"
               meta="Preparation Blind Spots"

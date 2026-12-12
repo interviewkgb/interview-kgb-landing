@@ -21,7 +21,7 @@ export function AudienceSection() {
           {/* Left editorial column */}
           <div className="lg:col-span-5">
             <SectionIndex
-              index="06"
+              index="05"
               label="Who It's For"
               tone="neutral"
               meta="Experienced Engineers"

@@ -37,16 +37,19 @@ export function PromoVideoPlaceholder({
   }, []);
 
   const scrollToDossier = useCallback(() => {
-    const target = document.getElementById("the-dossier");
+    const target =
+      document.getElementById("sample-dossier") ??
+      document.getElementById("the-dossier");
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", "#the-dossier");
+      window.history.replaceState(null, "", "#sample-dossier");
     }
   }, []);
 
   const handlePreviewDossierClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
       event.preventDefault();
+      event.stopPropagation();
       scrollToDossier();
     },
     [scrollToDossier]
@@ -196,7 +199,7 @@ export function PromoVideoPlaceholder({
                 briefing
               </p>
               <Link
-                href="#the-dossier"
+                href="#sample-dossier"
                 onClick={handlePreviewDossierClick}
                 className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-emerald-300"
               >
@@ -247,7 +250,7 @@ export function PromoVideoPlaceholder({
                 briefing.
               </p>
               <Link
-                href="#the-dossier"
+                href="#sample-dossier"
                 onClick={handleModalDossierClick}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
               >

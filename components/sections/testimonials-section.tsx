@@ -13,7 +13,7 @@ export function TestimonialsSection() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionIndex
-              index="05"
+              index="06"
               label="The Experience Behind the Method"
               tone="emerald"
               meta="Built From Real Coaching"

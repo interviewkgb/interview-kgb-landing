@@ -35,7 +35,7 @@ export function HeroSection() {
                   <span aria-hidden="true">→</span>
                 </Link>
                 <Link
-                  href="#the-dossier"
+                  href="#sample-dossier"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-5 py-3.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
                 >
                   Inspect Sample Dossier

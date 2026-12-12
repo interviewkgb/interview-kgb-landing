@@ -35,11 +35,11 @@ export default function Home() {
         <HeroSection />
         <DossierSection />
         <ComparisonSection />
-        <ProblemSection />
         <SunTzuQuoteSection />
         <MiniKgbInvestigationRoadmap />
-        <TestimonialsSection />
+        <ProblemSection />
         <AudienceSection />
+        <TestimonialsSection />
         <EarlyAccessSection />
         <FAQSection />
       </main>

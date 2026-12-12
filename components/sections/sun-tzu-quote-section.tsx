@@ -45,19 +45,19 @@ export function SunTzuQuoteSection() {
                 className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.09)_0%,rgba(255,211,106,0.04)_45%,transparent_72%)]"
               />
 
-              <div className="relative overflow-hidden rounded-2xl bg-black p-4 sm:p-5">
+              <div className="relative overflow-hidden rounded-2xl border border-emerald-500/15 bg-black p-4 sm:p-5 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-black">
                   <Image
                     src="/sun-tzu.png"
                     alt="Portrait of Sun Tzu"
                     width={506}
                     height={508}
-                    className="h-full w-full object-cover object-center scale-[1.06]"
+                    className="h-full w-full object-cover object-center scale-[1.06] saturate-[0.82] contrast-[1.04]"
                   />
                   {/* Subtle edge vignette blending portrait into dark canvas */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_58%,rgba(0,0,0,0.65)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_54%,rgba(0,0,0,0.72)_100%)]"
                   />
                 </div>
               </div>

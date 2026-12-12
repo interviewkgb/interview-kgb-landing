@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { SectionIndex } from "@/components/brand/section-index";
 import { GridBackground } from "@/components/visual/grid-background";
 import "./mini-kgb-investigation-roadmap.css";
 
@@ -709,8 +711,13 @@ export function MiniKgbInvestigationRoadmap() {
       <GridBackground tone="neutral" size={64} withSpotlight />
       <div className="mk-roadmap-shell">
         <header className="mk-roadmap-intro">
-          <div className="mk-roadmap-eyebrow">
-            <span /> THE INVESTIGATION / MANUAL RESEARCH
+          <div className="flex justify-center">
+            <SectionIndex
+              index="03"
+              label="The Investigation"
+              tone="emerald"
+              meta="Manual Research"
+            />
           </div>
           <h2>
             You could research <span>all of this yourself.</span>
@@ -846,6 +853,15 @@ export function MiniKgbInvestigationRoadmap() {
           </p>
           <div className="mk-roadmap-finale__cta-heading">
             Interview KGB does all of that <span>(and more)</span> for you!
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="#early-access"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-all hover:bg-neutral-200"
+            >
+              <span>Get Free Beta Access</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </div>

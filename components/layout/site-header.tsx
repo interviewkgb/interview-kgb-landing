@@ -7,6 +7,20 @@ import { NAVIGATION, PRIMARY_CTA } from "@/data/navigation";
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setIsOpen(false);
+    if (!href.startsWith("#")) return;
+    const target = document.getElementById(href.slice(1));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", href);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-800/80 bg-black/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -41,7 +55,7 @@ export function SiteHeader() {
                     ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.2)] transition-all hover:border-emerald-400/70 hover:bg-emerald-500/20 hover:text-emerald-200"
                     : "text-neutral-400 transition-colors hover:text-white focus-visible:text-emerald-400"
                 }
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleAnchorClick(e, item.href)}
               >
                 {item.highlight && (
                   <span className="relative inline-flex h-1.5 w-1.5 shrink-0">
@@ -108,7 +122,7 @@ export function SiteHeader() {
                     ? "flex items-center gap-2 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15 hover:text-emerald-200"
                     : "block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-900 hover:text-white transition-colors"
                 }
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleAnchorClick(e, item.href)}
               >
                 {item.highlight && (
                   <span
@@ -123,7 +137,7 @@ export function SiteHeader() {
               <Link
                 href={PRIMARY_CTA.href}
                 className="block rounded-lg bg-white py-2.5 text-center text-sm font-semibold text-black hover:bg-neutral-200 transition-colors"
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleAnchorClick(e, PRIMARY_CTA.href)}
               >
                 {PRIMARY_CTA.label}
               </Link>
