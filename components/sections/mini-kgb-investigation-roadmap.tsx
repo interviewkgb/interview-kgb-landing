@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { GridBackground } from "@/components/visual/grid-background";
 import "./mini-kgb-investigation-roadmap.css";
 
@@ -13,45 +12,45 @@ type SourceTile = {
   mark: string;
 };
 
+type StepVisual =
+  | "sources"
+  | "dataset"
+  | "clean"
+  | "taxonomy"
+  | "embeddings"
+  | "topics"
+  | "ranking"
+  | "ml"
+  | "questions"
+  | "evaluation";
+
 type RoadmapStep = {
   number: string;
   title: string;
   description: string;
-  visual:
-    | "sources"
-    | "dataset"
-    | "clean"
-    | "taxonomy"
-    | "embeddings"
-    | "topics"
-    | "ranking"
-    | "ml"
-    | "questions"
-    | "evaluation";
+  visual: StepVisual;
 };
 
 const SOURCE_GROUPS: {
   key: SourceTile["group"];
   title: string;
-  subtitle: string;
   sources: SourceTile[];
 }[] = [
   {
     key: "recruitment",
     title: "Recruitment",
-    subtitle: "Role definition and first-hand context",
     sources: [
       {
         number: "01",
         title: "Recruiter calls & notes",
-        detail: "Technologies, stages and recruiter-provided context",
+        detail: "Technologies & stages",
         group: "recruitment",
         mark: "REC",
       },
       {
         number: "02",
         title: "Job descriptions",
-        detail: "Responsibilities, skills and seniority expectations",
+        detail: "Skills & seniority",
         group: "recruitment",
         mark: "JD",
       },
@@ -60,33 +59,32 @@ const SOURCE_GROUPS: {
   {
     key: "company",
     title: "Company & people",
-    subtitle: "The organization and people behind the role",
     sources: [
       {
         number: "03",
         title: "Company website",
-        detail: "Products, services and business context",
+        detail: "Products & services",
         group: "company",
         mark: "WEB",
       },
       {
         number: "04",
         title: "LinkedIn company page",
-        detail: "Public company and organizational signals",
+        detail: "Org & growth signals",
         group: "company",
         mark: "in",
       },
       {
         number: "05",
         title: "Employee profiles",
-        detail: "Relevant hiring managers and engineering teams",
+        detail: "Hiring team context",
         group: "company",
         mark: "PEP",
       },
       {
         number: "06",
         title: "Public social channels",
-        detail: "YouTube, X, Facebook, Instagram and TikTok",
+        detail: "YouTube, X & talks",
         group: "company",
         mark: "SOC",
       },
@@ -95,26 +93,25 @@ const SOURCE_GROUPS: {
   {
     key: "candidate",
     title: "Candidate experiences",
-    subtitle: "What applicants have publicly reported",
     sources: [
       {
         number: "07",
         title: "Glassdoor",
-        detail: "Company reviews and interview reports",
+        detail: "Interview reports",
         group: "candidate",
         mark: "G",
       },
       {
         number: "08",
         title: "Indeed",
-        detail: "Company reviews and candidate insights",
+        detail: "Candidate insights",
         group: "candidate",
         mark: "IN",
       },
       {
         number: "09",
         title: "Reddit",
-        detail: "Company-specific discussions and interview experiences",
+        detail: "Loop discussions",
         group: "candidate",
         mark: "r/",
       },
@@ -123,26 +120,25 @@ const SOURCE_GROUPS: {
   {
     key: "engineering",
     title: "Engineering & technical signals",
-    subtitle: "Public evidence of how the team builds software",
     sources: [
       {
         number: "10",
         title: "GitHub",
-        detail: "Public repositories, contributions and projects",
+        detail: "Public repositories",
         group: "engineering",
         mark: "GH",
       },
       {
         number: "11",
         title: "Engineering blogs",
-        detail: "Architecture articles and technical publications",
+        detail: "Architecture posts",
         group: "engineering",
         mark: "ENG",
       },
       {
         number: "12",
         title: "HackerRank & LeetCode",
-        detail: "Reported assessment formats and challenge patterns",
+        detail: "Challenge patterns",
         group: "engineering",
         mark: "{ }",
       },
@@ -223,33 +219,118 @@ const STEPS: RoadmapStep[] = [
   },
 ];
 
-function MilestoneVisual({ visual }: { visual: RoadmapStep["visual"] }) {
-  switch (visual) {
+function StepIcon({ type }: { type: StepVisual }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.75,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+
+  switch (type) {
+    case "sources":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+      );
+    case "dataset":
+      return (
+        <svg {...common}>
+          <ellipse cx="12" cy="5" rx="8" ry="3" />
+          <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+          <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+        </svg>
+      );
+    case "clean":
+      return (
+        <svg {...common}>
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+        </svg>
+      );
+    case "taxonomy":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      );
+    case "embeddings":
+      return (
+        <svg {...common}>
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="18" cy="6" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path d="M7.5 16.5L16.5 7.5M8 18h8" />
+        </svg>
+      );
+    case "topics":
+      return (
+        <svg {...common}>
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      );
+    case "ranking":
+      return (
+        <svg {...common}>
+          <path d="M3 18h18M7 14v4M12 10v8M17 6v12" />
+        </svg>
+      );
+    case "ml":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <path d="M9 9h6v6H9z" />
+        </svg>
+      );
+    case "questions":
+      return (
+        <svg {...common}>
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      );
+    case "evaluation":
+      return (
+        <svg {...common}>
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      );
+  }
+}
+
+function MiniVisual({ type }: { type: StepVisual }) {
+  switch (type) {
     case "sources":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">
-              12 Research Categories · Public &amp; Candidate-Provided Signals
-            </span>
-          </div>
+          <span className="mk-visual__label">
+            12 Source Categories · Public &amp; Candidate-Provided
+          </span>
           <div className="mk-source-groups">
             {SOURCE_GROUPS.map((group) => (
-              <div key={group.key} className="mk-source-group">
+              <div
+                key={group.key}
+                className={`mk-source-group mk-source-group--${group.key}`}
+              >
                 <p className="mk-source-group__heading">{group.title}</p>
-                <p className="mk-source-group__sub">{group.subtitle}</p>
-                <div className="mk-source-grid">
+                <div className="mk-source-group__tiles">
                   {group.sources.map((src) => (
                     <div key={src.number} className="mk-source-tile">
                       <span className="mk-source-tile__mark" aria-hidden="true">
                         {src.mark}
                       </span>
-                      <div>
-                        <p className="mk-source-tile__index">
-                          Source {src.number}
-                        </p>
-                        <p className="mk-source-tile__title">{src.title}</p>
-                        <p className="mk-source-tile__detail">{src.detail}</p>
+                      <div className="mk-source-tile__copy">
+                        <strong>{src.title}</strong>
+                        <small>{src.detail}</small>
                       </div>
                     </div>
                   ))}
@@ -257,19 +338,13 @@ function MilestoneVisual({ visual }: { visual: RoadmapStep["visual"] }) {
               </div>
             ))}
           </div>
-          <div className="mk-collection-output">
-            <span>Output: Raw Multi-Source Intelligence Stream</span>
-            <span>12 / 12 Categories Indexed</span>
-          </div>
         </div>
       );
 
     case "dataset":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Structured Record Schema</span>
-          </div>
+          <span className="mk-visual__label">Structured Record Schema</span>
           <div className="mk-chip-grid">
             {[
               "company",
@@ -285,37 +360,27 @@ function MilestoneVisual({ visual }: { visual: RoadmapStep["visual"] }) {
               </span>
             ))}
           </div>
-          <p className="mk-visual__footer">
-            Comparable records across companies, teams, and interview stages
-          </p>
         </div>
       );
 
     case "clean":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Normalization Pipeline</span>
-          </div>
+          <span className="mk-visual__label">Normalization Pipeline</span>
           <div className="mk-chip-grid">
-            <span className="mk-chip">Deduplicate threads</span>
-            <span className="mk-chip">Filter stale posts</span>
+            <span className="mk-chip">Deduplicate records</span>
+            <span className="mk-chip">Drop stale threads</span>
             <span className="mk-chip mk-chip--emerald">
-              Standardize stack entities
+              Standardize stack &amp; skills
             </span>
           </div>
-          <p className="mk-visual__footer">
-            Noise removed · canonical technologies &amp; stages extracted
-          </p>
         </div>
       );
 
     case "taxonomy":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Interview Classification</span>
-          </div>
+          <span className="mk-visual__label">Interview Classification</span>
           <div className="mk-chip-grid">
             {[
               "System Design",
@@ -330,180 +395,164 @@ function MilestoneVisual({ visual }: { visual: RoadmapStep["visual"] }) {
               </span>
             ))}
           </div>
-          <p className="mk-visual__footer">
-            Uniform taxonomy across every engineering discipline
-          </p>
         </div>
       );
 
     case "embeddings":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Semantic Vector Space</span>
+          <span className="mk-visual__label">Semantic Vector Space</span>
+          <div className="mk-embeddings">
+            {Array.from({ length: 18 }).map((_, idx) => (
+              <span
+                key={idx}
+                className={`mk-embeddings__point mk-point-${(idx % 5) + 1}`}
+              />
+            ))}
+            <span className="mk-embeddings__vector mk-embeddings__vector--a">
+              JD Rubric
+            </span>
+            <span className="mk-embeddings__vector mk-embeddings__vector--b">
+              Eng Blog
+            </span>
+            <span className="mk-embeddings__vector mk-embeddings__vector--c">
+              Loop Report
+            </span>
           </div>
-          <div className="mk-bar-list">
-            <div className="mk-bar-row">
-              <span>Job Description ↔ Engineering Blog</span>
-              <span className="font-mono text-[11px] text-emerald-400">
-                Aligned
-              </span>
-              <div className="mk-bar-track">
-                <div className="mk-bar-fill" style={{ width: "86%" }} />
-              </div>
-            </div>
-            <div className="mk-bar-row">
-              <span>Candidate Reports ↔ Team Stack</span>
-              <span className="font-mono text-[11px] text-emerald-400">
-                Aligned
-              </span>
-              <div className="mk-bar-track">
-                <div className="mk-bar-fill" style={{ width: "78%" }} />
-              </div>
-            </div>
-          </div>
-          <p className="mk-visual__footer">
-            Connects related concepts across differing terminology
-          </p>
         </div>
       );
 
     case "topics":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Signal Convergence</span>
+          <span className="mk-visual__label">Signal Convergence</span>
+          <div className="mk-topics__inputs">
+            <span>Role Requirements</span>
+            <span>Interview History</span>
+            <span>Engineering Footprint</span>
           </div>
-          <div className="mk-chip-grid">
-            <span className="mk-chip">Role Requirements</span>
-            <span className="mk-chip">Interview History</span>
-            <span className="mk-chip">Engineering Footprint</span>
-            <span className="mk-chip mk-chip--emerald">
-              → Candidate Topic Clusters
-            </span>
+          <div className="mk-topics__connector" aria-hidden="true">
+            <i />
+            <i />
           </div>
-          <p className="mk-visual__footer">
-            Role-specific technical clusters surfaced from cross-source overlap
-          </p>
+          <div className="mk-topics__output">
+            <span>RELEVANT TOPIC CLUSTERS</span>
+            <b>Production Stack Integration · System Trade-Offs · Compliance</b>
+          </div>
         </div>
       );
 
     case "ranking":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Weighted Scoring Baseline</span>
-          </div>
-          <div className="mk-chip-grid">
-            {[
-              "Role similarity",
-              "Seniority",
-              "Source reliability",
-              "Recency",
-              "Frequency",
-              "Independent evidence",
-            ].map((factor) => (
-              <span key={factor} className="mk-chip mk-chip--emerald">
-                {factor}
+          <span className="mk-visual__label">Weighted Scoring Baseline</span>
+          {[
+            { num: "01", name: "Role similarity & seniority", pct: 92 },
+            { num: "02", name: "Source reliability & recency", pct: 84 },
+            { num: "03", name: "Frequency & independent evidence", pct: 76 },
+          ].map((row) => (
+            <div key={row.num} className="mk-ranking__row">
+              <span className="mk-ranking__number">{row.num}</span>
+              <span className="mk-ranking__name">{row.name}</span>
+              <span className="mk-ranking__track">
+                <i style={{ width: `${row.pct}%` }} />
               </span>
-            ))}
-          </div>
-          <p className="mk-visual__footer">
-            Transparent multi-factor scoring before ML reranking
-          </p>
+              <b>{row.pct}</b>
+            </div>
+          ))}
         </div>
       );
 
     case "ml":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">XGBoost Loop Predictor</span>
-          </div>
-          <div className="mk-bar-list">
-            <div className="mk-bar-row">
-              <span>Labeled Loop Outcomes → Feature Weights</span>
-              <span className="font-mono text-[11px] text-emerald-400">
-                Held-out validated
-              </span>
-              <div className="mk-bar-track">
-                <div className="mk-bar-fill" style={{ width: "82%" }} />
-              </div>
+          <span className="mk-visual__label">XGBoost Loop Predictor</span>
+          <div className="mk-ml__tree">
+            <span className="mk-ml__node">XGBoost Ranker</span>
+            <div className="mk-ml__branches" aria-hidden="true">
+              <i />
+              <i />
+            </div>
+            <div className="mk-ml__leaves">
+              <span>Labeled Loop Outcomes</span>
+              <span>Held-out Validation</span>
             </div>
           </div>
-          <p className="mk-visual__footer">
-            Learns which signals correlate with real interview loops
-          </p>
         </div>
       );
 
     case "questions":
       return (
-        <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Evidence-Backed Synthesis</span>
+        <div className="mk-visual mk-question">
+          <span className="mk-visual__label">Evidence-Backed Synthesis</span>
+          <div className="mk-question__topic">
+            <span>TOPIC #01</span>
+            <b>Stack Integration</b>
           </div>
-          <div className="mk-chip-grid">
-            <span className="mk-chip mk-chip--emerald">
-              Top-Ranked Topics
-            </span>
-            <span className="mk-chip">+ Company Stack</span>
-            <span className="mk-chip mk-chip--emerald">
-              → Cited Practice Questions
-            </span>
+          <blockquote>
+            &ldquo;How would you integrate a Python-based ML model into an
+            existing PHP Laravel &amp; Vue.js stack?&rdquo;
+          </blockquote>
+          <div className="mk-question__sources">
+            <span>[1] Team Profiles</span>
+            <span>[2] Production Stack</span>
+            <span>[3] Role Spec</span>
           </div>
-          <p className="mk-visual__footer">
-            Every generated question links back to its supporting sources
-          </p>
         </div>
       );
 
     case "evaluation":
       return (
         <div className="mk-visual">
-          <div className="mk-visual__header">
-            <span className="mk-visual__label">Continuous Evaluation</span>
+          <span className="mk-visual__label">Continuous Evaluation</span>
+          <div className="mk-evaluation__metrics">
+            <div>
+              <b>Precision@5</b>
+              <span>Top-5 relevance</span>
+            </div>
+            <div>
+              <b>Recall@10</b>
+              <span>Loop coverage</span>
+            </div>
+            <div>
+              <b>NDCG</b>
+              <span>Ranking quality</span>
+            </div>
           </div>
-          <div className="mk-chip-grid">
-            <span className="mk-chip mk-chip--emerald">Precision@5</span>
-            <span className="mk-chip mk-chip--emerald">Recall@10</span>
-            <span className="mk-chip">Ranking Quality</span>
+          <div className="mk-evaluation__loop">
+            <span>New interview reports → re-evaluate &amp; refine</span>
+            <i aria-hidden="true">↻</i>
           </div>
-          <p className="mk-visual__footer">
-            Feedback loop refines ranking as new interview reports arrive
-          </p>
         </div>
       );
   }
 }
 
 export function MiniKgbInvestigationRoadmap() {
-  const timelineRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLOListElement>(null);
   const nodeRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [visibleMap, setVisibleMap] = useState<Record<number, boolean>>({});
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [svgMetrics, setSvgMetrics] = useState<{
+  const finalRef = useRef<HTMLDivElement>(null);
+
+  const [visibleSteps, setVisibleSteps] = useState<Set<number>>(new Set());
+  const [finalVisible, setFinalVisible] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [pathGeometry, setPathGeometry] = useState<{
     width: number;
     height: number;
-    path: string;
-    totalLength: number;
-  }>({ width: 0, height: 0, path: "", totalLength: 0 });
+    segments: string[];
+  }>({ width: 0, height: 0, segments: [] });
 
-  // Reveal milestone cards via IntersectionObserver (with graceful fallback).
+  // Reveal steps and finale via IntersectionObserver (with fallback).
   useEffect(() => {
-    const cards = Array.from(
-      timelineRef.current?.querySelectorAll<HTMLElement>("[data-step-index]") ??
+    const rows = Array.from(
+      trackRef.current?.querySelectorAll<HTMLElement>("[data-roadmap-index]") ??
         []
     );
-    if (cards.length === 0) return;
+    if (rows.length === 0) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      const allVisible: Record<number, boolean> = {};
-      cards.forEach((_, idx) => {
-        allVisible[idx] = true;
-      });
-      setVisibleMap(allVisible);
-      setActiveIndex(cards.length - 1);
+      setVisibleSteps(new Set(rows.map((_, i) => i)));
+      setFinalVisible(true);
       return;
     }
 
@@ -511,211 +560,237 @@ export function MiniKgbInvestigationRoadmap() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const idx = Number(entry.target.getAttribute("data-step-index"));
+          if (entry.target.hasAttribute("data-roadmap-finale")) {
+            setFinalVisible(true);
+            return;
+          }
+          const idx = Number(entry.target.getAttribute("data-roadmap-index"));
           if (Number.isNaN(idx)) return;
-          setVisibleMap((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
-          setActiveIndex((prev) => Math.max(prev, idx));
+          setVisibleSteps((prev) => {
+            if (prev.has(idx)) return prev;
+            const next = new Set(prev);
+            next.add(idx);
+            return next;
+          });
         });
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
     );
 
-    cards.forEach((card) => observer.observe(card));
+    rows.forEach((row) => observer.observe(row));
+    if (finalRef.current) observer.observe(finalRef.current);
     return () => observer.disconnect();
   }, []);
 
-  // Measure spine path across milestone nodes for progressive emerald stroke.
+  // Scroll-driven progress along the winding SVG path.
   useEffect(() => {
-    const computePath = () => {
-      const container = timelineRef.current;
-      if (!container) return;
-      const containerRect = container.getBoundingClientRect();
-      const points = nodeRefs.current
+    const updateScroll = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const viewportMid = window.innerHeight * 0.55;
+      const raw = (viewportMid - rect.top) / Math.max(1, rect.height);
+      setScrollProgress(Math.max(0, Math.min(1, raw)));
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
+  }, []);
+
+  // Compute winding SVG path segments between milestone nodes.
+  useEffect(() => {
+    const computeSegments = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const trackRect = track.getBoundingClientRect();
+      const centers = nodeRefs.current
         .map((node) => {
           if (!node) return null;
-          const rect = node.getBoundingClientRect();
+          const r = node.getBoundingClientRect();
           return {
-            x: rect.left - containerRect.left + rect.width / 2,
-            y: rect.top - containerRect.top + rect.height / 2,
+            x: r.left - trackRect.left + r.width / 2,
+            y: r.top - trackRect.top + r.height / 2,
           };
         })
         .filter((pt): pt is { x: number; y: number } => pt !== null);
 
-      if (points.length < 2) return;
+      if (centers.length < 2) return;
 
-      const d = points
-        .map((pt, i) => `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
-        .join(" ");
-
-      let totalLength = 0;
-      for (let i = 1; i < points.length; i++) {
-        const dx = points[i].x - points[i - 1].x;
-        const dy = points[i].y - points[i - 1].y;
-        totalLength += Math.hypot(dx, dy);
+      const segments: string[] = [];
+      for (let i = 0; i < centers.length - 1; i++) {
+        const a = centers[i];
+        const b = centers[i + 1];
+        const midY = (a.y + b.y) / 2;
+        segments.push(
+          `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${a.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
+        );
       }
 
-      setSvgMetrics({
-        width: containerRect.width,
-        height: containerRect.height,
-        path: d,
-        totalLength,
+      setPathGeometry({
+        width: trackRect.width,
+        height: trackRect.height,
+        segments,
       });
     };
 
-    computePath();
+    computeSegments();
 
     if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", computePath);
-      return () => window.removeEventListener("resize", computePath);
+      window.addEventListener("resize", computeSegments);
+      return () => window.removeEventListener("resize", computeSegments);
     }
 
-    const ro = new ResizeObserver(computePath);
-    if (timelineRef.current) ro.observe(timelineRef.current);
+    const ro = new ResizeObserver(computeSegments);
+    if (trackRef.current) ro.observe(trackRef.current);
     return () => ro.disconnect();
   }, []);
 
-  const progressRatio =
-    STEPS.length > 1 ? Math.min(1, activeIndex / (STEPS.length - 1)) : 1;
-  const dashOffset = svgMetrics.totalLength * (1 - progressRatio);
+  const stepPosition = scrollProgress * (STEPS.length - 1);
+  const activeIndex = Math.min(STEPS.length - 1, Math.floor(stepPosition));
 
   return (
     <section id="how-it-works" className="mk-roadmap-section">
-      <GridBackground tone="emerald" size={64} withSpotlight />
-
+      <GridBackground tone="neutral" size={64} withSpotlight />
       <div className="mk-roadmap-shell">
-        <div className="mk-roadmap-intro">
+        <header className="mk-roadmap-intro">
           <div className="mk-roadmap-eyebrow">
-            <span aria-hidden="true" />
-            <span>04 // How It Works · Automated Investigation</span>
+            <span /> THE INVESTIGATION / MANUAL RESEARCH
           </div>
-
           <h2>
-            You could do all this research yourself.{" "}
-            <span>But who has the time?</span>
+            You could research <span>all of this yourself.</span>
           </h2>
-
           <p>
-            Every Interview KGB briefing runs a ten-stage intelligence
-            pipeline—turning twelve research categories into ranked,
-            evidence-backed interview questions.
+            From company research to a machine-learning-powered question ranking
+            system.
           </p>
-
           <div className="mk-roadmap-stats">
             <div className="mk-roadmap-stat">
               <strong>12</strong>
-              <span>Research Categories</span>
+              <span>RESEARCH SOURCE CATEGORIES</span>
             </div>
-            <div className="mk-roadmap-stat-divider" aria-hidden="true" />
+            <div className="mk-roadmap-stat__divider" />
             <div className="mk-roadmap-stat">
               <strong>10</strong>
-              <span>Pipeline Stages</span>
-            </div>
-            <div className="mk-roadmap-stat-divider" aria-hidden="true" />
-            <div className="mk-roadmap-stat">
-              <strong>1</strong>
-              <span>Structured Briefing</span>
+              <span>INVESTIGATION &amp; ANALYSIS STEPS</span>
             </div>
           </div>
-        </div>
+        </header>
 
-        <div ref={timelineRef} className="mk-roadmap-timeline">
-          {svgMetrics.path && (
+        <ol className="mk-roadmap-track" ref={trackRef}>
+          {pathGeometry.segments.length > 0 && (
             <svg
-              aria-hidden="true"
               className="mk-roadmap-svg"
-              viewBox={`0 0 ${svgMetrics.width} ${svgMetrics.height}`}
+              width={pathGeometry.width}
+              height={pathGeometry.height}
+              viewBox={`0 0 ${pathGeometry.width} ${pathGeometry.height}`}
               preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <path d={svgMetrics.path} className="mk-roadmap-track" />
-              <path
-                d={svgMetrics.path}
-                className="mk-roadmap-progress"
-                strokeDasharray={svgMetrics.totalLength}
-                strokeDashoffset={dashOffset}
-              />
+              {pathGeometry.segments.map((segment, index) => (
+                <g key={index}>
+                  <path d={segment} className="mk-roadmap-path-base" />
+                  <path
+                    d={segment}
+                    pathLength={100}
+                    className="mk-roadmap-path-progress"
+                    style={{
+                      strokeDasharray: 100,
+                      strokeDashoffset:
+                        100 *
+                        (1 - Math.max(0, Math.min(1, stepPosition - index))),
+                    }}
+                  />
+                </g>
+              ))}
             </svg>
           )}
 
           {STEPS.map((step, index) => {
-            const isFull = step.visual === "sources";
-            const sideClass = isFull
-              ? "mk-roadmap-item--full"
-              : index % 2 === 1
-                ? "mk-roadmap-item--left"
-                : "mk-roadmap-item--right";
-            const isActive = index <= activeIndex;
-
+            const side = index % 2 === 0 ? "left" : "right";
+            const visible = visibleSteps.has(index);
+            const active = activeIndex === index;
+            const complete = index < activeIndex;
             return (
-              <div
-                key={step.number}
-                className={`mk-roadmap-item ${sideClass} ${
-                  isActive ? "is-active" : ""
+              <li
+                className={`mk-roadmap-row mk-roadmap-row--${side} ${
+                  visible ? "is-visible" : ""
                 }`}
+                data-roadmap-index={index}
+                key={step.number}
               >
-                {!isFull && (
+                <div className="mk-roadmap-card-slot">
+                  <article className="mk-roadmap-card">
+                    <div className="mk-roadmap-card__topline">
+                      <span className="mk-roadmap-card__step">
+                        STEP {step.number} / 10
+                      </span>
+                      <span className="mk-roadmap-card__status">
+                        {complete
+                          ? "COMPLETED"
+                          : active
+                            ? "CURRENT STAGE"
+                            : "INVESTIGATION"}
+                      </span>
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p className="mk-roadmap-card__description">
+                      {step.description}
+                    </p>
+                    <MiniVisual type={step.visual} />
+                  </article>
+                </div>
+                <div className="mk-roadmap-node-column">
                   <div
-                    ref={(el) => {
-                      nodeRefs.current[index] = el;
+                    className={`mk-roadmap-node ${visible ? "is-visible" : ""} ${
+                      active ? "is-active" : ""
+                    } ${complete ? "is-complete" : ""}`}
+                    ref={(element) => {
+                      nodeRefs.current[index] = element;
                     }}
-                    className="mk-roadmap-node"
-                    aria-hidden="true"
+                    aria-label={`Step ${step.number}: ${step.title}`}
+                    title={`Step ${step.number}: ${step.title}`}
                   >
-                    {step.number}
+                    <StepIcon type={step.visual} />
                   </div>
-                )}
-
-                <article
-                  data-step-index={index}
-                  data-visible={visibleMap[index] ? "true" : "false"}
-                  className="mk-roadmap-card"
-                >
-                  <div className="mk-roadmap-card__meta">
-                    <span className="mk-roadmap-card__step">
-                      Stage {step.number}
-                    </span>
-                    <span className="mk-roadmap-card__status">
-                      {isActive ? "Active in Pipeline" : "Queued"}
-                    </span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                  <MilestoneVisual visual={step.visual} />
-                </article>
-
-                {!isFull && <div className="mk-roadmap-spacer" aria-hidden="true" />}
-              </div>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
 
-        <div className="mk-roadmap-finale">
+        <div
+          className={`mk-roadmap-finale ${finalVisible ? "is-visible" : ""}`}
+          data-roadmap-finale
+          ref={finalRef}
+        >
           <div className="mk-roadmap-finale__signal">
-            <span aria-hidden="true" />
-            <span>Automated by Interview KGB</span>
+            <span /> INVESTIGATION COMPLETE
           </div>
-          <h3>
-            You could run all ten stages yourself.{" "}
-            <span>But who has the time?</span>
-          </h3>
+          <h2>
+            But who has the <span>time?</span>
+          </h2>
           <p>
-            Interview KGB automates this entire investigation—delivering ranked
-            questions, company context, and supporting evidence in one
-            structured briefing.
+            Collecting the data, investigating the company, connecting the
+            evidence and building a ranking model takes serious time and
+            technical work.
           </p>
-          <div className="mk-roadmap-finale__actions">
-            <Link
-              href="#early-access"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-neutral-200"
-            >
-              <span>Get Free Beta Access</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href="#the-dossier"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-3.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
-            >
-              Inspect Sample Dossier
-            </Link>
+          <div className="mk-roadmap-finale__answer">
+            <span className="mk-roadmap-finale__arrow" aria-hidden="true">
+              ↳
+            </span>
+            <div>
+              <strong>Interview KGB automates the investigation.</strong>
+              <span>
+                Specialized AI agents and machine-learning analysis turn
+                scattered company research into a structured interview
+                intelligence dossier.
+              </span>
+            </div>
           </div>
         </div>
       </div>
