@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DossierPreview } from "@/components/dossier/dossier-preview";
+import { ZephyrInvestigationDemo } from "@/components/dossier/zephyr-investigation-demo";
 import { SectionIndex } from "@/components/brand/section-index";
 import { EvidenceBadge } from "@/components/visual/evidence-badge";
 import { GridBackground } from "@/components/visual/grid-background";
@@ -75,7 +75,7 @@ export function DossierSection() {
         </div>
 
         <div className="mx-auto mt-10 max-w-5xl px-1 sm:px-4 lg:px-6">
-          <DossierPreview />
+          <ZephyrInvestigationDemo />
         </div>
 
         <div className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-500/20 bg-neutral-950/80 px-6 py-4">

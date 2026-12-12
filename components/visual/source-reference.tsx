@@ -12,9 +12,8 @@ export interface SourceReferenceProps {
 }
 
 /**
- * Source attribution pills & expandable quote drawer faithfully modeled after
- * rp-interviews-investigator/frontend/components/results/SourcePills.tsx and
- * CandidateStrategyBrief.tsx (CitationChip).
+ * Clickable source attribution pills & expandable quote drawer modeled after
+ * SourcePills.tsx in interview-questions-investigator/frontend.
  */
 export function SourceReference({
   sources,
@@ -32,33 +31,60 @@ export function SourceReference({
     <div className={cn("w-full", className)}>
       <div className="flex flex-wrap items-center gap-1.5">
         {label && (
-          <span className="text-[11px] font-medium text-neutral-400 mr-0.5">
+          <span className="mr-0.5 text-[11px] font-medium text-neutral-400">
             {label}
           </span>
         )}
         {sources.map((source, idx) => {
-          const isJd = source.kind === "job_description";
-          return (
-            <span
-              key={`${source.domain}-${idx}`}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono transition-colors",
-                isJd
-                  ? "bg-emerald-500/10 text-emerald-300 ring-1 ring-inset ring-emerald-500/30"
-                  : "border border-neutral-800 bg-neutral-900/80 text-neutral-300"
-              )}
-            >
+          const isUnverified =
+            source.verificationStatus === "unverified_excluded";
+          const pillClasses = cn(
+            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono transition-colors",
+            isUnverified
+              ? "border border-amber-500/30 bg-amber-500/10 text-amber-200 hover:border-amber-400/50"
+              : "border border-neutral-800 bg-neutral-900/80 text-neutral-300 hover:border-neutral-600 hover:text-white"
+          );
+
+          const inner = (
+            <>
               {source.citeIndex !== undefined && (
-                <span className="text-[10px] font-semibold text-emerald-400">
+                <span
+                  className={cn(
+                    "text-[10px] font-semibold",
+                    isUnverified ? "text-amber-300" : "text-emerald-400"
+                  )}
+                >
                   [{source.citeIndex}]
                 </span>
               )}
-              <span>{isJd ? source.label : source.domain}</span>
-              {!isJd && (
-                <span className="text-[10px] text-neutral-500">
-                  · {source.label}
+              <span>{source.domain}</span>
+              <span className="hidden sm:inline text-[10px] text-neutral-500">
+                · {source.label}
+              </span>
+              {source.url && (
+                <span
+                  aria-hidden="true"
+                  className="text-[10px] text-neutral-400"
+                >
+                  ↗
                 </span>
               )}
+            </>
+          );
+
+          return source.url ? (
+            <a
+              key={`${source.domain}-${idx}`}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pillClasses}
+            >
+              {inner}
+            </a>
+          ) : (
+            <span key={`${source.domain}-${idx}`} className={pillClasses}>
+              {inner}
             </span>
           );
         })}
@@ -68,11 +94,11 @@ export function SourceReference({
             type="button"
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
-            className="ml-1 inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-neutral-200 transition-colors"
+            className="ml-1 inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-neutral-200 transition-colors cursor-pointer"
           >
             {open
               ? "Hide quotes ▲"
-              : `View quotes (${sources.filter((s) => s.excerpt).length}) ▼`}
+              : `View notes (${sources.filter((s) => s.excerpt).length}) ▼`}
           </button>
         )}
       </div>
@@ -87,12 +113,26 @@ export function SourceReference({
                 className="border-l-2 border-emerald-500/40 pl-2.5 py-0.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-neutral-200">
-                    {source.citeIndex !== undefined
-                      ? `[${source.citeIndex}] `
-                      : ""}
-                    {source.label}
-                  </span>
+                  {source.url ? (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-neutral-200 hover:text-emerald-300 transition-colors"
+                    >
+                      {source.citeIndex !== undefined
+                        ? `[${source.citeIndex}] `
+                        : ""}
+                      {source.label} ↗
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-neutral-200">
+                      {source.citeIndex !== undefined
+                        ? `[${source.citeIndex}] `
+                        : ""}
+                      {source.label}
+                    </span>
+                  )}
                   <span className="font-mono text-[11px] text-neutral-500">
                     {source.domain} · {source.kind}
                   </span>
