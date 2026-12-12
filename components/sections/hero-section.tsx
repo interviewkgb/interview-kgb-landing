@@ -4,11 +4,6 @@ import { GridBackground } from "@/components/visual/grid-background";
 import { PromoVideoPlaceholder } from "@/components/ui/promo-video-placeholder";
 import { EarlyAccessForm } from "@/components/forms/early-access-form";
 
-const PROOF_POINTS = [
-  "Candidate-reported interview experiences",
-  "Hiring team & engineering footprint",
-  "Ranked questions with supporting evidence",
-];
 
 export function HeroSection() {
   return (
@@ -20,35 +15,18 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl">
-          <IntelligenceLabel tone="emerald">
-            AI-Powered Interview Intelligence · Founding Beta
-          </IntelligenceLabel>
-
           <h1 className="heading-hero mt-6 font-bold text-white">
             You don&apos;t need to learn 500 interview questions.{" "}
-            <span className="text-emerald-400">You need the right 10.</span>
+            <span className="text-emerald-400">You need the right 25.</span>
           </h1>
         </div>
 
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
             <p className="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-2xl">
-              From company research and candidate experiences to potential
-              interview questions and preparation priorities — get everything in
-              one intelligence report.
+              Stop guessing what your next interview will cover. Discover the questions most likely to come up based on company-specific research and real candidate experiences.
             </p>
 
-            <ul className="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-300">
-              {PROOF_POINTS.map((point) => (
-                <li key={point} className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="flex flex-col gap-2.5 lg:col-span-5 lg:items-end">

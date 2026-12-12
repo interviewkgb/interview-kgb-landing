@@ -40,9 +40,9 @@ export function ComparisonSection() {
             meta="Why Specific Research Wins"
           />
           <h2 className="heading-section mt-5 font-bold text-white">
-            ChatGPT gives you questions.{" "}
+            ChatGPT gives you random questions.{" "}
             <span className="text-emerald-400">
-              Interview KGB investigates the company.
+              Interview KGB gives you evidence-based predictions with sources.
             </span>
           </h2>
           <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed">
