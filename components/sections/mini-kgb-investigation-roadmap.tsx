@@ -535,7 +535,8 @@ export function MiniKgbInvestigationRoadmap() {
 
   const [visibleSteps, setVisibleSteps] = useState<Set<number>>(new Set());
   const [finalVisible, setFinalVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [stepPosition, setStepPosition] = useState(0);
+  const nodeYsRef = useRef<number[]>([]);
   const [pathGeometry, setPathGeometry] = useState<{
     width: number;
     height: number;
@@ -583,15 +584,34 @@ export function MiniKgbInvestigationRoadmap() {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll-driven progress along the winding SVG path.
+  // Scroll-driven progress locked to the actual Y positions of each milestone node.
   useEffect(() => {
     const updateScroll = () => {
       const track = trackRef.current;
-      if (!track) return;
+      const ys = nodeYsRef.current;
+      if (!track || ys.length < 2) return;
+
       const rect = track.getBoundingClientRect();
-      const viewportMid = window.innerHeight * 0.55;
-      const raw = (viewportMid - rect.top) / Math.max(1, rect.height);
-      setScrollProgress(Math.max(0, Math.min(1, raw)));
+      const anchorY = window.innerHeight * 0.52 - rect.top;
+
+      if (anchorY <= ys[0]) {
+        setStepPosition(0);
+        return;
+      }
+
+      const lastIdx = ys.length - 1;
+      if (anchorY >= ys[lastIdx]) {
+        setStepPosition(lastIdx);
+        return;
+      }
+
+      for (let i = 0; i < lastIdx; i++) {
+        if (anchorY >= ys[i] && anchorY <= ys[i + 1]) {
+          const t = (anchorY - ys[i]) / Math.max(1, ys[i + 1] - ys[i]);
+          setStepPosition(i + t);
+          return;
+        }
+      }
     };
 
     updateScroll();
@@ -601,7 +621,7 @@ export function MiniKgbInvestigationRoadmap() {
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);
     };
-  }, []);
+  }, [pathGeometry]);
 
   // Compute winding SVG path segments between milestone nodes.
   useEffect(() => {
@@ -621,6 +641,8 @@ export function MiniKgbInvestigationRoadmap() {
         .filter((pt): pt is { x: number; y: number } => pt !== null);
 
       if (centers.length < 2) return;
+
+      nodeYsRef.current = centers.map((c) => c.y);
 
       const first = centers[0];
       const railCenterX = trackRect.width / 2;
@@ -659,7 +681,6 @@ export function MiniKgbInvestigationRoadmap() {
     return () => ro.disconnect();
   }, []);
 
-  const stepPosition = scrollProgress * (STEPS.length - 1);
   const activeIndex = Math.min(STEPS.length - 1, Math.floor(stepPosition));
 
   return (
