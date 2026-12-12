@@ -54,6 +54,13 @@ const SOURCE_GROUPS: {
         group: "recruitment",
         mark: "JD",
       },
+      {
+        number: "03",
+        title: "Common role questions",
+        detail: "Most common interview questions",
+        group: "recruitment",
+        mark: "Q&A",
+      },
     ],
   },
   {
@@ -61,30 +68,30 @@ const SOURCE_GROUPS: {
     title: "Company & people",
     sources: [
       {
-        number: "03",
+        number: "04",
         title: "Company website",
         detail: "Products & services",
         group: "company",
         mark: "WEB",
       },
       {
-        number: "04",
+        number: "05",
         title: "LinkedIn company page",
         detail: "Org & growth signals",
         group: "company",
         mark: "in",
       },
       {
-        number: "05",
+        number: "06",
         title: "Employee profiles",
         detail: "Hiring team context",
         group: "company",
         mark: "PEP",
       },
       {
-        number: "06",
-        title: "Public social channels",
-        detail: "YouTube, X & talks",
+        number: "07",
+        title: "Social media",
+        detail: "YouTube, Instagram, X & TikTok",
         group: "company",
         mark: "SOC",
       },
@@ -95,21 +102,21 @@ const SOURCE_GROUPS: {
     title: "Candidate experiences",
     sources: [
       {
-        number: "07",
+        number: "08",
         title: "Glassdoor",
         detail: "Interview reports",
         group: "candidate",
         mark: "G",
       },
       {
-        number: "08",
+        number: "09",
         title: "Indeed",
         detail: "Candidate insights",
         group: "candidate",
         mark: "IN",
       },
       {
-        number: "09",
+        number: "10",
         title: "Reddit",
         detail: "Loop discussions",
         group: "candidate",
@@ -122,21 +129,21 @@ const SOURCE_GROUPS: {
     title: "Engineering & technical signals",
     sources: [
       {
-        number: "10",
+        number: "11",
         title: "GitHub",
         detail: "Public repositories",
         group: "engineering",
         mark: "GH",
       },
       {
-        number: "11",
-        title: "Engineering blogs",
-        detail: "Architecture posts",
+        number: "12",
+        title: "Engineering & company blogs",
+        detail: "Blogs, articles & tech posts",
         group: "engineering",
-        mark: "ENG",
+        mark: "BLOG",
       },
       {
-        number: "12",
+        number: "13",
         title: "HackerRank & LeetCode",
         detail: "Challenge patterns",
         group: "engineering",
@@ -151,7 +158,7 @@ const STEPS: RoadmapStep[] = [
     number: "01",
     title: "Collect company intelligence",
     description:
-      "Start with the role, then investigate the company, its people, engineering environment and previous candidate experiences. Gather signals from twelve research categories, where information is publicly available or provided by the candidate.",
+      "Start with the role, then scrape and gather data across the company, its people, social media (YouTube, Instagram, X), blogs, engineering environment, most common interview questions for the role, and previous candidate experiences—combining publicly available sources with candidate-provided notes.",
     visual: "sources",
   },
   {
@@ -313,7 +320,7 @@ function MiniVisual({ type }: { type: StepVisual }) {
       return (
         <div className="mk-visual">
           <span className="mk-visual__label">
-            12 Source Categories · Public &amp; Candidate-Provided
+            13 Source Categories · Public &amp; Candidate-Provided
           </span>
           <div className="mk-source-groups">
             {SOURCE_GROUPS.map((group) => (
@@ -700,7 +707,7 @@ export function MiniKgbInvestigationRoadmap() {
           </p>
           <div className="mk-roadmap-stats">
             <div className="mk-roadmap-stat">
-              <strong>12</strong>
+              <strong>13</strong>
               <span>RESEARCH SOURCE CATEGORIES</span>
             </div>
             <div className="mk-roadmap-stat__divider" />
