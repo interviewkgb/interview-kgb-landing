@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { IntelligenceLabel } from "@/components/brand/intelligence-label";
 import { GridBackground } from "@/components/visual/grid-background";
 import { PromoVideoPlaceholder } from "@/components/ui/promo-video-placeholder";
 
@@ -15,11 +14,7 @@ export function HeroSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column (~58%): Value proposition & primary actions */}
           <div className="lg:col-span-7">
-            <IntelligenceLabel tone="emerald">
-              AI-POWERED INTERVIEW INTELLIGENCE · FOUNDING BETA
-            </IntelligenceLabel>
-
-            <h1 className="mt-5 text-[clamp(2.35rem,4.4vw,3.9rem)] font-bold leading-[1.05] tracking-[-0.035em] text-white">
+            <h1 className="text-[clamp(2.35rem,4.4vw,3.9rem)] font-bold leading-[1.05] tracking-[-0.035em] text-white">
               You don&apos;t need to learn 500 interview questions.{" "}
               <span className="text-emerald-400">You need the right 25.</span>
             </h1>
@@ -46,15 +41,21 @@ export function HeroSection() {
                   Inspect Sample Dossier
                 </Link>
               </div>
-              <p className="mt-3 font-mono text-[11px] text-neutral-400">
-                Free during beta. Limited to 50 early testers.
-              </p>
             </div>
           </div>
 
           {/* Right column (~42%): Cinematic product walkthrough video preview */}
           <div className="lg:col-span-5">
             <PromoVideoPlaceholder />
+            <div className="relative z-10 mx-auto -mt-3.5 w-fit max-w-full rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-center shadow-[0_14px_36px_rgba(0,0,0,0.7)]">
+              <span
+                aria-hidden="true"
+                className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-neutral-200 bg-white"
+              />
+              <p className="relative font-mono text-xs font-semibold text-black">
+                Free during beta. Limited to 50 early testers.
+              </p>
+            </div>
           </div>
         </div>
       </div>

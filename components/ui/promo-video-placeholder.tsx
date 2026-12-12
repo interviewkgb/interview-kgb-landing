@@ -36,6 +36,33 @@ export function PromoVideoPlaceholder({
     setIsVideoOpen(false);
   }, []);
 
+  const scrollToDossier = useCallback(() => {
+    const target = document.getElementById("the-dossier");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", "#the-dossier");
+    }
+  }, []);
+
+  const handlePreviewDossierClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      scrollToDossier();
+    },
+    [scrollToDossier]
+  );
+
+  const handleModalDossierClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
+      closeModal();
+      requestAnimationFrame(() => {
+        scrollToDossier();
+      });
+    },
+    [closeModal, scrollToDossier]
+  );
+
   // Return focus to the play trigger once the modal closes.
   useEffect(() => {
     if (isVideoOpen) {
@@ -56,27 +83,6 @@ export function PromoVideoPlaceholder({
           className
         )}
       >
-        {/* Top technical frame metadata bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/80 bg-neutral-950/90 px-4 py-2.5 font-mono text-[11px]">
-          <div className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
-            />
-            <span className="font-semibold uppercase tracking-[0.14em] text-neutral-200">
-              InterviewKGB // Product Briefing
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-neutral-500">
-            <span className="hidden xl:inline text-[10px]">
-              NARRATIVE: CHAOS → DOSSIER
-            </span>
-            <span className="rounded border border-neutral-800 bg-neutral-900 px-2 py-0.5 text-[10px] text-neutral-300">
-              16:9 · BRIEFING REEL
-            </span>
-          </div>
-        </div>
-
         {/* Main 16:9 preview viewport */}
         <div className="relative aspect-video w-full overflow-hidden bg-[#050507]">
           {/* Architectural grid & split crimson-to-emerald ambient lighting */}
@@ -191,20 +197,13 @@ export function PromoVideoPlaceholder({
               </p>
               <Link
                 href="#the-dossier"
+                onClick={handlePreviewDossierClick}
                 className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-emerald-300"
               >
                 Preview the sample dossier below ↓
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Bottom technical metadata strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-800/80 bg-neutral-950/90 px-4 py-2.5 font-mono text-[10px] text-neutral-500">
-          <span>AI-POWERED INTERVIEW INTELLIGENCE · EVIDENCE-BACKED PREP</span>
-          <span className="text-emerald-400/90">
-            DOCUMENTED FINDINGS · INFERRED SIGNALS · RANKED PRIORITIES
-          </span>
         </div>
       </div>
 
@@ -249,7 +248,7 @@ export function PromoVideoPlaceholder({
               </p>
               <Link
                 href="#the-dossier"
-                onClick={closeModal}
+                onClick={handleModalDossierClick}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
               >
                 <span>Preview the sample dossier below</span>
