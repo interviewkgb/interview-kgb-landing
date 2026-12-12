@@ -169,37 +169,23 @@ export function ZephyrInvestigationDemo() {
                 </div>
               </div>
 
-              <div className="sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-2">
-                <div className="rounded border border-neutral-800 bg-neutral-900/80 px-2.5 py-1 text-xs text-neutral-300">
-                  Preconfigured demo: <strong>{meta.company}</strong> •{" "}
-                  {meta.role} (precomputed public signals)
+              <div className="sm:col-span-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-2">
+                <div>
+                  <div className="inline-block rounded border border-neutral-800 bg-neutral-900/80 px-2.5 py-1 text-xs text-neutral-300">
+                    Preconfigured demo: <strong>{meta.company}</strong> •{" "}
+                    {meta.role} (precomputed public signals)
+                  </div>
+                  <p className="mt-1.5 font-mono text-[11px] text-zinc-400 sm:whitespace-nowrap">
+                    Instant preview · No signup required
+                  </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 ml-auto w-full sm:w-auto items-end">
-                  <span className="font-mono text-[11px] text-zinc-400 order-2 sm:order-1">
-                    Instant preview · No signup required
-                  </span>
-                  <button
-                    type="submit"
-                    className="btn-emerald-cta order-1 sm:order-2 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-400 px-5 py-3 text-sm font-semibold text-[#02120b] shadow-[0_6px_24px_rgba(16,185,129,0.28)] transition-colors hover:bg-emerald-300 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
-                    >
-                      <span className="btn-emerald-cta__sheen" />
-                    </span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="relative h-3.5 w-3.5 text-[#02120b]"
-                    >
-                      <polygon points="6 4 20 12 6 20 6 4" />
-                    </svg>
-                    <span className="relative">Run Sample Investigation</span>
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="btn-run-cta inline-flex w-full sm:w-auto shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-zinc-100 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                >
+                  Run Sample Investigation
+                </button>
               </div>
             </form>
           </div>

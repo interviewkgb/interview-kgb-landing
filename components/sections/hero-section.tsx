@@ -59,7 +59,7 @@ export function HeroSection() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="#early-access"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-sm transition-all hover:bg-neutral-200"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
             >
               <span>Get Free Beta Access</span>
               <span aria-hidden="true">→</span>
