@@ -118,7 +118,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     number: "01",
     category: "Integration Testing",
     title: "Build checks can pass while integration still fails.",
-    shortLabel: "Build checks pass while integration still fails.",
+    shortLabel: "Build checks can pass while integration still fails.",
     secondaryLabel: "GOLD FOR SYSTEM DESIGN & INTEGRATION TESTING",
     summary:
       "Zephyr's engineering article describes how a remote application can pass its individual build checks yet still fail when composed with a particular host and set of remotes. This exposes an important integration-testing challenge.",
@@ -154,7 +154,7 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     number: "03",
     category: "Engineering Team Intelligence",
     title: "Rspack, Vite, Nx, TypeScript and AWS appear in team profiles.",
-    shortLabel: "Rspack, Vite, Nx, TypeScript & AWS in team profiles.",
+    shortLabel: "Rspack, Vite, Nx, TypeScript and AWS appear in team profiles.",
     secondaryLabel: "GOLD FOR PLATFORM ENGINEERING",
     summary:
       "Public engineering profiles reveal practical experience across TypeScript, Node.js, React, Rspack, Webpack, Vite, Rsbuild, Nx and AWS. These signals help candidates prioritize the tools and ecosystem relevant to the engineering team.",
@@ -190,7 +190,8 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     number: "05",
     category: "Infrastructure Engineering",
     title: "Heroku → AWS ECS Fargate migration. Observability from scratch.",
-    shortLabel: "Heroku → AWS ECS Fargate. Observability from scratch.",
+    shortLabel:
+      "Heroku → AWS ECS Fargate migration. Observability from scratch.",
     secondaryLabel: "GOLD FOR CLOUD INFRASTRUCTURE & RELIABILITY",
     summary:
       "Néstor López's public professional profile describes migrating Zephyr Cloud services from Heroku to AWS ECS Fargate in two months, delivering the production cutover and building observability from scratch.",
@@ -207,8 +208,10 @@ export const ZEPHYR_RESEARCH_FINDINGS: ResearchFinding[] = [
     id: "agentic-engineering",
     number: "06",
     category: "Agentic Platform Engineering",
-    title: "Agent orchestration, guardrails and attribution across AWS and Cloudflare.",
-    shortLabel: "Agent orchestration & guardrails across AWS/Cloudflare.",
+    title:
+      "Agent orchestration, guardrails and attribution across AWS and Cloudflare.",
+    shortLabel:
+      "Agent orchestration, guardrails and attribution across AWS and Cloudflare.",
     secondaryLabel: "GOLD FOR AI PLATFORM ARCHITECTURE",
     summary:
       "Néstor López's public profile describes leading agentic platform architecture involving orchestration, guardrails and attribution across Cloudflare and AWS runtimes.",
