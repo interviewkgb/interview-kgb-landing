@@ -56,20 +56,29 @@ export function EarlyAccessSection() {
               </p>
 
               <ul className="mt-6 space-y-3">
-                {BENEFITS.map((benefit, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-3 text-sm sm:text-base text-neutral-200"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent-brass/30 bg-accent-brass/10 font-mono text-[11px] text-accent-brass"
+                {BENEFITS.map((benefit, index) => {
+                  const isByok = benefit.startsWith("BYOK");
+                  return (
+                    <li
+                      key={index}
+                      className="flex items-start gap-3 text-sm sm:text-base text-neutral-200"
                     >
-                      ✓
-                    </span>
-                    <span>{benefit}</span>
-                  </li>
-                ))}
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] ${
+                          isByok
+                            ? "border-accent-crimson/45 bg-accent-crimson/10 text-accent-crimson-light"
+                            : "border-accent-brass/30 bg-accent-brass/10 text-accent-brass"
+                        }`}
+                      >
+                        ✓
+                      </span>
+                      <span className={isByok ? "text-accent-crimson-light" : undefined}>
+                        {benefit}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
