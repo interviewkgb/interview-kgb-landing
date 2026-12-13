@@ -79,27 +79,19 @@ export function ZephyrInvestigationDemo() {
       animatedBorder
     >
       {/* Top Cockpit Chrome Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 px-5 py-2.5 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-neutral-800/80 bg-neutral-950/90 py-2.5 sm:px-8">
         <div className="flex items-center gap-2.5">
           <AgentMark
             size={16}
             className="text-accent-brass"
             active={!isIdle}
           />
-          <span className="text-sm font-semibold tracking-tight text-white">
-            {/* Agent name removed */}
-          </span>
-          <span className="font-mono text-xs text-neutral-400">
-            {phase === "idle"
-              ? "New Investigation"
-              : "Running Sample Investigation"}
+          <span className="inline-flex items-center rounded-full border border-accent-brass/30 bg-accent-brass/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-brass">
+            Preconfigured Demo
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full border border-accent-brass/30 bg-accent-brass/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-brass">
-            Preconfigured Demo
-          </span>
           <span className="inline-flex items-center rounded-md border border-neutral-800 bg-neutral-900 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
             Concept Preview
           </span>
