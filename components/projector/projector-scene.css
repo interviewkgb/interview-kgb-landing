@@ -1,16 +1,22 @@
 .projector-modal__body {
+  container-type: inline-size;
+  container-name: projector-scene;
   aspect-ratio: auto;
-  height: min(78dvh, 690px);
-  min-height: 440px;
+  height: auto;
+  min-height: 0;
   overflow: visible;
   background: transparent;
 }
 
 .projector-scene {
   position: relative;
+  display: grid;
+  grid-template-columns: clamp(168px, 21cqi, 240px) minmax(0, 1fr);
+  grid-template-areas: "device screen";
+  align-items: center;
+  column-gap: clamp(6px, 1.2cqi, 18px);
   width: 100%;
-  height: 100%;
-  min-height: 440px;
+  min-height: 0;
   overflow-x: clip;
   overflow-y: visible;
   background: transparent;
@@ -18,13 +24,14 @@
 
 /* 1. Screen enters from the right */
 .projector-scene__screen-mover {
-  position: absolute;
-  inset: 0;
+  grid-area: screen;
+  position: relative;
   z-index: 3;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 12px 28px 0;
+  width: 100%;
+  padding: 12px 12px 0;
   opacity: 0;
   transform: translateX(100%);
   transition:
@@ -33,7 +40,8 @@
 }
 
 .projector-scene__screen-mover > .projector-screen {
-  max-width: min(100%, 840px);
+  width: 100%;
+  max-width: min(100%, 840px, calc((80dvh - 132px) * 16 / 9));
 }
 
 .projector-scene--screen-entering .projector-scene__screen-mover,
@@ -94,18 +102,26 @@
   transform: translateY(0);
 }
 
-/* 4. Projector enters from the left */
+/* 4. Projector enters from the left (below-left of screen on desktop) */
 .projector-scene__device {
-  position: absolute;
-  z-index: 5;
-  left: 2%;
-  bottom: 7%;
-  width: min(24%, 240px);
+  grid-area: device;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-bottom: clamp(18px, 4dvh, 44px);
   opacity: 0;
   transform: translateX(-110%);
   transition:
     transform 700ms ease-out,
     opacity 300ms ease;
+}
+
+.projector-scene__device-inner {
+  width: 100%;
+  transform: rotate(-14deg);
+  transform-origin: center center;
 }
 
 .projector-scene--projector-entering .projector-scene__device,
@@ -115,33 +131,7 @@
   transform: translateX(0);
 }
 
-/* 5. Subtle brass beam activates */
-.projector-scene__beam {
-  position: absolute;
-  z-index: 2;
-  left: 20%;
-  bottom: 22%;
-  width: 66%;
-  height: 56%;
-  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 56%);
-  background: linear-gradient(
-    90deg,
-    rgba(212, 184, 120, 0.2),
-    rgba(212, 184, 120, 0.06),
-    transparent
-  );
-  filter: blur(8px);
-  opacity: 0;
-  transition: opacity 600ms ease;
-  pointer-events: none;
-}
-
-.projector-scene--projecting .projector-scene__beam,
-.projector-scene--playing .projector-scene__beam {
-  opacity: 1;
-}
-
-/* 6. Video fades in and plays */
+/* 5. Video fades in and plays */
 .projector-scene__video-window {
   position: relative;
   width: 100%;
@@ -161,30 +151,51 @@
   object-fit: cover;
 }
 
-@media (max-width: 640px) {
-  .projector-modal__body {
-    height: 58dvh;
-    min-height: 360px;
-  }
-
+/* Narrow / mobile composition: projector centered above screen, rotated 90deg */
+@container projector-scene (max-width: 780px) {
   .projector-scene {
-    min-height: 360px;
-  }
-
-  .projector-scene__screen-mover {
-    padding: 14px 10px 0;
+    --device-h: clamp(92px, 18dvh, 144px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "device"
+      "screen";
+    justify-items: center;
+    row-gap: clamp(6px, 1.4dvh, 14px);
   }
 
   .projector-scene__device {
-    width: 24%;
-    left: 1%;
-    bottom: 6%;
+    align-self: center;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--device-h) * 368 / 568);
+    height: var(--device-h);
+    margin-bottom: 0;
+    transform: translateY(-48px);
   }
 
-  .projector-scene__beam {
-    left: 18%;
-    width: 72%;
-    bottom: 18%;
+  .projector-scene__device-inner {
+    width: var(--device-h);
+    height: calc(var(--device-h) * 368 / 568);
+    flex: none;
+    transform: rotate(90deg);
+    transform-origin: center center;
+  }
+
+  .projector-scene--projector-entering .projector-scene__device,
+  .projector-scene--projecting .projector-scene__device,
+  .projector-scene--playing .projector-scene__device {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .projector-scene__screen-mover {
+    padding: 0 4px;
+  }
+
+  .projector-scene__screen-mover > .projector-screen {
+    max-width: min(100%, 620px, calc((74dvh - var(--device-h) - 104px) * 16 / 9));
   }
 }
 
@@ -200,7 +211,6 @@
   .projector-scene .projector-screen__stand,
   .projector-scene .projector-screen__bottom-roller,
   .projector-scene__device,
-  .projector-scene__beam,
   .projector-scene__video-window {
     opacity: 1;
     transform: none;

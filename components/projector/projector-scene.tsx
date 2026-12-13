@@ -106,8 +106,6 @@ export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
 
   return (
     <div className={sceneClasses} data-phase={phase}>
-      <div className="projector-scene__beam" aria-hidden="true" />
-
       <div className="projector-scene__screen-mover">
         <ProjectorScreen>
           <div className="projector-scene__video-window">{children}</div>
@@ -115,7 +113,9 @@ export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
       </div>
 
       <div className="projector-scene__device">
-        <ProjectorDevice />
+        <div className="projector-scene__device-inner">
+          <ProjectorDevice />
+        </div>
       </div>
     </div>
   );
