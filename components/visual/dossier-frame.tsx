@@ -8,23 +8,11 @@ export interface DossierFrameProps {
 }
 
 /**
- * Razor-thin surveillance corner reticles (┌ ┐ └ ┘). Purely decorative,
- * pointer-events-none and absolutely positioned — zero padding/layout impact.
+ * Corner reticles removed — keeping zero padding/layout impact approach.
+ * Decorative only, no functional impact.
  */
 export function DossierCornerReticles({ className }: { className?: string }) {
-  const corner =
-    "pointer-events-none absolute h-2 w-2 border-accent-brass/40";
-  return (
-    <div
-      aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-2 z-10", className)}
-    >
-      <span className={cn(corner, "left-0 top-0 border-l border-t")} />
-      <span className={cn(corner, "right-0 top-0 border-r border-t")} />
-      <span className={cn(corner, "bottom-0 left-0 border-b border-l")} />
-      <span className={cn(corner, "bottom-0 right-0 border-b border-r")} />
-    </div>
-  );
+  return null;
 }
 
 /**
