@@ -67,93 +67,9 @@ export function PromoVideoPlaceholder({
   return (
     <>
       <ProjectorScreen className={className}>
-        <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-[#070709] shadow-[0_32px_100px_rgba(0,0,0,0.9)]">
-          {/* Main 16:9 preview viewport */}
-        <div className="relative aspect-video w-full overflow-hidden bg-[#050507]">
-          {/* Architectural grid & split crimson-to-brass ambient lighting */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-              backgroundSize: "44px 44px",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_55%_at_20%_50%,rgba(225,29,46,0.15)_0%,transparent_70%),radial-gradient(ellipse_52%_60%_at_80%_50%,rgba(212,184,120,0.13)_0%,transparent_72%)]"
-          />
-
-          {/* Background visual story silhouette: Left (Chaos tabs) -> Right (Structured Dossier) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden sm:grid sm:grid-cols-12 items-center px-5 lg:px-6 gap-3 opacity-55"
-            style={{
-              maskImage:
-                "linear-gradient(90deg, #000 0%, #000 26%, rgba(0,0,0,0.15) 42%, rgba(0,0,0,0.15) 58%, #000 74%, #000 100%)",
-              WebkitMaskImage:
-                "linear-gradient(90deg, #000 0%, #000 26%, rgba(0,0,0,0.15) 42%, rgba(0,0,0,0.15) 58%, #000 74%, #000 100%)",
-            }}
-          >
-            {/* Left side: scattered, lifeless zinc browser cards */}
-            <div className="col-span-4 space-y-2.5">
-              <div className="rounded-lg border border-zinc-700/60 bg-neutral-950/90 p-2.5 -rotate-2">
-                <div className="flex items-center justify-between font-mono text-[9px] text-zinc-400">
-                  <span className="truncate">r/cscareerquestions</span>
-                  <span className="shrink-0">+41 tabs</span>
-                </div>
-                <p className="mt-1 text-[10px] text-neutral-400 truncate">
-                  Conflicting loop reports
-                </p>
-              </div>
-              <div className="ml-3 rounded-lg border border-zinc-700/50 bg-neutral-950/90 p-2.5 rotate-1">
-                <div className="flex items-center justify-between font-mono text-[9px] text-zinc-500">
-                  <span>archive-2021.html</span>
-                  <span>OUTDATED</span>
-                </div>
-                <p className="mt-1 text-[10px] text-neutral-500 truncate">
-                  Generic Top-50 questions
-                </p>
-              </div>
-            </div>
-
-            {/* Center connecting trace */}
-            <div className="col-span-4 flex items-center justify-center">
-              <div className="h-px w-full bg-gradient-to-r from-zinc-600/50 via-neutral-700 to-accent-crimson/60" />
-            </div>
-
-            {/* Right side: structured noir intelligence dossier */}
-            <div className="col-span-4">
-              <div className="rounded-xl border border-accent-crimson/30 bg-neutral-950/95 p-2.5 shadow-[0_0_30px_rgba(225,29,46,0.14)]">
-                <div className="flex items-center justify-between gap-1 font-mono text-[9px]">
-                  <span className="text-accent-brass">DOSSIER · READY</span>
-                  <span className="rounded-full border border-accent-brass/25 bg-accent-brass/10 px-1.5 py-0.5 text-accent-brass">
-                    Ranked
-                  </span>
-                </div>
-                <p className="mt-1.5 text-[10px] font-medium text-neutral-200 truncate">
-                  Signals cross-referenced
-                </p>
-                <div className="mt-1.5 flex gap-1 font-mono text-[8px] text-neutral-400">
-                  <span className="rounded border border-neutral-800 bg-neutral-900 px-1 py-0.5">
-                    [1] Stack
-                  </span>
-                  <span className="rounded border border-neutral-800 bg-neutral-900 px-1 py-0.5">
-                    [2] JD
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Subtle edge vignette */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_24%,rgba(0,0,0,0.84)_96%)]"
-          />
-
-          {/* Foreground centerpiece play button + overlay copy */}
+        {/* Main 16:9 preview viewport */}
+        <div className="relative aspect-video w-full overflow-hidden bg-[#050505]">
+          {/* Foreground centerpiece play button + copy */}
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
             <button
               ref={playButtonRef}
@@ -172,7 +88,7 @@ export function PromoVideoPlaceholder({
               </svg>
             </button>
 
-            <div className="mt-3 sm:mt-4 rounded-xl border border-neutral-800/90 bg-black/85 px-3.5 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xs max-w-[340px]">
+            <div className="mt-3 sm:mt-4 max-w-[340px] px-3.5 py-2 sm:px-4 sm:py-2.5">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-brass">
                 Product Walkthrough · Pre-Launch Preview
               </p>
@@ -189,7 +105,6 @@ export function PromoVideoPlaceholder({
               </Link>
             </div>
           </div>
-        </div>
         </div>
       </ProjectorScreen>
 

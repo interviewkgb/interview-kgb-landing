@@ -70,7 +70,7 @@ export function VideoModal({
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#392B24] bg-[#080605] shadow-[0_32px_100px_rgba(0,0,0,0.95)]"
+        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#050505] shadow-[0_32px_100px_rgba(0,0,0,0.95)]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-800/80 bg-neutral-950/95 px-4 py-3 sm:px-5">
