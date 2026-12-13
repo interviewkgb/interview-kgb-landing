@@ -1,54 +1,156 @@
 .projector-modal__body {
   aspect-ratio: auto;
-  height: min(74dvh, 700px);
-  min-height: 420px;
-  flex: 1 1 auto;
-  overflow: hidden;
-  background: #050505;
+  height: min(78dvh, 690px);
+  min-height: 440px;
+  overflow: visible;
+  background: transparent;
 }
 
 .projector-scene {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 420px;
-  overflow: hidden;
-  background: #050505;
+  min-height: 440px;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: transparent;
 }
 
-/* Quick, understated right-to-left screen entrance (650ms) */
+/* 1. Screen enters from the right */
 .projector-scene__screen-mover {
   position: absolute;
   inset: 0;
+  z-index: 3;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 20px 28px 16px;
+  align-items: flex-start;
+  padding: 12px 28px 0;
   opacity: 0;
-  transform: translateX(35px);
+  transform: translateX(100%);
   transition:
-    transform 650ms cubic-bezier(0.22, 0.7, 0.2, 1),
-    opacity 300ms ease;
+    transform 650ms ease-out,
+    opacity 200ms ease;
 }
 
-.projector-scene--ready .projector-scene__screen-mover {
+.projector-scene__screen-mover > .projector-screen {
+  max-width: min(100%, 840px);
+}
+
+.projector-scene--screen-entering .projector-scene__screen-mover,
+.projector-scene--stand-extending .projector-scene__screen-mover,
+.projector-scene--fabric-unrolling .projector-scene__screen-mover,
+.projector-scene--projector-entering .projector-scene__screen-mover,
+.projector-scene--projecting .projector-scene__screen-mover,
+.projector-scene--playing .projector-scene__screen-mover {
   opacity: 1;
   transform: translateX(0);
 }
 
-.projector-screen--modal {
-  max-width: min(100%, 840px);
+/* 2. Support pole & tripod extend */
+.projector-scene .projector-screen__stand {
+  opacity: 0;
+  transform: scaleY(0.1);
+  transform-origin: top center;
+  transition:
+    opacity 300ms ease,
+    transform 500ms ease-out;
 }
 
+.projector-scene--stand-extending .projector-screen__stand,
+.projector-scene--fabric-unrolling .projector-screen__stand,
+.projector-scene--projector-entering .projector-screen__stand,
+.projector-scene--projecting .projector-screen__stand,
+.projector-scene--playing .projector-screen__stand {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* 3. Fabric unrolls downward; bottom roller follows */
+.projector-scene .projector-screen__body {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.projector-scene--fabric-unrolling .projector-screen__body,
+.projector-scene--projector-entering .projector-screen__body,
+.projector-scene--projecting .projector-screen__body,
+.projector-scene--playing .projector-screen__body {
+  clip-path: inset(0);
+}
+
+.projector-scene .projector-screen__bottom-roller {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition:
+    opacity 300ms ease 150ms,
+    transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms;
+}
+
+.projector-scene--fabric-unrolling .projector-screen__bottom-roller,
+.projector-scene--projector-entering .projector-screen__bottom-roller,
+.projector-scene--projecting .projector-screen__bottom-roller,
+.projector-scene--playing .projector-screen__bottom-roller {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Projector enters from the left */
+.projector-scene__device {
+  position: absolute;
+  z-index: 5;
+  left: 2%;
+  bottom: 7%;
+  width: min(24%, 240px);
+  opacity: 0;
+  transform: translateX(-110%);
+  transition:
+    transform 700ms ease-out,
+    opacity 300ms ease;
+}
+
+.projector-scene--projector-entering .projector-scene__device,
+.projector-scene--projecting .projector-scene__device,
+.projector-scene--playing .projector-scene__device {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 5. Subtle brass beam activates */
+.projector-scene__beam {
+  position: absolute;
+  z-index: 2;
+  left: 20%;
+  bottom: 22%;
+  width: 66%;
+  height: 56%;
+  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 56%);
+  background: linear-gradient(
+    90deg,
+    rgba(212, 184, 120, 0.2),
+    rgba(212, 184, 120, 0.06),
+    transparent
+  );
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.projector-scene--projecting .projector-scene__beam,
+.projector-scene--playing .projector-scene__beam {
+  opacity: 1;
+}
+
+/* 6. Video fades in and plays */
 .projector-scene__video-window {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity 250ms ease;
 }
 
-.projector-scene--ready .projector-scene__video-window {
+.projector-scene--playing .projector-scene__video-window {
   opacity: 1;
 }
 
@@ -61,7 +163,7 @@
 
 @media (max-width: 640px) {
   .projector-modal__body {
-    height: 60dvh;
+    height: 58dvh;
     min-height: 360px;
   }
 
@@ -70,15 +172,41 @@
   }
 
   .projector-scene__screen-mover {
-    padding: 14px 12px;
+    padding: 14px 10px 0;
+  }
+
+  .projector-scene__device {
+    width: 24%;
+    left: 1%;
+    bottom: 6%;
+  }
+
+  .projector-scene__beam {
+    left: 18%;
+    width: 72%;
+    bottom: 18%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projector-scene__screen-mover,
-  .projector-scene__video-window {
+  .projector-scene *,
+  .projector-scene *::before,
+  .projector-scene *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .projector-scene__screen-mover,
+  .projector-scene .projector-screen__stand,
+  .projector-scene .projector-screen__bottom-roller,
+  .projector-scene__device,
+  .projector-scene__beam,
+  .projector-scene__video-window {
     opacity: 1;
     transform: none;
+  }
+
+  .projector-scene .projector-screen__body {
+    clip-path: inset(0);
   }
 }

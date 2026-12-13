@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import { ProjectorScreen } from "./projector-screen";
+import { ProjectorDevice } from "./projector-device";
 import "./projector-scene.css";
 
 interface ProjectorSceneProps {
@@ -10,7 +11,33 @@ interface ProjectorSceneProps {
   videoRef: RefObject<HTMLVideoElement | null>;
 }
 
-const SCREEN_ENTER_MS = 650;
+type ScenePhase =
+  | "initial"
+  | "screen-entering"
+  | "stand-extending"
+  | "fabric-unrolling"
+  | "projector-entering"
+  | "projecting"
+  | "playing";
+
+const TIMELINE: ReadonlyArray<{ at: number; phase: ScenePhase }> = [
+  { at: 100, phase: "screen-entering" },
+  { at: 750, phase: "stand-extending" },
+  { at: 1250, phase: "fabric-unrolling" },
+  { at: 2050, phase: "projector-entering" },
+  { at: 2850, phase: "projecting" },
+  { at: 3600, phase: "playing" },
+];
+
+const PHASE_ORDER: Record<ScenePhase, number> = {
+  initial: 0,
+  "screen-entering": 1,
+  "stand-extending": 2,
+  "fabric-unrolling": 3,
+  "projector-entering": 4,
+  projecting: 5,
+  playing: 6,
+};
 
 export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
   const [reducedMotion, setReducedMotion] = useState(
@@ -18,13 +45,15 @@ export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-  const [ready, setReady] = useState(() => reducedMotion);
+  const [phase, setPhase] = useState<ScenePhase>(() =>
+    reducedMotion ? "playing" : "initial"
+  );
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleChange = () => {
       setReducedMotion(media.matches);
-      if (media.matches) setReady(true);
+      if (media.matches) setPhase("playing");
     };
     media.addEventListener("change", handleChange);
     return () => media.removeEventListener("change", handleChange);
@@ -33,30 +62,26 @@ export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
   useEffect(() => {
     if (reducedMotion) return;
 
-    const timer = window.setTimeout(() => {
-      setReady(true);
-    }, 50);
+    const timers = TIMELINE.map(({ at, phase: nextPhase }) =>
+      window.setTimeout(() => setPhase(nextPhase), at)
+    );
 
-    return () => window.clearTimeout(timer);
+    return () => timers.forEach(window.clearTimeout);
   }, [reducedMotion]);
 
-  // Start playback once the screen settles (~650ms, or immediately under reduced-motion).
+  // Start playback only after the projecting stage.
   useEffect(() => {
-    if (!ready) return;
+    if (phase !== "playing") return;
 
-    const delay = reducedMotion ? 0 : SCREEN_ENTER_MS;
-    const playTimer = window.setTimeout(() => {
-      const video = videoRef.current;
-      if (!video) return;
-      void video.play().catch(() => {
-        // Native controls remain available if browser autoplay is blocked.
-      });
-    }, delay);
+    const video = videoRef.current;
+    if (!video) return;
 
-    return () => window.clearTimeout(playTimer);
-  }, [ready, reducedMotion, videoRef]);
+    void video.play().catch(() => {
+      // Native controls remain available if browser autoplay is blocked.
+    });
+  }, [phase, videoRef]);
 
-  // Reset the video when the modal closes / scene unmounts.
+  // Pause and reset video when modal closes / scene unmounts.
   useEffect(() => {
     const video = videoRef.current;
     return () => {
@@ -67,15 +92,30 @@ export function ProjectorScene({ children, videoRef }: ProjectorSceneProps) {
     };
   }, [videoRef]);
 
+  const step = PHASE_ORDER[phase];
+
+  const sceneClasses = cn(
+    "projector-scene",
+    step >= 1 && "projector-scene--screen-entering",
+    step >= 2 && "projector-scene--stand-extending",
+    step >= 3 && "projector-scene--fabric-unrolling",
+    step >= 4 && "projector-scene--projector-entering",
+    step >= 5 && "projector-scene--projecting",
+    step >= 6 && "projector-scene--playing"
+  );
+
   return (
-    <div
-      className={cn("projector-scene", ready && "projector-scene--ready")}
-      data-ready={ready ? "true" : "false"}
-    >
+    <div className={sceneClasses} data-phase={phase}>
+      <div className="projector-scene__beam" aria-hidden="true" />
+
       <div className="projector-scene__screen-mover">
-        <ProjectorScreen className="projector-screen--modal">
+        <ProjectorScreen>
           <div className="projector-scene__video-window">{children}</div>
         </ProjectorScreen>
+      </div>
+
+      <div className="projector-scene__device">
+        <ProjectorDevice />
       </div>
     </div>
   );

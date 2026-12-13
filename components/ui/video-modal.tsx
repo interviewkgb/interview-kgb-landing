@@ -24,7 +24,6 @@ export function VideoModal({
   onClose,
   ariaLabel,
   closeLabel = "Close video",
-  title = "InterviewKGB // Product Briefing",
   children,
   bodyClassName,
 }: VideoModalProps) {
@@ -63,52 +62,41 @@ export function VideoModal({
     <div
       ref={overlayRef}
       data-ikgb-modal-overlay
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/88 p-4 sm:p-8 backdrop-blur-md"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-[#050505] shadow-[0_32px_100px_rgba(0,0,0,0.95)]"
+        className="relative w-full max-w-6xl overflow-visible bg-transparent"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-800/80 bg-neutral-950/95 px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-2.5 font-mono text-[11px]">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-accent-brass shadow-[0_0_8px_rgba(212,184,120,0.65)]"
-            />
-            <span className="font-semibold uppercase tracking-[0.16em] text-neutral-200">
-              {title}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            aria-label={closeLabel}
-            onClick={onClose}
-            autoFocus
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-900/80 text-neutral-300 transition-colors hover:border-neutral-700 hover:bg-neutral-800 hover:text-white"
+        {/* Floating neutral-grey close control outside the screen silhouette */}
+        <button
+          type="button"
+          aria-label={closeLabel}
+          onClick={onClose}
+          autoFocus
+          className="absolute -top-10 right-0 sm:-top-2 sm:right-0 z-20 inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-700 bg-neutral-900/90 text-neutral-300 transition-colors hover:border-neutral-500 hover:bg-neutral-800 hover:text-white cursor-pointer"
+        >
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
 
         <div
           className={cn(
-            "relative aspect-video w-full bg-[#050507]",
+            "relative aspect-video w-full bg-transparent",
             bodyClassName
           )}
         >

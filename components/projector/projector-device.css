@@ -3,10 +3,31 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: grayscale(0.35) brightness(0.75);
+  filter: grayscale(0.45) brightness(0.72);
 }
 
 .projector-device__reel {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.projector-scene--projecting .projector-device__reel {
+  animation: projector-reel-spin 2s linear infinite;
+}
+
+.projector-scene--projecting .projector-device__reel--right {
+  animation-duration: 2.35s;
+  animation-direction: reverse;
+}
+
+@keyframes projector-reel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projector-device__reel {
+    animation: none !important;
+  }
 }

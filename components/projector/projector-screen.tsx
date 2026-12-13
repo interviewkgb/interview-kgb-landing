@@ -8,9 +8,8 @@ export interface ProjectorScreenProps {
 }
 
 /**
- * Static portable tripod projection screen built purely with HTML, JSX, and CSS.
- * Wraps the existing 16:9 video preview inside a light-grey projection fabric,
- * dark side rails, matte-black top/bottom rollers, telescopic pole, and tripod stand.
+ * Minimalist architectural tripod projection screen built purely with HTML/CSS.
+ * Shared identically between the landing preview and the video modal.
  */
 export function ProjectorScreen({
   children,
@@ -18,14 +17,10 @@ export function ProjectorScreen({
 }: ProjectorScreenProps) {
   return (
     <div className={cn("projector-screen", className)}>
-      {/* Top cylindrical matte-black roller housing */}
-      <div className="projector-screen__top-roller" aria-hidden="true">
-        <span className="projector-screen__cap projector-screen__cap--left" />
-        <span className="projector-screen__top-bracket" />
-        <span className="projector-screen__cap projector-screen__cap--right" />
-      </div>
+      {/* Top 5px flat charcoal roller */}
+      <div className="projector-screen__top-roller" aria-hidden="true" />
 
-      {/* Screen body: dark side rails + warm light-grey fabric + 16:9 projection area */}
+      {/* Screen body: 4px side rails + #050505 projection surface */}
       <div className="projector-screen__body">
         <span
           className="projector-screen__rail projector-screen__rail--left"
@@ -40,32 +35,16 @@ export function ProjectorScreen({
         />
       </div>
 
-      {/* Bottom matte-black weighted roller bar */}
-      <div className="projector-screen__bottom-roller" aria-hidden="true">
-        <span className="projector-screen__cap projector-screen__cap--left" />
-        <span className="projector-screen__cap projector-screen__cap--right" />
-      </div>
+      {/* Bottom 5px flat charcoal bar */}
+      <div className="projector-screen__bottom-roller" aria-hidden="true" />
 
-      {/* Telescopic vertical support pole & 3-leg tripod stand */}
+      {/* 4px central support pole & 3-leg tripod (lines only, no square joints/feet) */}
       <div className="projector-screen__stand" aria-hidden="true">
-        <div className="projector-screen__pole">
-          <span className="projector-screen__clutch" />
-        </div>
-
+        <div className="projector-screen__pole" />
         <div className="projector-screen__tripod">
-          <span className="projector-screen__hub" />
-
-          <div className="projector-screen__leg projector-screen__leg--left">
-            <span className="projector-screen__foot" />
-          </div>
-          <div className="projector-screen__leg projector-screen__leg--center">
-            <span className="projector-screen__foot" />
-          </div>
-          <div className="projector-screen__leg projector-screen__leg--right">
-            <span className="projector-screen__foot" />
-          </div>
-
-          <span className="projector-screen__floor-shadow" />
+          <div className="projector-screen__leg projector-screen__leg--left" />
+          <div className="projector-screen__leg projector-screen__leg--center" />
+          <div className="projector-screen__leg projector-screen__leg--right" />
         </div>
       </div>
     </div>
