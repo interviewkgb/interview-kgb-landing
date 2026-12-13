@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { VideoModal } from "@/components/ui/video-modal";
 import { ProjectorScreen } from "@/components/projector/projector-screen";
+import { ProjectorScene } from "@/components/projector/projector-scene";
 
 export interface PromoVideoPlaceholderProps {
   /** Optional video source. When provided, clicking play opens the modal and
@@ -29,10 +30,6 @@ export function PromoVideoPlaceholder({
   const wasOpenRef = useRef(false);
 
   const closeModal = useCallback(() => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
     setIsVideoOpen(false);
   }, []);
 
@@ -53,17 +50,6 @@ export function PromoVideoPlaceholder({
       scrollToDossier();
     },
     [scrollToDossier]
-  );
-
-  const handleModalDossierClick = useCallback(
-    (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
-      closeModal();
-      requestAnimationFrame(() => {
-        scrollToDossier();
-      });
-    },
-    [closeModal, scrollToDossier]
   );
 
   // Return focus to the play trigger once the modal closes.
@@ -207,56 +193,35 @@ export function PromoVideoPlaceholder({
         </div>
       </ProjectorScreen>
 
-      {/* Accessible Video Modal */}
+      {/* Accessible Video Modal with Interview KGB Screening Room */}
       <VideoModal
         isOpen={isVideoOpen}
         onClose={closeModal}
         ariaLabel="Interview KGB Product Walkthrough Video"
         closeLabel="Close video"
+        bodyClassName="projector-modal__body"
       >
-        {src ? (
-          <video
-            ref={videoRef}
-            className="h-full w-full object-cover"
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            poster={poster}
-          >
-            <source src={src} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
-            <div className="relative max-w-md rounded-xl border border-neutral-800 bg-black/90 p-6">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-brass">
-                Product Walkthrough · Pre-Launch Preview
+        <ProjectorScene videoRef={videoRef}>
+          {src ? (
+            <video
+              ref={videoRef}
+              className="h-full w-full object-cover"
+              controls
+              playsInline
+              preload="auto"
+              poster={poster}
+            >
+              <source src={src} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          ) : (
+            <div className="flex h-full items-center justify-center bg-[#080605] p-6 text-center">
+              <p className="font-mono text-sm text-[#D0B68D]">
+                Product walkthrough unavailable.
               </p>
-              <p className="mt-2.5 text-sm sm:text-base text-neutral-200 leading-relaxed">
-                See how scattered company research becomes a ranked interview
-                briefing.
-              </p>
-              <Link
-                href="#sample-dossier"
-                onClick={handleModalDossierClick}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
-              >
-                <span>Try the interactive demo above</span>
-                <span aria-hidden="true">↑</span>
-              </Link>
             </div>
-          </div>
-        )}
+          )}
+        </ProjectorScene>
       </VideoModal>
     </>
   );

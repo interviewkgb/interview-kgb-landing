@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/lib/utils";
 
 export interface VideoModalProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ export interface VideoModalProps {
   closeLabel?: string;
   title?: string;
   children: ReactNode;
+  bodyClassName?: string;
 }
 
 /**
@@ -24,6 +26,7 @@ export function VideoModal({
   closeLabel = "Close video",
   title = "InterviewKGB // Product Briefing",
   children,
+  bodyClassName,
 }: VideoModalProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
 
@@ -67,10 +70,10 @@ export function VideoModal({
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-neutral-800 bg-[#070709] shadow-[0_32px_100px_rgba(0,0,0,0.95)]"
+        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#392B24] bg-[#080605] shadow-[0_32px_100px_rgba(0,0,0,0.95)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-neutral-800/80 bg-neutral-950/95 px-4 py-3 sm:px-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-800/80 bg-neutral-950/95 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5 font-mono text-[11px]">
             <span
               aria-hidden="true"
@@ -103,7 +106,12 @@ export function VideoModal({
           </button>
         </div>
 
-        <div className="relative aspect-video w-full bg-[#050507]">
+        <div
+          className={cn(
+            "relative aspect-video w-full bg-[#050507]",
+            bodyClassName
+          )}
+        >
           {children}
         </div>
       </div>

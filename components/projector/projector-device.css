@@ -1,0 +1,37 @@
+.projector-device {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  filter:
+    sepia(0.12)
+    saturate(0.72)
+    brightness(0.84)
+    drop-shadow(0 18px 20px rgba(0, 0, 0, 0.85));
+}
+
+.projector-device__reel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.projector-scene--projecting .projector-device__reel {
+  animation: projector-reel-spin 2s linear infinite;
+}
+
+.projector-device__reel--right {
+  animation-direction: reverse;
+}
+
+@keyframes projector-reel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projector-device__reel {
+    animation: none !important;
+  }
+}
