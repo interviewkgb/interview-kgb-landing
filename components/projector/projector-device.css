@@ -6,6 +6,15 @@
   filter: grayscale(0.45) brightness(0.72);
 }
 
+.projector-device__light {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.projector-scene--projecting .projector-device__light {
+  opacity: 1;
+}
+
 .projector-device__reel {
   transform-box: fill-box;
   transform-origin: center;
@@ -27,6 +36,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .projector-device__light {
+    opacity: 1;
+    transition: none;
+  }
+
   .projector-device__reel {
     animation: none !important;
   }

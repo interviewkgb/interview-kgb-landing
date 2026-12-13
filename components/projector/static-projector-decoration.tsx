@@ -1,53 +1,43 @@
 import "./static-projector-decoration.css";
 
 /**
- * Static, understated vintage projector illustration placed behind the
- * product walkthrough video preview (Step 1: no animation or beam).
+ * Static, understated film projector illustration placed behind the
+ * product walkthrough video preview (no animation or beam).
  */
 export function StaticProjectorDecoration() {
   return (
     <svg
       className="static-projector-decoration"
-      viewBox="0 0 800 600"
+      viewBox="0 0 360 280"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Film connecting the two reels */}
-      <line
-        x1="315"
-        y1="224"
-        x2="435"
-        y2="218"
-        stroke="#402C28"
-        strokeWidth="15"
-      />
-
       {/* Main projector body */}
       <image
-        href="/projector/projector-without-flicks-and-light.svg"
-        x="112"
-        y="248"
-        width="576"
-        height="262"
+        href="/projector-animation/projector.svg"
+        x="0"
+        y="0"
+        width="360"
+        height="280"
       />
 
       {/* Left reel */}
       <image
-        href="/projector/flick.svg"
-        x="119"
-        y="117"
-        width="228"
-        height="228"
+        href="/projector-animation/flick-reel.svg"
+        x="42"
+        y="28"
+        width="120"
+        height="120"
       />
 
       {/* Right reel */}
       <image
-        href="/projector/flick.svg"
-        x="403"
-        y="102"
-        width="228"
-        height="228"
+        href="/projector-animation/flick-reel.svg"
+        x="158"
+        y="28"
+        width="120"
+        height="120"
       />
     </svg>
   );

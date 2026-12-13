@@ -1,56 +1,56 @@
 import "./projector-device.css";
 
 /**
- * Animated vintage film projector composed from the supplied SVG layers:
- * body + two independently spinning film reels sharing one 800x600 coordinate space.
+ * Animated film projector composed from the minimalist SVG layers:
+ * projection beam + projector body + two independently spinning film reels
+ * sharing one 568x368 coordinate space.
  */
 export function ProjectorDevice() {
   return (
     <svg
       className="projector-device"
-      viewBox="0 0 800 600"
+      viewBox="0 0 568 368"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
     >
-      {/* Connecting film strip */}
-      <line
-        x1="315"
-        y1="224"
-        x2="435"
-        y2="218"
-        stroke="#402C28"
-        strokeWidth="15"
+      {/* Projection beam behind the projector */}
+      <image
+        className="projector-device__light"
+        href="/projector-animation/light.svg"
+        x="328"
+        y="0"
+        width="240"
+        height="368"
       />
 
-      {/* Projector body */}
+      {/* Main projector body */}
       <image
-        href="/projector/projector-without-flicks-and-light.svg"
-        x="112"
-        y="248"
-        width="576"
-        height="262"
-        preserveAspectRatio="none"
+        href="/projector-animation/projector.svg"
+        x="0"
+        y="0"
+        width="360"
+        height="280"
       />
 
       {/* Left spinning reel */}
       <image
         className="projector-device__reel projector-device__reel--left"
-        href="/projector/flick.svg"
-        x="119"
-        y="117"
-        width="228"
-        height="228"
+        href="/projector-animation/flick-reel.svg"
+        x="42"
+        y="28"
+        width="120"
+        height="120"
       />
 
       {/* Right spinning reel */}
       <image
         className="projector-device__reel projector-device__reel--right"
-        href="/projector/flick.svg"
-        x="403"
-        y="102"
-        width="228"
-        height="228"
+        href="/projector-animation/flick-reel.svg"
+        x="158"
+        y="28"
+        width="120"
+        height="120"
       />
     </svg>
   );
