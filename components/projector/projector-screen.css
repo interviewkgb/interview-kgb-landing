@@ -1,0 +1,289 @@
+/* Portable tripod projection screen — pure HTML/CSS assembly */
+.projector-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+
+/* Top cylindrical matte-black roller */
+.projector-screen__top-roller {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 14px);
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid #2b2c30;
+  background: linear-gradient(
+    180deg,
+    #34363b 0%,
+    #1c1d20 35%,
+    #0e0f11 78%,
+    #18191c 100%
+  );
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.projector-screen__top-bracket {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 30px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+  border: 1px solid #35373d;
+  border-bottom: none;
+  background: linear-gradient(180deg, #2b2d32 0%, #17181b 100%);
+}
+
+.projector-screen__cap {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 10px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #27282c 0%, #101113 100%);
+  border: 1px solid #33353a;
+}
+
+.projector-screen__cap--left {
+  left: -2px;
+}
+
+.projector-screen__cap--right {
+  right: -2px;
+}
+
+/* Screen body: side rails + light neutral-grey fabric */
+.projector-screen__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82);
+}
+
+.projector-screen__rail {
+  flex: 0 0 5px;
+  background: linear-gradient(90deg, #121316 0%, #24262b 50%, #111215 100%);
+  border-left: 1px solid #2c2e34;
+  border-right: 1px solid #090a0c;
+}
+
+.projector-screen__fabric {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 11px 12px;
+  background-color: #c2c1bc;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.018) 0px,
+      rgba(0, 0, 0, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #bab9b3 0%, #cbc9c3 48%, #b6b5af 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.28),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.22),
+    inset 3px 0 6px rgba(0, 0, 0, 0.14),
+    inset -3px 0 6px rgba(0, 0, 0, 0.14);
+}
+
+.projector-screen__surface {
+  position: relative;
+  width: 100%;
+}
+
+/* Bottom weighted matte-black bar */
+.projector-screen__bottom-roller {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 10px);
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid #28292e;
+  background: linear-gradient(
+    180deg,
+    #2c2e33 0%,
+    #16171a 45%,
+    #0b0c0e 100%
+  );
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Telescopic pole & tripod assembly */
+.projector-screen__stand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  max-width: 72%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.projector-screen__pole {
+  position: relative;
+  width: 9px;
+  height: 44px;
+  background: linear-gradient(
+    90deg,
+    #3d4047 0%,
+    #787d87 38%,
+    #52565e 70%,
+    #2c2e33 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+/* Telescopic locking collar */
+.projector-screen__clutch {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 15px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  border: 1px solid #35373d;
+  background: linear-gradient(180deg, #25272b 0%, #111214 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.projector-screen__tripod {
+  position: relative;
+  width: 100%;
+  height: 82px;
+}
+
+/* Central tripod joint hub */
+.projector-screen__hub {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  z-index: 3;
+  width: 22px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  border: 1px solid #383a40;
+  background: linear-gradient(180deg, #282a2f 0%, #121316 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Tripod legs */
+.projector-screen__leg {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 6px;
+  height: 76px;
+  transform-origin: top center;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(
+    90deg,
+    #3c3f45 0%,
+    #747982 42%,
+    #4c5058 75%,
+    #292b30 100%
+  );
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.projector-screen__leg--left {
+  z-index: 2;
+  transform: translateX(-50%) rotate(32deg);
+}
+
+.projector-screen__leg--center {
+  z-index: 1;
+  height: 62px;
+  opacity: 0.78;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.projector-screen__leg--right {
+  z-index: 2;
+  transform: translateX(-50%) rotate(-32deg);
+}
+
+/* Dark matte rubber feet */
+.projector-screen__foot {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 10px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 4px 4px;
+  border: 1px solid #2b2d32;
+  background: linear-gradient(180deg, #1d1e22 0%, #090a0c 100%);
+}
+
+.projector-screen__floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 132px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.78) 0%,
+    transparent 74%
+  );
+}
+
+@media (max-width: 640px) {
+  .projector-screen__top-roller {
+    width: calc(100% + 10px);
+    height: 13px;
+  }
+
+  .projector-screen__bottom-roller {
+    width: calc(100% + 8px);
+    height: 10px;
+  }
+
+  .projector-screen__rail {
+    flex: 0 0 4px;
+  }
+
+  .projector-screen__fabric {
+    padding: 8px 8px;
+  }
+
+  .projector-screen__pole {
+    width: 8px;
+    height: 32px;
+  }
+
+  .projector-screen__tripod {
+    height: 66px;
+  }
+
+  .projector-screen__leg {
+    width: 5px;
+    height: 60px;
+  }
+
+  .projector-screen__leg--center {
+    height: 50px;
+  }
+}
