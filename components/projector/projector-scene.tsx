@@ -21,12 +21,12 @@ type ScenePhase =
   | "playing";
 
 const TIMELINE: ReadonlyArray<{ at: number; phase: ScenePhase }> = [
-  { at: 50, phase: "screen-entering" },
-  { at: 300, phase: "stand-extending" },
-  { at: 550, phase: "fabric-unrolling" },
-  { at: 800, phase: "projector-entering" },
-  { at: 1100, phase: "projecting" },
-  { at: 1500, phase: "playing" },
+  { at: 25, phase: "screen-entering" },
+  { at: 150, phase: "stand-extending" },
+  { at: 275, phase: "fabric-unrolling" },
+  { at: 400, phase: "projector-entering" },
+  { at: 550, phase: "projecting" },
+  { at: 750, phase: "playing" },
 ];
 
 const PHASE_ORDER: Record<ScenePhase, number> = {
