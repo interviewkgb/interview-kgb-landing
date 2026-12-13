@@ -8,7 +8,7 @@
 
 .projector-device__light {
   opacity: 0;
-  transition: opacity 600ms ease;
+  transition: opacity 280ms ease;
 }
 
 .projector-scene--projecting .projector-device__light {

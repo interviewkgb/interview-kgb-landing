@@ -35,8 +35,8 @@
   opacity: 0;
   transform: translateX(100%);
   transition:
-    transform 650ms ease-out,
-    opacity 200ms ease;
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 160ms ease;
 }
 
 .projector-scene__screen-mover > .projector-screen {
@@ -60,8 +60,8 @@
   transform: scaleY(0.1);
   transform-origin: top center;
   transition:
-    opacity 300ms ease,
-    transform 500ms ease-out;
+    opacity 200ms ease,
+    transform 280ms ease-out;
 }
 
 .projector-scene--stand-extending .projector-screen__stand,
@@ -76,7 +76,7 @@
 /* 3. Fabric unrolls downward; bottom roller follows */
 .projector-scene .projector-screen__body {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: clip-path 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .projector-scene--fabric-unrolling .projector-screen__body,
@@ -90,8 +90,8 @@
   opacity: 0;
   transform: translateY(-20px);
   transition:
-    opacity 300ms ease 150ms,
-    transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms;
+    opacity 180ms ease 60ms,
+    transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms;
 }
 
 .projector-scene--fabric-unrolling .projector-screen__bottom-roller,
@@ -102,25 +102,25 @@
   transform: translateY(0);
 }
 
-/* 4. Projector enters from the left (below-left of screen on desktop) */
+/* 4. Projector enters from the left (level, lower-left of screen on desktop) */
 .projector-scene__device {
   grid-area: device;
-  align-self: end;
-  justify-self: start;
+  align-self: center;
+  justify-self: end;
   position: relative;
   z-index: 2;
   width: 100%;
-  margin-bottom: clamp(18px, 4dvh, 44px);
+  margin-top: clamp(16px, 3dvh, 36px);
   opacity: 0;
   transform: translateX(-110%);
   transition:
-    transform 700ms ease-out,
-    opacity 300ms ease;
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 180ms ease;
 }
 
 .projector-scene__device-inner {
   width: 100%;
-  transform: rotate(-14deg);
+  transform: rotate(0deg);
   transform-origin: center center;
 }
 
@@ -137,7 +137,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   opacity: 0;
-  transition: opacity 250ms ease;
+  transition: opacity 180ms ease;
 }
 
 .projector-scene--playing .projector-scene__video-window {
@@ -171,7 +171,7 @@
     justify-content: center;
     width: calc(var(--device-h) * 368 / 568);
     height: var(--device-h);
-    margin-bottom: 0;
+    margin-top: 0;
     transform: translateY(-48px);
   }
 
