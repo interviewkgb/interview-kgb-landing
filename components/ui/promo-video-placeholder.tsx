@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { VideoModal } from "@/components/ui/video-modal";
+import { StaticProjectorDecoration } from "@/components/projector/static-projector-decoration";
 
 export interface PromoVideoPlaceholderProps {
   /** Optional video source. When provided, clicking play opens the modal and
@@ -80,13 +81,12 @@ export function PromoVideoPlaceholder({
 
   return (
     <>
-      <div
-        className={cn(
-          "overflow-hidden rounded-2xl border border-neutral-800 bg-[#070709] shadow-[0_32px_100px_rgba(0,0,0,0.9)]",
-          className
-        )}
-      >
-        {/* Main 16:9 preview viewport */}
+      <div className={cn("relative isolate overflow-visible", className)}>
+        {/* Decorative projector behind the existing preview */}
+        <StaticProjectorDecoration />
+
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-neutral-800 bg-[#070709] shadow-[0_32px_100px_rgba(0,0,0,0.9)]">
+          {/* Main 16:9 preview viewport */}
         <div className="relative aspect-video w-full overflow-hidden bg-[#050507]">
           {/* Architectural grid & split crimson-to-brass ambient lighting */}
           <div
@@ -207,6 +207,7 @@ export function PromoVideoPlaceholder({
               </Link>
             </div>
           </div>
+        </div>
         </div>
       </div>
 

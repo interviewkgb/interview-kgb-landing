@@ -89,7 +89,6 @@ export function ZephyrInvestigationDemo() {
           <span className="text-sm font-semibold tracking-tight text-white">
             {/* Agent name removed */}
           </span>
-          <span className="text-neutral-700">/</span>
           <span className="font-mono text-xs text-neutral-400">
             {phase === "idle"
               ? "New Investigation"

@@ -1,0 +1,25 @@
+.static-projector-decoration {
+  position: absolute;
+  z-index: 0;
+
+  width: 148%;
+  max-width: none;
+  height: auto;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  opacity: 0.22;
+  filter: grayscale(0.3) saturate(0.55) brightness(0.7);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .static-projector-decoration {
+    width: 140%;
+    opacity: 0.15;
+  }
+}
