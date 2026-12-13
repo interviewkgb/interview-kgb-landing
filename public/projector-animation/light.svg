@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 368" fill="none">
+  <g id="beam">
+    <!-- Outer flat low-opacity brass projection cone -->
+    <polygon
+      points="0,166 240,26 240,342 0,202"
+      fill="#D4B878"
+      fill-opacity="0.06"
+    />
+
+    <!-- Subtle inner optical core -->
+    <polygon
+      points="0,174 240,78 240,290 0,194"
+      fill="#D4B878"
+      fill-opacity="0.04"
+    />
+
+    <!-- Delicate upper and lower boundary rays -->
+    <line
+      x1="0"
+      y1="166"
+      x2="240"
+      y2="26"
+      stroke="#D4B878"
+      stroke-opacity="0.18"
+      stroke-width="1"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+    />
+    <line
+      x1="0"
+      y1="202"
+      x2="240"
+      y2="342"
+      stroke="#D4B878"
+      stroke-opacity="0.18"
+      stroke-width="1"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+    />
+  </g>
+</svg>
