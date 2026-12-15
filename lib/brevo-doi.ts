@@ -367,8 +367,15 @@ export async function handleEarlyAccessSubmission({
 
   // Step 1: Check existing contact state so already-confirmed or unsubscribed
   // contacts are handled honestly without misleading "check your inbox" copy.
-  // Contacts who are brand-new OR awaiting DOI confirmation are not yet in
-  // Brevo Contacts and return 404 (document_not_found).
+  //
+  // Brevo API behavior note:
+  // `GET /v3/contacts/{identifier}` does not expose a separate "pending DOI"
+  // field. A brand-new visitor and a visitor who submitted DOI but has not yet
+  // clicked the confirmation link both return 404 (document_not_found) until
+  // confirmation completes, or 200 without `wishlistListId` in `listIds` if
+  // the contact already existed on another list. In both cases, proceeding to
+  // `POST /v3/contacts/doubleOptinConfirmation` triggers (or re-triggers) the
+  // confirmation email.
   const lookupUrl = `${BREVO_CONTACTS_BASE_URL}/${encodeURIComponent(normalizedEmail)}?identifierType=email_id`;
   const lookupResult = await fetchWithTimeout(
     fetchImpl,

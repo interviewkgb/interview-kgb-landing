@@ -18,13 +18,117 @@ const NON_VERCEL_UPSTASH_ENV: Record<string, string | undefined> = {
   UPSTASH_REDIS_REST_TOKEN: "upstash-test-token",
 };
 
+describe("Upstash configuration parsing", () => {
+  it("accepts a valid HTTPS Upstash REST URL and token", () => {
+    const result = parseUpstashConfig({
+      UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io///",
+      UPSTASH_REDIS_REST_TOKEN: "valid-token-123",
+    });
+
+    assert.deepEqual(result, {
+      status: "configured",
+      config: {
+        restUrl: "https://example-redis.upstash.io",
+        restToken: "valid-token-123",
+      },
+    });
+  });
+
+  it("returns missing when both Upstash variables are absent or blank", () => {
+    assert.deepEqual(parseUpstashConfig({}), { status: "missing" });
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_URL: "   ",
+        UPSTASH_REDIS_REST_TOKEN: "",
+      }),
+      { status: "missing" }
+    );
+  });
+
+  it("treats partial Upstash configuration as an invalid configuration error", () => {
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io",
+      }),
+      {
+        status: "invalid",
+        invalidVars: ["UPSTASH_REDIS_REST_TOKEN"],
+        reason: "partial_config",
+      }
+    );
+
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_TOKEN: "only-token-set",
+      }),
+      {
+        status: "invalid",
+        invalidVars: ["UPSTASH_REDIS_REST_URL"],
+        reason: "partial_config",
+      }
+    );
+  });
+
+  it("rejects HTTP URLs for Upstash REST endpoint", () => {
+    const result = parseUpstashConfig({
+      UPSTASH_REDIS_REST_URL: "http://example-redis.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "valid-token-123",
+    });
+
+    assert.deepEqual(result, {
+      status: "invalid",
+      invalidVars: ["UPSTASH_REDIS_REST_URL"],
+      reason: "non_https_url",
+    });
+  });
+
+  it("rejects malformed URLs, embedded URL credentials, and whitespace tokens", () => {
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_URL: "not-a-valid-url",
+        UPSTASH_REDIS_REST_TOKEN: "valid-token-123",
+      }),
+      {
+        status: "invalid",
+        invalidVars: ["UPSTASH_REDIS_REST_URL"],
+        reason: "malformed_url",
+      }
+    );
+
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_URL: "https://user:pass@example-redis.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "valid-token-123",
+      }),
+      {
+        status: "invalid",
+        invalidVars: ["UPSTASH_REDIS_REST_URL"],
+        reason: "malformed_url",
+      }
+    );
+
+    assert.deepEqual(
+      parseUpstashConfig({
+        UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "bad token with spaces",
+      }),
+      {
+        status: "invalid",
+        invalidVars: ["UPSTASH_REDIS_REST_TOKEN"],
+        reason: "malformed_token",
+      }
+    );
+  });
+});
+
 describe("trusted client IP extraction", () => {
-  it("extracts x-real-ip on Vercel and ignores spoofed x-forwarded-for", () => {
+  it("prefers x-vercel-forwarded-for on Vercel and ignores spoofed x-forwarded-for", () => {
     const req = new Request("http://localhost/api/early-access", {
       method: "POST",
       headers: {
         "x-forwarded-for": "1.2.3.4, 5.6.7.8",
-        "x-real-ip": "203.0.113.42",
+        "x-vercel-forwarded-for": "203.0.113.42",
+        "x-real-ip": "203.0.113.99",
       },
     });
 
@@ -36,7 +140,16 @@ describe("trusted client IP extraction", () => {
     assert.equal(hashed.includes("203.0.113.42"), false);
   });
 
-  it("falls back to x-vercel-forwarded-for on Vercel (IPv4 and IPv6) and uses rightmost hop", () => {
+  it("falls back to x-real-ip on Vercel and handles IPv6 and multi-hop x-vercel-forwarded-for", () => {
+    const realIpReq = new Request("http://localhost/api/early-access", {
+      method: "POST",
+      headers: {
+        "x-forwarded-for": "9.9.9.9",
+        "x-real-ip": "203.0.113.55",
+      },
+    });
+    assert.equal(extractTrustedClientIp(realIpReq, { VERCEL: "1" }), "203.0.113.55");
+
     const ipv6Req = new Request("http://localhost/api/early-access", {
       method: "POST",
       headers: {
@@ -96,14 +209,13 @@ describe("trusted client IP extraction", () => {
 });
 
 describe("durable rate limiting (Upstash Redis REST)", () => {
-  it("skips enforcement without calling fetch when Upstash config is absent", async () => {
+  it("skips enforcement with explicit Vercel Firewall warning when both Upstash vars are absent", async () => {
     let called = false;
+    const warnings: string[] = [];
     const req = new Request("http://localhost/api/early-access", {
       method: "POST",
-      headers: { "x-real-ip": "203.0.113.42" },
+      headers: { "x-vercel-forwarded-for": "203.0.113.42" },
     });
-
-    assert.equal(parseUpstashConfig({}), null);
 
     const result = await checkEarlyAccessRateLimit({
       request: req,
@@ -112,11 +224,66 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
         called = true;
         return new Response(null, { status: 200 });
       },
+      logWarn: (message) => warnings.push(message),
     });
 
     assert.equal(called, false);
+    assert.equal(result.status, "skipped_unconfigured");
     assert.equal(result.enforced, false);
     assert.equal(result.allowed, true);
+    assert.equal(warnings.length, 1);
+    assert.equal(warnings[0]?.includes("Vercel Firewall"), true);
+  });
+
+  it("reports config_error (and does not silently skip) on partial, HTTP, or malformed Upstash config without leaking credentials", async () => {
+    const invalidEnvs: Array<Record<string, string | undefined>> = [
+      {
+        VERCEL: "1",
+        UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io",
+      },
+      {
+        VERCEL: "1",
+        UPSTASH_REDIS_REST_TOKEN: "secret-partial-token",
+      },
+      {
+        VERCEL: "1",
+        UPSTASH_REDIS_REST_URL: "http://example-redis.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "secret-http-token",
+      },
+      {
+        VERCEL: "1",
+        UPSTASH_REDIS_REST_URL: "://malformed-url",
+        UPSTASH_REDIS_REST_TOKEN: "secret-malformed-token",
+      },
+    ];
+
+    for (const env of invalidEnvs) {
+      let called = false;
+      const errors: Array<{ message: string; meta?: Record<string, unknown> }> = [];
+      const req = new Request("http://localhost/api/early-access", {
+        method: "POST",
+        headers: { "x-vercel-forwarded-for": "203.0.113.42" },
+      });
+
+      const result = await checkEarlyAccessRateLimit({
+        request: req,
+        env,
+        fetchImpl: async () => {
+          called = true;
+          return new Response(null, { status: 200 });
+        },
+        logError: (message, meta) => errors.push({ message, meta }),
+      });
+
+      assert.equal(called, false);
+      assert.equal(result.status, "config_error");
+      assert.equal(result.enforced, false);
+      assert.equal(result.allowed, false);
+      assert.equal(errors.length, 1);
+      const serialized = JSON.stringify(errors);
+      assert.equal(serialized.includes("secret-"), false);
+      assert.equal(serialized.includes("example-redis.upstash.io"), false);
+    }
   });
 
   it("skips Redis without using a shared 'unknown' key when IP information is missing", async () => {
@@ -137,6 +304,7 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
     });
 
     assert.equal(called, false);
+    assert.equal(result.status, "skipped_no_trusted_ip");
     assert.equal(result.enforced, false);
     assert.equal(result.allowed, true);
     assert.equal(logged.length, 1);
@@ -165,6 +333,7 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
     });
 
     assert.equal(called, false);
+    assert.equal(result.status, "skipped_no_trusted_ip");
     assert.equal(result.enforced, false);
     assert.equal(result.allowed, true);
   });
@@ -177,7 +346,7 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
       method: "POST",
       headers: {
         "x-forwarded-for": "9.9.9.9",
-        "x-real-ip": "198.51.100.25",
+        "x-vercel-forwarded-for": "198.51.100.25",
       },
     });
 
@@ -204,6 +373,7 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
     assert.equal(capturedBody.includes("198.51.100.25"), false);
     assert.equal(capturedBody.includes(expectedHash), true);
     assert.equal(capturedBody.includes(spoofedHash), false);
+    assert.equal(result.status, "enforced_allowed");
     assert.equal(result.enforced, true);
     assert.equal(result.allowed, true);
     assert.equal(result.remaining, 7);
@@ -228,13 +398,14 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
         }),
     });
 
+    assert.equal(result.status, "enforced_blocked");
     assert.equal(result.enforced, true);
     assert.equal(result.allowed, false);
     assert.equal(result.remaining, 0);
     assert.equal(result.retryAfterSeconds, 126);
   });
 
-  it("fails open on transient Upstash outages without leaking tokens or raw IPs", async () => {
+  it("preserves fail-open on transient Upstash outages without leaking tokens or raw IPs", async () => {
     const logged: Array<{ message: string; meta?: Record<string, unknown> }> = [];
     const req = new Request("http://localhost/api/early-access", {
       method: "POST",
@@ -248,6 +419,7 @@ describe("durable rate limiting (Upstash Redis REST)", () => {
       logError: (message, meta) => logged.push({ message, meta }),
     });
 
+    assert.equal(result.status, "failed_open_unavailable");
     assert.equal(result.enforced, false);
     assert.equal(result.allowed, true);
     assert.equal(logged.length, 1);
