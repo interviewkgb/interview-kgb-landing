@@ -1,9 +1,12 @@
-import { EarlyAccessForm } from "@/components/forms/early-access-form";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { EarlyAccessCard } from "@/components/forms/early-access-card";
 import { AgentWatermark } from "@/components/brand/agent-mark";
 import { SectionIndex } from "@/components/brand/section-index";
 import { DossierCornerReticles } from "@/components/visual/dossier-frame";
 import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
+import { fetchBetaSpots } from "@/lib/brevo-spots";
 
 const BENEFITS = [
   "Free beta access during the founding testing period.",
@@ -13,6 +16,16 @@ const BENEFITS = [
   "Direct opportunity to influence product development.",
   "Clear post-beta transition—founding testers receive advance notice and preferred terms before paid plans launch.",
 ];
+
+async function LiveEarlyAccessCard() {
+  // Opt into per-request dynamic rendering under Next.js 16 Cache Components
+  // so remaining beta spots are fetched live from Brevo on every page load
+  // and full browser refresh—never baked into a stale static build snapshot.
+  await connection();
+  const result = await fetchBetaSpots({ env: process.env });
+
+  return <EarlyAccessCard initialSpots={result.ok ? result.data : null} />;
+}
 
 export function EarlyAccessSection() {
   return (
@@ -83,23 +96,9 @@ export function EarlyAccessSection() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-xl border border-neutral-800 bg-neutral-950/95 p-6 sm:p-7">
-                <div className="mb-5 flex items-center justify-between border-b border-neutral-800/80 pb-3.5">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-brass">
-                    Founding Beta Access
-                  </span>
-                  <span className="rounded-full border border-accent-brass/25 bg-accent-brass/10 px-2.5 py-0.5 font-mono text-[10px] text-accent-brass">
-                    50 Spots
-                  </span>
-                </div>
-
-                <EarlyAccessForm submitLabel="Get Free Beta Access" />
-
-                <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
-                  Free during beta. Limited to 50 early testers. No payment
-                  required.
-                </p>
-              </div>
+              <Suspense fallback={<EarlyAccessCard initialSpots={null} isLoading />}>
+                <LiveEarlyAccessCard />
+              </Suspense>
             </div>
           </div>
         </div>

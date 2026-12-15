@@ -5,13 +5,22 @@
  *   1. GET  https://api.brevo.com/v3/contacts/{identifier}?identifierType=email_id
  *      Checks existing contact state (already confirmed on Wishlist vs
  *      previously unsubscribed/blocklisted vs new/awaiting confirmation).
- *   2. POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation
+ *   2. GET  https://api.brevo.com/v3/contacts/lists/{listId}/contacts
+ *      Checks live confirmed subscriber capacity (50 spots max) before
+ *      triggering DOI so signups stop once the Founding Beta is full.
+ *   3. POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation
  *      Initiates Brevo's DOI confirmation email flow. Documented success
  *      statuses: 201 Created and 204 No Content.
  *
  * Authentication:
  *   `api-key` header (server-side secret, never exposed to client bundles).
  */
+import {
+  FOUNDING_BETA_CAPACITY,
+  claimPendingBetaSpot,
+  fetchBetaSpots,
+  releasePendingBetaSpot,
+} from "./brevo-spots.ts";
 
 export const BREVO_CONTACTS_BASE_URL = "https://api.brevo.com/v3/contacts";
 export const BREVO_DOI_ENDPOINT = `${BREVO_CONTACTS_BASE_URL}/doubleOptinConfirmation`;
@@ -30,6 +39,12 @@ export const UNSUBSCRIBED_CONTACT_MESSAGE =
 
 export const DUPLICATE_CONTACT_MESSAGE =
   "This email address is already registered. No new confirmation email was sent.";
+
+export const BETA_SOLD_OUT_MESSAGE =
+  "All 50 Founding Beta spots have been filled. Signups are currently closed.";
+
+export const BETA_PENDING_FULL_MESSAGE =
+  "All remaining Founding Beta spots currently have pending email confirmations. Please check back shortly in case a spot reopens.";
 
 const INVALID_EMAIL_MESSAGE = "Please enter a valid email address.";
 const INVALID_BODY_MESSAGE = "Invalid request body.";
@@ -59,9 +74,14 @@ export type EarlyAccessSuccessState =
 export type EarlyAccessResponse =
   | {
       status: number;
-      body: { ok: true; state: EarlyAccessSuccessState; message: string };
+      body: {
+        ok: true;
+        state: EarlyAccessSuccessState;
+        message: string;
+        email?: string;
+      };
     }
-  | { status: number; body: { error: string } };
+  | { status: number; body: { error: string; soldOut?: boolean } };
 
 export type BoundedJsonResult =
   | { ok: true; body: unknown }
@@ -72,6 +92,7 @@ export interface EarlyAccessSubmissionOptions {
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  capacity?: number;
   logError?: (message: string, meta?: Record<string, unknown>) => void;
 }
 
@@ -328,6 +349,7 @@ export async function handleEarlyAccessSubmission({
   env = process.env,
   fetchImpl = fetch,
   timeoutMs = DEFAULT_BREVO_TIMEOUT_MS,
+  capacity = FOUNDING_BETA_CAPACITY,
   logError = (message, meta) => console.error(message, meta ?? ""),
 }: EarlyAccessSubmissionOptions): Promise<EarlyAccessResponse> {
   if (!isPlainRecord(body)) {
@@ -438,6 +460,7 @@ export async function handleEarlyAccessSubmission({
           ok: true,
           state: "already_confirmed",
           message: ALREADY_CONFIRMED_MESSAGE,
+          email: normalizedEmail,
         },
       };
     }
@@ -451,7 +474,52 @@ export async function handleEarlyAccessSubmission({
     );
   }
 
-  // Step 2: Initiate Brevo Double Opt-In confirmation email.
+  // Step 2: Check live confirmed + pending beta capacity before initiating
+  // DOI so no new free beta signups are accepted once all 50 spots are full.
+  const spotsResult = await fetchBetaSpots({
+    env,
+    fetchImpl,
+    timeoutMs,
+    capacity,
+    logError,
+  });
+
+  if (!spotsResult.ok) {
+    return {
+      status: spotsResult.reason === "timeout" ? 504 : 503,
+      body: { error: SERVICE_UNAVAILABLE_MESSAGE },
+    };
+  }
+
+  // Step 3: When Upstash Redis is configured, atomically claim (or refresh) a
+  // pending DOI reservation so concurrent signups at the 50th spot cannot
+  // oversubscribe the Founding Beta cohort, while allowing a user who already
+  // holds a pending reservation to resend their confirmation email.
+  const claim = await claimPendingBetaSpot({
+    normalizedEmail,
+    confirmedSubscribers: spotsResult.data.confirmedSubscribers,
+    confirmedEmailHashes: spotsResult.confirmedEmailHashes,
+    capacity,
+    env,
+    fetchImpl,
+    logError,
+  });
+
+  if (claim.status === "sold_out") {
+    return {
+      status: 409,
+      body: { error: BETA_SOLD_OUT_MESSAGE, soldOut: true },
+    };
+  }
+
+  if (claim.status === "skipped" && spotsResult.data.soldOut) {
+    return {
+      status: 409,
+      body: { error: BETA_SOLD_OUT_MESSAGE, soldOut: true },
+    };
+  }
+
+  // Step 4: Initiate Brevo Double Opt-In confirmation email.
   // Documented success statuses for POST /v3/contacts/doubleOptinConfirmation:
   //   - 201 Created (new DOI contact initialized)
   //   - 204 No Content (existing/pending DOI contact updated)
@@ -476,6 +544,9 @@ export async function handleEarlyAccessSubmission({
   );
 
   if (!doiResult.ok) {
+    if (claim.status === "claimed") {
+      await releasePendingBetaSpot({ normalizedEmail, env, fetchImpl });
+    }
     logError("[early-access] Brevo DOI request failed", {
       operation: "doi_create",
       reason: doiResult.isTimeout ? "timeout" : "network_error",
@@ -495,8 +566,13 @@ export async function handleEarlyAccessSubmission({
         ok: true,
         state: "confirmation_sent",
         message: CONFIRMATION_SUCCESS_MESSAGE,
+        email: normalizedEmail,
       },
     };
+  }
+
+  if (claim.status === "claimed") {
+    await releasePendingBetaSpot({ normalizedEmail, env, fetchImpl });
   }
 
   const brevoCode = await readBrevoErrorCode(doiResponse);

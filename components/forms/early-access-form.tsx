@@ -1,32 +1,205 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { HoneypotField } from "@/components/forms/honeypot-field";
 import {
   subscribeEarlyAccess,
+  subscribePaidEarlyAccess,
   type SubscribeSuccessState,
 } from "@/lib/early-access";
 
 export interface EarlyAccessFormProps {
+  mode?: "free" | "paid";
+  initialEmail?: string;
   onSuccess?: (email: string) => void;
+  onSoldOut?: (preservedEmail: string) => void;
+  onFreeBetaAvailable?: (remainingSpots?: number) => void;
   variant?: "stacked" | "inline";
   submitLabel?: string;
   reassurance?: string;
 }
 
 const EMAIL_ERROR = "Please enter a valid email address.";
-const CONFIRMATION_MESSAGE =
+const FREE_CONFIRMATION_MESSAGE =
   "Check your inbox for a confirmation email. You must confirm your email address before joining the InterviewKGB Founding Beta Wishlist.";
+const PAID_CONFIRMATION_MESSAGE =
+  "Check your inbox for a Paid Early Access confirmation email. Confirm your email address to join the InterviewKGB Paid Early Access interest list.";
+
+function ConfirmationSuccessPanel({
+  mode,
+  state,
+  email,
+  message,
+  onReset,
+}: {
+  mode: "free" | "paid";
+  state: SubscribeSuccessState;
+  email: string;
+  message: string;
+  onReset: () => void;
+}) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    panelRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  const isPaid = mode === "paid";
+  const isAlreadyConfirmed = state === "already_confirmed";
+  const isAlreadyFreeBeta = state === "already_free_beta";
+  const isExistingMember = isAlreadyConfirmed || isAlreadyFreeBeta;
+
+  const eyebrow = isAlreadyFreeBeta
+    ? "Founding Beta Wishlist"
+    : isAlreadyConfirmed
+      ? isPaid
+        ? "Paid Early Access Interest List"
+        : "Founding Beta Wishlist"
+      : isPaid
+        ? "Paid Early Access · Double Opt-In"
+        : "Action Required · Double Opt-In";
+
+  const heading = isAlreadyFreeBeta
+    ? "ALREADY IN FREE BETA"
+    : isAlreadyConfirmed
+      ? "ALREADY CONFIRMED"
+      : "CHECK YOUR INBOX";
+
+  const subheading = isPaid
+    ? "Your Paid Early Access confirmation email is on its way."
+    : "Your confirmation email is on its way.";
+
+  return (
+    <div
+      ref={panelRef}
+      tabIndex={-1}
+      role="status"
+      aria-live="polite"
+      data-testid={
+        isPaid ? "paid-early-access-success" : "free-beta-success"
+      }
+      className={cn(
+        "relative overflow-hidden rounded-xl border-2 p-5 sm:p-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent-brass",
+        isPaid
+          ? "border-accent-brass/75 bg-gradient-to-b from-[#1a150b] via-[#110e09] to-[#08080a] shadow-[0_0_0_1px_rgba(225,29,46,0.22),0_20px_50px_rgba(212,184,120,0.2)]"
+          : "border-accent-crimson/70 bg-gradient-to-b from-[#1a0a0e] via-[#10090b] to-[#08080a] shadow-[0_0_0_1px_rgba(212,184,120,0.22),0_20px_50px_rgba(225,29,46,0.26)]"
+      )}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-accent-crimson via-accent-brass to-accent-crimson"
+      />
+
+      <div className="flex items-center gap-3.5">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-white",
+            isPaid
+              ? "border-accent-brass/70 bg-accent-brass/20 shadow-[0_0_24px_rgba(212,184,120,0.3)]"
+              : "border-accent-crimson/65 bg-accent-crimson/20 shadow-[0_0_24px_rgba(225,29,46,0.35)]"
+          )}
+        >
+          {isExistingMember ? (
+            <svg
+              className="h-5 w-5 text-accent-brass"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          ) : (
+            <svg
+              className="h-5 w-5 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brass">
+            {eyebrow}
+          </p>
+
+          <h3 className="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-white">
+            {heading}
+          </h3>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        {isExistingMember ? (
+          <p className="text-sm text-neutral-100 leading-relaxed">
+            <span className="inline-block rounded border border-accent-brass/45 bg-black/80 px-2 py-0.5 font-mono text-xs sm:text-sm font-semibold text-white break-all">
+              {email}
+            </span>{" "}
+            {message}
+          </p>
+        ) : (
+          <>
+            <p className="text-sm sm:text-base font-semibold text-accent-brass">
+              {subheading}
+            </p>
+
+            <p className="mt-2.5 text-sm text-neutral-100 leading-relaxed">
+              We sent a{" "}
+              {isPaid ? "Paid Early Access confirmation link" : "confirmation link"}{" "}
+              to{" "}
+              <span className="inline-block rounded border border-accent-brass/45 bg-black/80 px-2 py-0.5 font-mono text-xs sm:text-sm font-semibold text-white break-all">
+                {email}
+              </span>
+              . Click the link in that email to confirm your address and{" "}
+              {isPaid
+                ? "join the InterviewKGB Paid Early Access interest list. No payment is required at this stage."
+                : "secure your place on the InterviewKGB Founding Beta Wishlist."}
+            </p>
+
+            <p className="mt-3.5 border-t border-neutral-800/90 pt-3 text-xs text-neutral-300 leading-relaxed">
+              Email confirmation is required before your request is completed.
+              If you don&apos;t see it within a minute, check your spam or
+              promotions folder.
+            </p>
+          </>
+        )}
+
+        <button
+          type="button"
+          onClick={onReset}
+          className="mt-3.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-300 underline decoration-neutral-600 underline-offset-4 transition-colors hover:text-white hover:decoration-accent-brass cursor-pointer"
+        >
+          Use a different email
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function EarlyAccessForm({
+  mode = "free",
+  initialEmail = "",
   onSuccess,
+  onSoldOut,
+  onFreeBetaAvailable,
   variant = "stacked",
-  submitLabel = "Get Free Beta Access",
+  submitLabel,
   reassurance,
 }: EarlyAccessFormProps = {}) {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -34,10 +207,20 @@ export function EarlyAccessForm({
   const [successState, setSuccessState] =
     useState<SubscribeSuccessState>("confirmation_sent");
   const [successMessage, setSuccessMessage] = useState<string>(
-    CONFIRMATION_MESSAGE
+    mode === "paid" ? PAID_CONFIRMATION_MESSAGE : FREE_CONFIRMATION_MESSAGE
   );
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (initialEmail && status === "idle") {
+      setEmail(initialEmail);
+    }
+  }, [initialEmail, status]);
+
+  const resolvedSubmitLabel =
+    submitLabel ??
+    (mode === "paid" ? "Join Paid Early Access List" : "Get Free Beta Access");
 
   const isValidEmail = (value: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -56,58 +239,76 @@ export function EarlyAccessForm({
       setError(null);
 
       try {
-        const result = await subscribeEarlyAccess(email, { website });
+        const result =
+          mode === "paid"
+            ? await subscribePaidEarlyAccess(email, { website })
+            : await subscribeEarlyAccess(email, { website });
 
         if (!result.ok) {
+          if (mode === "free" && result.soldOut) {
+            setStatus("idle");
+            onSoldOut?.(email.trim());
+            return;
+          }
+          if (mode === "paid" && result.freeBetaAvailable) {
+            setStatus("idle");
+            onFreeBetaAvailable?.(result.remainingSpots);
+            return;
+          }
           setStatus("error");
           setError(result.error ?? "Something went wrong. Please try again.");
           return;
         }
 
+        const confirmedAddress = result.email ?? email.trim().toLowerCase();
+        setSubmittedEmail(confirmedAddress);
         setSuccessState(result.state ?? "confirmation_sent");
-        setSuccessMessage(result.message ?? CONFIRMATION_MESSAGE);
+        setSuccessMessage(
+          result.message ??
+            (mode === "paid"
+              ? PAID_CONFIRMATION_MESSAGE
+              : FREE_CONFIRMATION_MESSAGE)
+        );
         setStatus("success");
-        onSuccess?.(email);
+        onSuccess?.(confirmedAddress);
       } catch {
         setStatus("error");
         setError("Something went wrong. Please try again.");
       }
     },
-    [email, website, onSuccess]
+    [email, website, mode, onSuccess, onSoldOut, onFreeBetaAvailable]
   );
 
   const handleReset = useCallback(() => {
     setEmail("");
+    setSubmittedEmail("");
     setWebsite("");
     setStatus("idle");
     setError(null);
     setTouched(false);
   }, []);
 
+  if (status === "success") {
+    return (
+      <ConfirmationSuccessPanel
+        mode={mode}
+        state={successState}
+        email={submittedEmail}
+        message={successMessage}
+        onReset={handleReset}
+      />
+    );
+  }
+
   const inputId =
-    variant === "inline" ? "hero-beta-email" : "early-access-email";
+    mode === "paid"
+      ? "paid-early-access-email"
+      : variant === "inline"
+        ? "hero-beta-email"
+        : "early-access-email";
   const showValidationError = touched && !isValidEmail(email);
 
   if (variant === "inline") {
-    if (status === "success") {
-      return (
-        <div
-          className="rounded-xl border border-accent-brass/35 bg-accent-brass/10 px-5 py-4 text-sm text-[#F5F5F4]"
-          role="status"
-          aria-live="polite"
-        >
-          <p className="font-semibold text-accent-brass">
-            {successState === "already_confirmed"
-              ? "You're already on the Wishlist"
-              : "Confirm your email address"}
-          </p>
-          <p className="mt-1 text-xs text-neutral-300 leading-relaxed">
-            {successMessage}
-          </p>
-        </div>
-      );
-    }
-
     return (
       <form onSubmit={handleSubmit} className="w-full" noValidate>
         <HoneypotField
@@ -149,7 +350,7 @@ export function EarlyAccessForm({
             disabled={status === "submitting"}
           >
             <span>
-              {status === "submitting" ? "Joining…" : submitLabel}
+              {status === "submitting" ? "Joining…" : resolvedSubmitLabel}
             </span>
             {status !== "submitting" && <span aria-hidden="true">→</span>}
           </Button>
@@ -203,7 +404,9 @@ export function EarlyAccessForm({
             "h-11 w-full rounded-lg border bg-black px-3.5 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition-colors focus:ring-1 disabled:opacity-60",
             showValidationError
               ? "border-rose-500/70 focus:border-rose-500 focus:ring-rose-500"
-              : "border-neutral-800 hover:border-neutral-700 focus:border-accent-crimson focus:ring-accent-crimson"
+              : mode === "paid"
+                ? "border-accent-brass/35 hover:border-accent-brass/55 focus:border-accent-crimson focus:ring-accent-crimson"
+                : "border-neutral-800 hover:border-neutral-700 focus:border-accent-crimson focus:ring-accent-crimson"
           )}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -225,7 +428,7 @@ export function EarlyAccessForm({
         disabled={status === "submitting"}
       >
         <span>
-          {status === "submitting" ? "Joining…" : submitLabel}
+          {status === "submitting" ? "Joining…" : resolvedSubmitLabel}
         </span>
         {status !== "submitting" && <span aria-hidden="true">→</span>}
       </Button>
@@ -240,23 +443,10 @@ export function EarlyAccessForm({
           <button
             type="button"
             onClick={handleReset}
-            className="ml-auto underline underline-offset-2 hover:text-white transition-colors"
+            className="ml-auto underline underline-offset-2 hover:text-white transition-colors cursor-pointer"
           >
             Try again
           </button>
-        </div>
-      )}
-
-      {status === "success" && (
-        <div
-          className="flex items-start gap-2 rounded-lg border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-2.5 text-xs text-accent-brass leading-relaxed"
-          role="status"
-          aria-live="polite"
-        >
-          <span aria-hidden="true" className="font-bold">
-            ✓
-          </span>
-          <span>{successMessage}</span>
         </div>
       )}
     </form>

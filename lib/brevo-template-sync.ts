@@ -1,9 +1,19 @@
 /**
  * Brevo Double Opt-In (DOI) transactional template synchronization helper.
  *
+ * Supports two independent locally managed templates:
+ *   1. `free-beta` (default):
+ *      - File: `emails/early-access-confirmation.html`
+ *      - Env : `BREVO_DOI_TEMPLATE_ID`
+ *   2. `paid-early-access`:
+ *      - File: `emails/paid-early-access-confirmation.html`
+ *      - Env : `BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID`
+ *      - Guardrail: NEVER falls back to `BREVO_DOI_TEMPLATE_ID` and refuses to
+ *        overwrite it if both env vars contain the same numeric ID.
+ *
  * Official endpoints used:
- *   - POST /v3/smtp/templates              (create when BREVO_DOI_TEMPLATE_ID is unset)
- *   - PUT  /v3/smtp/templates/{templateId} (update when BREVO_DOI_TEMPLATE_ID is set)
+ *   - POST /v3/smtp/templates              (create when target template ID is unset)
+ *   - PUT  /v3/smtp/templates/{templateId} (update when target template ID is set)
  *   - GET  /v3/smtp/templates/{templateId} (verify isActive === true and doiTemplate === true)
  *
  * Security:
@@ -20,12 +30,62 @@ export const DEFAULT_TEMPLATE_NAME =
   "InterviewKGB Early Access Confirmation (DOI)";
 export const DEFAULT_TEMPLATE_SUBJECT =
   "Confirm your InterviewKGB beta access";
+
+export const PAID_TEMPLATE_FILE = "emails/paid-early-access-confirmation.html";
+export const PAID_TEMPLATE_NAME =
+  "InterviewKGB Paid Early Access Confirmation (DOI)";
+export const PAID_TEMPLATE_SUBJECT =
+  "Confirm your InterviewKGB Paid Early Access interest";
+
 export const DEFAULT_TEMPLATE_TAG = "optin";
 export const REQUIRED_DOI_PLACEHOLDER = "{{ params.DOIurl }}";
 export const DISALLOWED_DOI_PLACEHOLDER = "{{ doubleoptin }}";
 export const DEFAULT_SYNC_TIMEOUT_MS = 10_000;
 
+export type BrevoTemplateTarget = "free-beta" | "paid-early-access";
+
+export interface BrevoTemplateDefinition {
+  target: BrevoTemplateTarget;
+  label: string;
+  filePath: string;
+  envVarName: "BREVO_DOI_TEMPLATE_ID" | "BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID";
+  otherEnvVarName:
+    | "BREVO_DOI_TEMPLATE_ID"
+    | "BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID";
+  templateName: string;
+  subject: string;
+  tag: string;
+}
+
+export const BREVO_TEMPLATE_DEFINITIONS: Record<
+  BrevoTemplateTarget,
+  BrevoTemplateDefinition
+> = {
+  "free-beta": {
+    target: "free-beta",
+    label: "Free Founding Beta",
+    filePath: DEFAULT_TEMPLATE_FILE,
+    envVarName: "BREVO_DOI_TEMPLATE_ID",
+    otherEnvVarName: "BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID",
+    templateName: DEFAULT_TEMPLATE_NAME,
+    subject: DEFAULT_TEMPLATE_SUBJECT,
+    tag: DEFAULT_TEMPLATE_TAG,
+  },
+  "paid-early-access": {
+    target: "paid-early-access",
+    label: "Paid Early Access",
+    filePath: PAID_TEMPLATE_FILE,
+    envVarName: "BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID",
+    otherEnvVarName: "BREVO_DOI_TEMPLATE_ID",
+    templateName: PAID_TEMPLATE_NAME,
+    subject: PAID_TEMPLATE_SUBJECT,
+    tag: DEFAULT_TEMPLATE_TAG,
+  },
+};
+
 export interface TemplateSyncConfig {
+  target: BrevoTemplateTarget;
+  envVarName: BrevoTemplateDefinition["envVarName"];
   apiKey: string;
   senderEmail: string;
   senderName: string;
@@ -43,6 +103,7 @@ export type TemplateHtmlValidationResult =
 export interface SyncBrevoTemplateOptions {
   env: Record<string, string | undefined>;
   htmlContent: string;
+  target?: BrevoTemplateTarget;
   templateName?: string;
   subject?: string;
   tag?: string;
@@ -53,6 +114,8 @@ export interface SyncBrevoTemplateOptions {
 export type SyncBrevoTemplateResult =
   | {
       ok: true;
+      target: BrevoTemplateTarget;
+      envVarName: BrevoTemplateDefinition["envVarName"];
       action: "created" | "updated";
       templateId: number;
       isActive: true;
@@ -60,11 +123,56 @@ export type SyncBrevoTemplateResult =
     }
   | {
       ok: false;
+      target: BrevoTemplateTarget;
       templateId?: number;
       status?: number;
       code?: string | null;
       error: string;
     };
+
+export type CliTargetParseResult =
+  | { ok: true; target: BrevoTemplateTarget }
+  | { ok: false; message: string };
+
+export function parseTemplateCliTarget(argv: string[]): CliTargetParseResult {
+  let selected: string | null = null;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--template") {
+      const next = argv[i + 1];
+      if (!next || next.startsWith("--")) {
+        return {
+          ok: false,
+          message:
+            "Missing value for --template. Expected 'free-beta' or 'paid-early-access'.",
+        };
+      }
+      selected = next.trim();
+      i += 1;
+    } else if (arg.startsWith("--template=")) {
+      selected = arg.slice("--template=".length).trim();
+    } else {
+      return {
+        ok: false,
+        message: `Unknown argument '${arg}'. Supported usage: --template free-beta | paid-early-access`,
+      };
+    }
+  }
+
+  if (selected === null || selected === "free-beta") {
+    return { ok: true, target: "free-beta" };
+  }
+
+  if (selected === "paid-early-access") {
+    return { ok: true, target: "paid-early-access" };
+  }
+
+  return {
+    ok: false,
+    message: `Unsupported template '${selected}'. Expected 'free-beta' or 'paid-early-access'.`,
+  };
+}
 
 export function validateTemplateHtml(
   htmlContent: string
@@ -95,8 +203,10 @@ export function validateTemplateHtml(
 }
 
 export function parseTemplateSyncConfig(
-  env: Record<string, string | undefined>
+  env: Record<string, string | undefined>,
+  target: BrevoTemplateTarget = "free-beta"
 ): TemplateSyncConfigResult {
+  const def = BREVO_TEMPLATE_DEFINITIONS[target];
   const invalidVars: string[] = [];
 
   const apiKey =
@@ -117,16 +227,16 @@ export function parseTemplateSyncConfig(
       : "";
   if (!senderName) invalidVars.push("BREVO_SENDER_NAME");
 
+  // Strictly read ONLY this target's own template ID env var — never fall back
+  // to the other template's ID.
   const rawTemplateId =
-    typeof env.BREVO_DOI_TEMPLATE_ID === "string"
-      ? env.BREVO_DOI_TEMPLATE_ID.trim()
-      : "";
+    typeof env[def.envVarName] === "string" ? env[def.envVarName]!.trim() : "";
 
   let templateId: number | null = null;
   if (rawTemplateId.length > 0) {
     const parsedId = parsePositiveInteger(rawTemplateId);
     if (parsedId === null) {
-      invalidVars.push("BREVO_DOI_TEMPLATE_ID");
+      invalidVars.push(def.envVarName);
     } else {
       templateId = parsedId;
     }
@@ -140,9 +250,21 @@ export function parseTemplateSyncConfig(
     };
   }
 
+  // Guardrail: refuse to overwrite the other template if both env vars share an ID.
+  const otherId = parsePositiveInteger(env[def.otherEnvVarName]);
+  if (templateId !== null && otherId !== null && templateId === otherId) {
+    return {
+      ok: false,
+      invalidVars: [def.envVarName],
+      message: `${def.envVarName} (${templateId}) must not equal ${def.otherEnvVarName} (${otherId}). Refusing to overwrite the other DOI template.`,
+    };
+  }
+
   return {
     ok: true,
     config: {
+      target,
+      envVarName: def.envVarName,
       apiKey,
       senderEmail,
       senderName,
@@ -211,33 +333,39 @@ async function fetchWithTimeout(
 export async function syncBrevoDoiTemplate({
   env,
   htmlContent,
-  templateName = DEFAULT_TEMPLATE_NAME,
-  subject = DEFAULT_TEMPLATE_SUBJECT,
-  tag = DEFAULT_TEMPLATE_TAG,
+  target = "free-beta",
+  templateName,
+  subject,
+  tag,
   fetchImpl = fetch,
   timeoutMs = DEFAULT_SYNC_TIMEOUT_MS,
 }: SyncBrevoTemplateOptions): Promise<SyncBrevoTemplateResult> {
+  const def = BREVO_TEMPLATE_DEFINITIONS[target];
+  const resolvedName = templateName ?? def.templateName;
+  const resolvedSubject = subject ?? def.subject;
+  const resolvedTag = tag ?? def.tag;
+
   const htmlCheck = validateTemplateHtml(htmlContent);
   if (!htmlCheck.ok) {
-    return { ok: false, error: htmlCheck.message };
+    return { ok: false, target, error: htmlCheck.message };
   }
 
-  const configResult = parseTemplateSyncConfig(env);
+  const configResult = parseTemplateSyncConfig(env, target);
   if (!configResult.ok) {
-    return { ok: false, error: configResult.message };
+    return { ok: false, target, error: configResult.message };
   }
 
   const { config } = configResult;
   const payload = {
-    templateName,
-    subject,
+    templateName: resolvedName,
+    subject: resolvedSubject,
     sender: {
       name: config.senderName,
       email: config.senderEmail,
     },
     htmlContent,
     isActive: true,
-    tag,
+    tag: resolvedTag,
   };
 
   let action: "created" | "updated";
@@ -263,6 +391,7 @@ export async function syncBrevoDoiTemplate({
     if (!createResult.ok) {
       return {
         ok: false,
+        target,
         error: createResult.isTimeout
           ? "Timed out while creating the Brevo template."
           : "Network error while creating the Brevo template.",
@@ -274,6 +403,7 @@ export async function syncBrevoDoiTemplate({
       const err = await readSafeBrevoError(createResponse, config.apiKey);
       return {
         ok: false,
+        target,
         status: createResponse.status,
         code: err.code,
         error: `Failed to create Brevo template (${err.summary}).`,
@@ -286,8 +416,10 @@ export async function syncBrevoDoiTemplate({
     } catch {
       return {
         ok: false,
+        target,
         status: createResponse.status,
-        error: "Brevo template creation succeeded (201) but returned invalid JSON.",
+        error:
+          "Brevo template creation succeeded (201) but returned invalid JSON.",
       };
     }
 
@@ -299,8 +431,10 @@ export async function syncBrevoDoiTemplate({
     ) {
       return {
         ok: false,
+        target,
         status: createResponse.status,
-        error: "Brevo template creation response did not include a valid numeric template ID.",
+        error:
+          "Brevo template creation response did not include a valid numeric template ID.",
       };
     }
 
@@ -328,6 +462,7 @@ export async function syncBrevoDoiTemplate({
     if (!updateResult.ok) {
       return {
         ok: false,
+        target,
         templateId: resolvedTemplateId,
         error: updateResult.isTimeout
           ? `Timed out while updating Brevo template ${resolvedTemplateId}.`
@@ -340,6 +475,7 @@ export async function syncBrevoDoiTemplate({
       const err = await readSafeBrevoError(updateResponse, config.apiKey);
       return {
         ok: false,
+        target,
         templateId: resolvedTemplateId,
         status: updateResponse.status,
         code: err.code,
@@ -366,6 +502,7 @@ export async function syncBrevoDoiTemplate({
   if (!verifyResult.ok) {
     return {
       ok: false,
+      target,
       templateId: resolvedTemplateId,
       error: verifyResult.isTimeout
         ? `Template ${resolvedTemplateId} was ${action}, but timed out while verifying DOI compatibility.`
@@ -378,6 +515,7 @@ export async function syncBrevoDoiTemplate({
     const err = await readSafeBrevoError(verifyResponse, config.apiKey);
     return {
       ok: false,
+      target,
       templateId: resolvedTemplateId,
       status: verifyResponse.status,
       code: err.code,
@@ -391,6 +529,7 @@ export async function syncBrevoDoiTemplate({
   } catch {
     return {
       ok: false,
+      target,
       templateId: resolvedTemplateId,
       error: `Template ${resolvedTemplateId} verification returned invalid JSON.`,
     };
@@ -399,6 +538,7 @@ export async function syncBrevoDoiTemplate({
   if (!isPlainRecord(verifiedBody)) {
     return {
       ok: false,
+      target,
       templateId: resolvedTemplateId,
       error: `Template ${resolvedTemplateId} verification returned an unexpected payload.`,
     };
@@ -416,15 +556,18 @@ export async function syncBrevoDoiTemplate({
 
     return {
       ok: false,
+      target,
       templateId: resolvedTemplateId,
       error:
         `Brevo template ${resolvedTemplateId} failed DOI verification (${problems.join(", ")}). ` +
-        `Ensure the template uses ${REQUIRED_DOI_PLACEHOLDER}, has tag "${tag}", is activated, and uses a verified Brevo sender.`,
+        `Ensure the template uses ${REQUIRED_DOI_PLACEHOLDER}, has tag "${resolvedTag}", is activated, and uses a verified Brevo sender.`,
     };
   }
 
   return {
     ok: true,
+    target,
+    envVarName: config.envVarName,
     action,
     templateId: resolvedTemplateId,
     isActive: true,

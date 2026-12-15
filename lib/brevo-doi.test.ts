@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   ALREADY_CONFIRMED_MESSAGE,
+  BETA_SOLD_OUT_MESSAGE,
   BREVO_CONTACTS_BASE_URL,
   BREVO_DOI_ENDPOINT,
   CONFIRMATION_SUCCESS_MESSAGE,
@@ -28,6 +29,24 @@ function makeNotFoundLookupResponse(): Response {
     JSON.stringify({ code: "document_not_found", message: "Contact does not exist" }),
     { status: 404, headers: { "Content-Type": "application/json" } }
   );
+}
+
+function makeListContactsResponse(activeCount: number, listId = 3): Response {
+  const contacts = Array.from({ length: activeCount }, (_, idx) => ({
+    id: idx + 1,
+    email: `member${idx + 1}@example.com`,
+    emailBlacklisted: false,
+    listIds: [listId],
+    listUnsubscribed: [],
+  }));
+  return new Response(
+    JSON.stringify({ count: contacts.length, contacts }),
+    { status: 200, headers: { "Content-Type": "application/json" } }
+  );
+}
+
+function isListContactsUrl(url: string): boolean {
+  return url.includes("/v3/contacts/lists/") && url.includes("/contacts");
 }
 
 describe("email & config validation helpers", () => {
@@ -162,12 +181,15 @@ describe("readBoundedJsonBody", () => {
 });
 
 describe("handleEarlyAccessSubmission", () => {
-  it("looks up contact and submits normalized email to Brevo DOI endpoint on new signup (201)", async () => {
+  it("looks up contact, checks live capacity, and submits normalized email to Brevo DOI endpoint (201)", async () => {
     const calls: Array<{ url: string; method?: string; init?: RequestInit }> = [];
 
     const mockFetch: typeof fetch = async (input, init) => {
       const url = String(input);
       calls.push({ url, method: init?.method, init });
+      if (isListContactsUrl(url)) {
+        return makeListContactsResponse(12);
+      }
       if (init?.method === "GET") {
         return makeNotFoundLookupResponse();
       }
@@ -188,23 +210,30 @@ describe("handleEarlyAccessSubmission", () => {
       ok: true,
       state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
+      email: "founder@interviewkgb.com",
     });
 
-    assert.equal(calls.length, 2);
+    assert.equal(calls.length, 3);
     assert.equal(
       calls[0]?.url,
       `${BREVO_CONTACTS_BASE_URL}/${encodeURIComponent("founder@interviewkgb.com")}?identifierType=email_id`
     );
     assert.equal(calls[0]?.method, "GET");
 
-    assert.equal(calls[1]?.url, BREVO_DOI_ENDPOINT);
-    assert.equal(calls[1]?.method, "POST");
-    assert.deepEqual(calls[1]?.init?.headers, {
+    assert.equal(
+      calls[1]?.url,
+      "https://api.brevo.com/v3/contacts/lists/3/contacts?limit=500&offset=0"
+    );
+    assert.equal(calls[1]?.method, "GET");
+
+    assert.equal(calls[2]?.url, BREVO_DOI_ENDPOINT);
+    assert.equal(calls[2]?.method, "POST");
+    assert.deepEqual(calls[2]?.init?.headers, {
       "Content-Type": "application/json",
       Accept: "application/json",
       "api-key": "xkeysib-test-secret-key",
     });
-    assert.deepEqual(JSON.parse(String(calls[1]?.init?.body)), {
+    assert.deepEqual(JSON.parse(String(calls[2]?.init?.body)), {
       email: "founder@interviewkgb.com",
       includeListIds: [3],
       redirectionUrl: "https://interviewkgb.com/confirmation-success",
@@ -212,8 +241,155 @@ describe("handleEarlyAccessSubmission", () => {
     });
   });
 
+  it("blocks new signups with 409 soldOut when all 50 confirmed beta spots are full", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = String(input);
+      if (isListContactsUrl(url)) {
+        return makeListContactsResponse(50);
+      }
+      if (init?.method === "GET") {
+        return makeNotFoundLookupResponse();
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "waitlist51@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 409);
+    assert.deepEqual(result.body, {
+      error: BETA_SOLD_OUT_MESSAGE,
+      soldOut: true,
+    });
+  });
+
+  it("blocks concurrent oversubscription bursts with 409 soldOut when Upstash pending reservations fill remaining capacity", async () => {
+    let doiCalled = false;
+    const envWithUpstash: Record<string, string | undefined> = {
+      ...VALID_ENV,
+      UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "upstash-test-token",
+    };
+
+    let redisCalls = 0;
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = String(input);
+      if (url.startsWith("https://example-redis.upstash.io")) {
+        redisCalls += 1;
+        // 1st call: sync pending count (1 pending); 2nd call: claim Lua returns sold_out
+        if (redisCalls === 1) {
+          return new Response(JSON.stringify({ result: 1 }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Response(JSON.stringify({ result: [0, "sold_out", 1] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (isListContactsUrl(url)) {
+        return makeListContactsResponse(49);
+      }
+      if (init?.method === "GET") {
+        return makeNotFoundLookupResponse();
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "race@example.com" },
+      env: envWithUpstash,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 409);
+    assert.deepEqual(result.body, {
+      error: BETA_SOLD_OUT_MESSAGE,
+      soldOut: true,
+    });
+  });
+
+  it("releases newly claimed pending reservation if Brevo DOI call fails", async () => {
+    const redisCommands: string[][] = [];
+    const envWithUpstash: Record<string, string | undefined> = {
+      ...VALID_ENV,
+      UPSTASH_REDIS_REST_URL: "https://example-redis.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "upstash-test-token",
+    };
+
+    let redisCall = 0;
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = String(input);
+      if (url.startsWith("https://example-redis.upstash.io")) {
+        redisCall += 1;
+        redisCommands.push(JSON.parse(String(init?.body)) as string[]);
+        if (redisCall === 1) {
+          return new Response(JSON.stringify({ result: 0 }), { status: 200 });
+        }
+        if (redisCall === 2) {
+          return new Response(JSON.stringify({ result: [1, "claimed", 1] }), {
+            status: 200,
+          });
+        }
+        return new Response(JSON.stringify({ result: 1 }), { status: 200 });
+      }
+      if (isListContactsUrl(url)) return makeListContactsResponse(10);
+      if (init?.method === "GET") return makeNotFoundLookupResponse();
+      return new Response(JSON.stringify({ code: "internal_error" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "rollback@example.com" },
+      env: envWithUpstash,
+      fetchImpl: mockFetch,
+      logError: () => undefined,
+    });
+
+    assert.equal(result.status, 502);
+    assert.equal(redisCommands[2]?.[0], "ZREM");
+  });
+
+  it("fails closed with 503 if Brevo capacity lookup fails instead of bypassing the 50-spot limit", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = String(input);
+      if (isListContactsUrl(url)) {
+        return new Response("Service error", { status: 500 });
+      }
+      if (init?.method === "GET") {
+        return makeNotFoundLookupResponse();
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "user@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+      logError: () => undefined,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 503);
+    assert.ok("error" in result.body);
+  });
+
   it("handles awaiting-confirmation resubmission (404 lookup + 204 DOI response)", async () => {
-    const mockFetch: typeof fetch = async (_input, init) => {
+    const mockFetch: typeof fetch = async (input, init) => {
+      if (isListContactsUrl(String(input))) return makeListContactsResponse(5);
       if (init?.method === "GET") return makeNotFoundLookupResponse();
       return new Response(null, { status: 204 });
     };
@@ -229,6 +405,7 @@ describe("handleEarlyAccessSubmission", () => {
       ok: true,
       state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
+      email: "pending@example.com",
     });
   });
 
@@ -262,6 +439,7 @@ describe("handleEarlyAccessSubmission", () => {
       ok: true,
       state: "already_confirmed",
       message: ALREADY_CONFIRMED_MESSAGE,
+      email: "confirmed@example.com",
     });
     assert.equal(
       result.body.message.toLowerCase().includes("check your inbox"),
@@ -329,7 +507,9 @@ describe("handleEarlyAccessSubmission", () => {
 
   it("triggers DOI for an existing Brevo contact not yet on the Wishlist list", async () => {
     let doiCalled = false;
-    const mockFetch: typeof fetch = async (_input, init) => {
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = String(input);
+      if (isListContactsUrl(url)) return makeListContactsResponse(10);
       if (init?.method === "GET") {
         return new Response(
           JSON.stringify({
@@ -357,13 +537,15 @@ describe("handleEarlyAccessSubmission", () => {
       ok: true,
       state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
+      email: "otherlist@example.com",
     });
   });
 
   it("rejects undocumented 2xx statuses (e.g. 200, 202) from Brevo DOI endpoint safely", async () => {
     for (const unexpectedStatus of [200, 202]) {
       const logged: Array<{ message: string; meta?: Record<string, unknown> }> = [];
-      const mockFetch: typeof fetch = async (_input, init) => {
+      const mockFetch: typeof fetch = async (input, init) => {
+        if (isListContactsUrl(String(input))) return makeListContactsResponse(2);
         if (init?.method === "GET") return makeNotFoundLookupResponse();
         return new Response(JSON.stringify({ unexpected: true }), {
           status: unexpectedStatus,
@@ -479,7 +661,8 @@ describe("handleEarlyAccessSubmission", () => {
   });
 
   it("handles duplicate_parameter from DOI endpoint with 409 without claiming confirmation was sent", async () => {
-    const mockFetch: typeof fetch = async (_input, init) => {
+    const mockFetch: typeof fetch = async (input, init) => {
+      if (isListContactsUrl(String(input))) return makeListContactsResponse(1);
       if (init?.method === "GET") return makeNotFoundLookupResponse();
       return new Response(
         JSON.stringify({
@@ -516,7 +699,8 @@ describe("handleEarlyAccessSubmission", () => {
 
     for (const testCase of cases) {
       const logged: Array<{ message: string; meta?: Record<string, unknown> }> = [];
-      const mockFetch: typeof fetch = async (_input, init) => {
+      const mockFetch: typeof fetch = async (input, init) => {
+        if (isListContactsUrl(String(input))) return makeListContactsResponse(1);
         if (init?.method === "GET") return makeNotFoundLookupResponse();
         return new Response(
           JSON.stringify({
