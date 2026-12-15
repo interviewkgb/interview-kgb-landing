@@ -5,17 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { GridBackground } from "@/components/visual/grid-background";
 import { ZephyrInvestigationDemo } from "@/components/dossier/zephyr-investigation-demo";
-import { VideoModal } from "@/components/ui/video-modal";
+import { WalkthroughVideoModal } from "@/components/ui/walkthrough-video-modal";
 
 export function HeroSection() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const walkthroughButtonRef = useRef<HTMLButtonElement>(null);
 
   const closeModal = useCallback(() => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
     setIsVideoOpen(false);
   }, []);
 
@@ -104,6 +100,7 @@ export function HeroSection() {
               <span aria-hidden="true">→</span>
             </Link>
             <button
+              ref={walkthroughButtonRef}
               type="button"
               onClick={() => setIsVideoOpen(true)}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white cursor-pointer"
@@ -154,25 +151,12 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Accessible Video Modal */}
-      <VideoModal
+      {/* Accessible Walkthrough Video Modal (shared Vimeo player) */}
+      <WalkthroughVideoModal
         isOpen={isVideoOpen}
         onClose={closeModal}
-        ariaLabel="Interview KGB Product Walkthrough Video"
-        closeLabel="Close video"
-      >
-        <video
-          ref={videoRef}
-          className="h-full w-full object-cover"
-          controls
-          autoPlay
-          playsInline
-          preload="metadata"
-        >
-          <source src="/FIRST%20EXPORT.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </VideoModal>
+        triggerRef={walkthroughButtonRef}
+      />
     </section>
   );
 }

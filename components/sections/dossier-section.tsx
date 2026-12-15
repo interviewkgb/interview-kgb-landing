@@ -75,7 +75,7 @@ export function DossierSection() {
 
           {/* Right column: Product Walkthrough Showcase */}
           <div className="lg:col-span-6">
-            <PromoVideoPlaceholder src="/FIRST%20EXPORT.mp4" />
+            <PromoVideoPlaceholder />
           </div>
         </div>
 
