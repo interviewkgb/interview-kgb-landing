@@ -1,13 +1,19 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  ALREADY_CONFIRMED_MESSAGE,
+  BREVO_CONTACTS_BASE_URL,
   BREVO_DOI_ENDPOINT,
   CONFIRMATION_SUCCESS_MESSAGE,
+  DUPLICATE_CONTACT_MESSAGE,
+  MAX_REQUEST_BODY_BYTES,
+  UNSUBSCRIBED_CONTACT_MESSAGE,
   handleEarlyAccessSubmission,
   isValidEmail,
   normalizeEmail,
   parseBrevoConfig,
   parsePositiveInteger,
+  readBoundedJsonBody,
 } from "./brevo-doi.ts";
 
 const VALID_ENV: Record<string, string | undefined> = {
@@ -17,9 +23,19 @@ const VALID_ENV: Record<string, string | undefined> = {
   BREVO_SUCCESS_URL: "https://interviewkgb.com/confirmation-success",
 };
 
+function makeNotFoundLookupResponse(): Response {
+  return new Response(
+    JSON.stringify({ code: "document_not_found", message: "Contact does not exist" }),
+    { status: 404, headers: { "Content-Type": "application/json" } }
+  );
+}
+
 describe("email & config validation helpers", () => {
   it("normalizes email by trimming whitespace and lowercasing", () => {
-    assert.equal(normalizeEmail("  Jane.Doe+Beta@Example.COM \n"), "jane.doe+beta@example.com");
+    assert.equal(
+      normalizeEmail("  Jane.Doe+Beta@Example.COM \n"),
+      "jane.doe+beta@example.com"
+    );
   });
 
   it("validates well-formed and malformed email addresses", () => {
@@ -66,14 +82,95 @@ describe("email & config validation helpers", () => {
   });
 });
 
+describe("readBoundedJsonBody", () => {
+  it("accepts valid JSON payloads within the byte ceiling", async () => {
+    const request = new Request("http://localhost/api/early-access", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "user@example.com", website: "" }),
+    });
+
+    const parsed = await readBoundedJsonBody(request, MAX_REQUEST_BODY_BYTES);
+    assert.equal(parsed.ok, true);
+    if (parsed.ok) {
+      assert.deepEqual(parsed.body, { email: "user@example.com", website: "" });
+    }
+  });
+
+  it("rejects oversized Content-Length before reading or parsing", async () => {
+    const request = new Request("http://localhost/api/early-access", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Content-Length": String(MAX_REQUEST_BODY_BYTES + 1),
+      },
+      body: JSON.stringify({ email: "user@example.com" }),
+    });
+
+    const parsed = await readBoundedJsonBody(request, MAX_REQUEST_BODY_BYTES);
+    assert.equal(parsed.ok, false);
+    if (!parsed.ok) {
+      assert.equal(parsed.status, 413);
+    }
+  });
+
+  it("rejects oversized streamed payloads even without Content-Length", async () => {
+    const oversizedPayload = JSON.stringify({
+      email: "user@example.com",
+      padding: "x".repeat(MAX_REQUEST_BODY_BYTES + 256),
+    });
+
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        const bytes = new TextEncoder().encode(oversizedPayload);
+        controller.enqueue(bytes.slice(0, 1024));
+        controller.enqueue(bytes.slice(1024));
+        controller.close();
+      },
+    });
+
+    const request = new Request("http://localhost/api/early-access", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: stream,
+      duplex: "half",
+    } as RequestInit);
+
+    const parsed = await readBoundedJsonBody(request, MAX_REQUEST_BODY_BYTES);
+    assert.equal(parsed.ok, false);
+    if (!parsed.ok) {
+      assert.equal(parsed.status, 413);
+    }
+  });
+
+  it("rejects empty and malformed JSON payloads with 400", async () => {
+    for (const raw of ["", "   ", "{bad json", "{\"email\":"]) {
+      const request = new Request("http://localhost/api/early-access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: raw,
+      });
+
+      const parsed = await readBoundedJsonBody(request, MAX_REQUEST_BODY_BYTES);
+      assert.equal(parsed.ok, false);
+      if (!parsed.ok) {
+        assert.equal(parsed.status, 400);
+        assert.equal(parsed.error, "Invalid request body.");
+      }
+    }
+  });
+});
+
 describe("handleEarlyAccessSubmission", () => {
-  it("submits normalized email to Brevo DOI endpoint on valid request (201)", async () => {
-    let capturedUrl: string | undefined;
-    let capturedInit: RequestInit | undefined;
+  it("looks up contact and submits normalized email to Brevo DOI endpoint on new signup (201)", async () => {
+    const calls: Array<{ url: string; method?: string; init?: RequestInit }> = [];
 
     const mockFetch: typeof fetch = async (input, init) => {
-      capturedUrl = String(input);
-      capturedInit = init;
+      const url = String(input);
+      calls.push({ url, method: init?.method, init });
+      if (init?.method === "GET") {
+        return makeNotFoundLookupResponse();
+      }
       return new Response(JSON.stringify({}), {
         status: 201,
         headers: { "Content-Type": "application/json" },
@@ -89,17 +186,25 @@ describe("handleEarlyAccessSubmission", () => {
     assert.equal(result.status, 201);
     assert.deepEqual(result.body, {
       ok: true,
+      state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
     });
 
-    assert.equal(capturedUrl, BREVO_DOI_ENDPOINT);
-    assert.equal(capturedInit?.method, "POST");
-    assert.deepEqual(capturedInit?.headers, {
+    assert.equal(calls.length, 2);
+    assert.equal(
+      calls[0]?.url,
+      `${BREVO_CONTACTS_BASE_URL}/${encodeURIComponent("founder@interviewkgb.com")}?identifierType=email_id`
+    );
+    assert.equal(calls[0]?.method, "GET");
+
+    assert.equal(calls[1]?.url, BREVO_DOI_ENDPOINT);
+    assert.equal(calls[1]?.method, "POST");
+    assert.deepEqual(calls[1]?.init?.headers, {
       "Content-Type": "application/json",
       Accept: "application/json",
       "api-key": "xkeysib-test-secret-key",
     });
-    assert.deepEqual(JSON.parse(String(capturedInit?.body)), {
+    assert.deepEqual(JSON.parse(String(calls[1]?.init?.body)), {
       email: "founder@interviewkgb.com",
       includeListIds: [3],
       redirectionUrl: "https://interviewkgb.com/confirmation-success",
@@ -107,12 +212,14 @@ describe("handleEarlyAccessSubmission", () => {
     });
   });
 
-  it("handles Brevo 204 No Content as a successful DOI initiation", async () => {
-    const mockFetch: typeof fetch = async () =>
-      new Response(null, { status: 204 });
+  it("handles awaiting-confirmation resubmission (404 lookup + 204 DOI response)", async () => {
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") return makeNotFoundLookupResponse();
+      return new Response(null, { status: 204 });
+    };
 
     const result = await handleEarlyAccessSubmission({
-      body: { email: "candidate@example.com" },
+      body: { email: "pending@example.com" },
       env: VALID_ENV,
       fetchImpl: mockFetch,
     });
@@ -120,8 +227,162 @@ describe("handleEarlyAccessSubmission", () => {
     assert.equal(result.status, 201);
     assert.deepEqual(result.body, {
       ok: true,
+      state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
     });
+  });
+
+  it("detects already-confirmed Wishlist contacts and does not claim a confirmation email was sent", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") {
+        return new Response(
+          JSON.stringify({
+            email: "confirmed@example.com",
+            emailBlacklisted: false,
+            listIds: [3, 9],
+            listUnsubscribed: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "confirmed@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.body, {
+      ok: true,
+      state: "already_confirmed",
+      message: ALREADY_CONFIRMED_MESSAGE,
+    });
+    assert.equal(
+      result.body.message.toLowerCase().includes("check your inbox"),
+      false
+    );
+  });
+
+  it("detects globally blocklisted contacts and does not call DOI or claim an email was sent", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") {
+        return new Response(
+          JSON.stringify({
+            email: "unsub@example.com",
+            emailBlacklisted: true,
+            listIds: [],
+            listUnsubscribed: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "unsub@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 409);
+    assert.deepEqual(result.body, { error: UNSUBSCRIBED_CONTACT_MESSAGE });
+  });
+
+  it("detects contacts unsubscribed from the Wishlist list and blocks automated re-subscribe", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") {
+        return new Response(
+          JSON.stringify({
+            email: "list-unsub@example.com",
+            emailBlacklisted: false,
+            listIds: [12],
+            listUnsubscribed: [3],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      doiCalled = true;
+      return new Response(null, { status: 201 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "list-unsub@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, false);
+    assert.equal(result.status, 409);
+    assert.deepEqual(result.body, { error: UNSUBSCRIBED_CONTACT_MESSAGE });
+  });
+
+  it("triggers DOI for an existing Brevo contact not yet on the Wishlist list", async () => {
+    let doiCalled = false;
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") {
+        return new Response(
+          JSON.stringify({
+            email: "otherlist@example.com",
+            emailBlacklisted: false,
+            listIds: [99],
+            listUnsubscribed: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      doiCalled = true;
+      return new Response(null, { status: 204 });
+    };
+
+    const result = await handleEarlyAccessSubmission({
+      body: { email: "otherlist@example.com" },
+      env: VALID_ENV,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(doiCalled, true);
+    assert.equal(result.status, 201);
+    assert.deepEqual(result.body, {
+      ok: true,
+      state: "confirmation_sent",
+      message: CONFIRMATION_SUCCESS_MESSAGE,
+    });
+  });
+
+  it("rejects undocumented 2xx statuses (e.g. 200, 202) from Brevo DOI endpoint safely", async () => {
+    for (const unexpectedStatus of [200, 202]) {
+      const logged: Array<{ message: string; meta?: Record<string, unknown> }> = [];
+      const mockFetch: typeof fetch = async (_input, init) => {
+        if (init?.method === "GET") return makeNotFoundLookupResponse();
+        return new Response(JSON.stringify({ unexpected: true }), {
+          status: unexpectedStatus,
+          headers: { "Content-Type": "application/json" },
+        });
+      };
+
+      const result = await handleEarlyAccessSubmission({
+        body: { email: "strict@example.com" },
+        env: VALID_ENV,
+        fetchImpl: mockFetch,
+        logError: (message, meta) => logged.push({ message, meta }),
+      });
+
+      assert.equal(result.status, 502);
+      assert.ok("error" in result.body);
+      assert.equal(logged[0]?.meta?.status, unexpectedStatus);
+      assert.equal(JSON.stringify(logged).includes("strict@example.com"), false);
+    }
   });
 
   it("rejects invalid email addresses without calling Brevo", async () => {
@@ -182,6 +443,7 @@ describe("handleEarlyAccessSubmission", () => {
     assert.equal(result.status, 200);
     assert.deepEqual(result.body, {
       ok: true,
+      state: "confirmation_sent",
       message: CONFIRMATION_SUCCESS_MESSAGE,
     });
     assert.equal(called, false);
@@ -216,9 +478,10 @@ describe("handleEarlyAccessSubmission", () => {
     assert.equal(JSON.stringify(logged).includes("user@example.com"), false);
   });
 
-  it("handles repeated/existing contacts (duplicate_parameter) with 409 without raw Brevo details", async () => {
-    const mockFetch: typeof fetch = async () =>
-      new Response(
+  it("handles duplicate_parameter from DOI endpoint with 409 without claiming confirmation was sent", async () => {
+    const mockFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "GET") return makeNotFoundLookupResponse();
+      return new Response(
         JSON.stringify({
           code: "duplicate_parameter",
           message:
@@ -226,6 +489,7 @@ describe("handleEarlyAccessSubmission", () => {
         }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
+    };
 
     const result = await handleEarlyAccessSubmission({
       body: { email: "existing@example.com" },
@@ -234,13 +498,17 @@ describe("handleEarlyAccessSubmission", () => {
     });
 
     assert.equal(result.status, 409);
-    assert.ok("error" in result.body);
+    assert.deepEqual(result.body, { error: DUPLICATE_CONTACT_MESSAGE });
     assert.equal(result.body.error.includes("duplicate_parameter"), false);
-    assert.equal(result.body.error.includes("already associated"), false);
+    assert.equal(result.body.error.toLowerCase().includes("check your inbox"), false);
   });
 
   it("handles Brevo API errors (401, 429, 500) safely and never logs PII or API keys", async () => {
-    const cases: Array<{ brevoStatus: number; brevoCode: string; expectedStatus: number }> = [
+    const cases: Array<{
+      brevoStatus: number;
+      brevoCode: string;
+      expectedStatus: number;
+    }> = [
       { brevoStatus: 401, brevoCode: "unauthorized", expectedStatus: 503 },
       { brevoStatus: 429, brevoCode: "too_many_requests", expectedStatus: 429 },
       { brevoStatus: 500, brevoCode: "internal_error", expectedStatus: 502 },
@@ -248,14 +516,19 @@ describe("handleEarlyAccessSubmission", () => {
 
     for (const testCase of cases) {
       const logged: Array<{ message: string; meta?: Record<string, unknown> }> = [];
-      const mockFetch: typeof fetch = async () =>
-        new Response(
+      const mockFetch: typeof fetch = async (_input, init) => {
+        if (init?.method === "GET") return makeNotFoundLookupResponse();
+        return new Response(
           JSON.stringify({
             code: testCase.brevoCode,
             message: "Internal secret upstream detail xkeysib-test-secret-key",
           }),
-          { status: testCase.brevoStatus, headers: { "Content-Type": "application/json" } }
+          {
+            status: testCase.brevoStatus,
+            headers: { "Content-Type": "application/json" },
+          }
         );
+      };
 
       const result = await handleEarlyAccessSubmission({
         body: { email: "private-user@example.com" },
@@ -268,7 +541,10 @@ describe("handleEarlyAccessSubmission", () => {
       assert.ok("error" in result.body);
       assert.equal(result.body.error.includes("xkeysib"), false);
       assert.equal(result.body.error.includes("Internal secret"), false);
-      assert.equal(JSON.stringify(logged).includes("private-user@example.com"), false);
+      assert.equal(
+        JSON.stringify(logged).includes("private-user@example.com"),
+        false
+      );
       assert.equal(JSON.stringify(logged).includes("xkeysib"), false);
     }
   });

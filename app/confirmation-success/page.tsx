@@ -7,9 +7,9 @@ import { DossierCornerReticles } from "@/components/visual/dossier-frame";
 import { GridBackground } from "@/components/visual/grid-background";
 
 export const metadata: Metadata = {
-  title: "Email Confirmed",
+  title: "Subscription Confirmation",
   description:
-    "Your email address has been confirmed for the Interview KGB Founding Beta Wishlist.",
+    "Confirmation landing page for the Interview KGB Founding Beta Wishlist.",
   robots: {
     index: false,
     follow: false,
@@ -36,18 +36,27 @@ export default function ConfirmationSuccessPage() {
             <div className="relative">
               <div className="inline-flex items-center gap-2 rounded-full border border-accent-brass/30 bg-accent-brass/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brass">
                 <span aria-hidden="true">✓</span>
-                <span>Verification Complete</span>
+                <span>Founding Beta Wishlist</span>
               </div>
 
               <h1 className="heading-section mt-6 font-bold text-white">
-                Your email address is{" "}
-                <span className="text-accent-crimson-light">confirmed.</span>
+                Thanks for{" "}
+                <span className="text-accent-crimson-light">
+                  confirming your email.
+                </span>
               </h1>
 
               <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
-                You have been added to the Interview KGB Founding Beta Wishlist.
-                You can expect further updates from us as beta spots open and
-                new intelligence briefings go live.
+                If you arrived here from the confirmation link in your inbox,
+                your email subscription to the Interview KGB Founding Beta
+                Wishlist is now active and you can expect further updates from
+                us as beta spots open.
+              </p>
+
+              <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
+                Haven&apos;t requested a confirmation email yet? Head back to
+                the landing page to submit your email address and receive your
+                confirmation link.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">

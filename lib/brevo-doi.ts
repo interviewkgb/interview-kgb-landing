@@ -1,32 +1,39 @@
 /**
  * Brevo Double Opt-In (DOI) integration for InterviewKGB early-access signups.
  *
- * Official endpoint:
- *   POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation
+ * Official endpoints used:
+ *   1. GET  https://api.brevo.com/v3/contacts/{identifier}?identifierType=email_id
+ *      Checks existing contact state (already confirmed on Wishlist vs
+ *      previously unsubscribed/blocklisted vs new/awaiting confirmation).
+ *   2. POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation
+ *      Initiates Brevo's DOI confirmation email flow. Documented success
+ *      statuses: 201 Created and 204 No Content.
  *
  * Authentication:
  *   `api-key` header (server-side secret, never exposed to client bundles).
- *
- * Note on rate limiting:
- *   This repository does not currently include a durable backing store (such as
- *   Upstash Redis or Vercel Firewall rate-limit rules). Do not add an
- *   in-memory-only Map/LRU limiter here and treat it as production-ready on
- *   serverless deployments; configure durable rate limiting at the edge
- *   (e.g. Vercel Firewall WAF rate limiting) or with a shared Redis store.
  */
 
-export const BREVO_DOI_ENDPOINT =
-  "https://api.brevo.com/v3/contacts/doubleOptinConfirmation";
+export const BREVO_CONTACTS_BASE_URL = "https://api.brevo.com/v3/contacts";
+export const BREVO_DOI_ENDPOINT = `${BREVO_CONTACTS_BASE_URL}/doubleOptinConfirmation`;
 
 export const DEFAULT_BREVO_TIMEOUT_MS = 8_000;
+export const MAX_REQUEST_BODY_BYTES = 2_048;
 
 export const CONFIRMATION_SUCCESS_MESSAGE =
   "Check your inbox for a confirmation email. You must confirm your email address before joining the InterviewKGB Founding Beta Wishlist.";
 
+export const ALREADY_CONFIRMED_MESSAGE =
+  "This email address is already confirmed on the InterviewKGB Founding Beta Wishlist. No new confirmation email was sent.";
+
+export const UNSUBSCRIBED_CONTACT_MESSAGE =
+  "This email address was previously unsubscribed and cannot receive an automated confirmation email. Please contact us if you would like to rejoin.";
+
+export const DUPLICATE_CONTACT_MESSAGE =
+  "This email address is already registered. No new confirmation email was sent.";
+
 const INVALID_EMAIL_MESSAGE = "Please enter a valid email address.";
 const INVALID_BODY_MESSAGE = "Invalid request body.";
-const DUPLICATE_CONTACT_MESSAGE =
-  "This email address is already registered or awaiting confirmation. Please check your inbox.";
+const PAYLOAD_TOO_LARGE_MESSAGE = "Request payload is too large.";
 const RATE_LIMITED_MESSAGE =
   "Too many requests. Please wait a moment and try again.";
 const SERVICE_UNAVAILABLE_MESSAGE =
@@ -45,9 +52,20 @@ export type BrevoConfigResult =
   | { ok: true; config: BrevoDoiConfig }
   | { ok: false; invalidVars: string[] };
 
+export type EarlyAccessSuccessState =
+  | "confirmation_sent"
+  | "already_confirmed";
+
 export type EarlyAccessResponse =
-  | { status: number; body: { ok: true; message: string } }
+  | {
+      status: number;
+      body: { ok: true; state: EarlyAccessSuccessState; message: string };
+    }
   | { status: number; body: { error: string } };
+
+export type BoundedJsonResult =
+  | { ok: true; body: unknown }
+  | { ok: false; status: 400 | 413; error: string };
 
 export interface EarlyAccessSubmissionOptions {
   body: unknown;
@@ -55,6 +73,12 @@ export interface EarlyAccessSubmissionOptions {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   logError?: (message: string, meta?: Record<string, unknown>) => void;
+}
+
+interface BrevoContactState {
+  emailBlacklisted: boolean;
+  listIds: number[];
+  listUnsubscribed: number[];
 }
 
 export function normalizeEmail(value: string): string {
@@ -103,7 +127,8 @@ export function parseBrevoConfig(
 ): BrevoConfigResult {
   const invalidVars: string[] = [];
 
-  const apiKey = typeof env.BREVO_API_KEY === "string" ? env.BREVO_API_KEY.trim() : "";
+  const apiKey =
+    typeof env.BREVO_API_KEY === "string" ? env.BREVO_API_KEY.trim() : "";
   if (!apiKey) invalidVars.push("BREVO_API_KEY");
 
   const wishlistListId = parsePositiveInteger(env.BREVO_WISHLIST_LIST_ID);
@@ -139,6 +164,78 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/**
+ * Reads and parses a JSON request body while enforcing a strict byte ceiling
+ * before calling `JSON.parse`. Protects against both declared oversized
+ * `Content-Length` headers and chunked/undeclared oversized payloads.
+ */
+export async function readBoundedJsonBody(
+  request: Request,
+  maxBytes: number = MAX_REQUEST_BODY_BYTES
+): Promise<BoundedJsonResult> {
+  const declaredLengthHeader = request.headers.get("content-length");
+  if (declaredLengthHeader !== null) {
+    const declaredLength = Number(declaredLengthHeader.trim());
+    if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+      return { ok: false, status: 413, error: PAYLOAD_TOO_LARGE_MESSAGE };
+    }
+  }
+
+  let rawBytes: Uint8Array;
+  if (request.body) {
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => undefined);
+          return { ok: false, status: 413, error: PAYLOAD_TOO_LARGE_MESSAGE };
+        }
+        chunks.push(value);
+      }
+    } catch {
+      return { ok: false, status: 400, error: INVALID_BODY_MESSAGE };
+    } finally {
+      reader.releaseLock();
+    }
+
+    rawBytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      rawBytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+  } else {
+    try {
+      const buffer = await request.arrayBuffer();
+      if (buffer.byteLength > maxBytes) {
+        return { ok: false, status: 413, error: PAYLOAD_TOO_LARGE_MESSAGE };
+      }
+      rawBytes = new Uint8Array(buffer);
+    } catch {
+      return { ok: false, status: 400, error: INVALID_BODY_MESSAGE };
+    }
+  }
+
+  const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
+  if (!rawText.trim()) {
+    return { ok: false, status: 400, error: INVALID_BODY_MESSAGE };
+  }
+
+  try {
+    return { ok: true, body: JSON.parse(rawText) as unknown };
+  } catch {
+    return { ok: false, status: 400, error: INVALID_BODY_MESSAGE };
+  }
+}
+
 async function readBrevoErrorCode(response: Response): Promise<string | null> {
   try {
     const data = (await response.json()) as unknown;
@@ -149,6 +246,81 @@ async function readBrevoErrorCode(response: Response): Promise<string | null> {
     // Non-JSON or empty response body
   }
   return null;
+}
+
+function parseBrevoContactRecord(data: unknown): BrevoContactState | null {
+  if (!isPlainRecord(data)) return null;
+
+  const emailBlacklisted = data.emailBlacklisted === true;
+  const listIds = Array.isArray(data.listIds)
+    ? data.listIds.filter(
+        (id): id is number => typeof id === "number" && Number.isInteger(id)
+      )
+    : [];
+  const listUnsubscribed = Array.isArray(data.listUnsubscribed)
+    ? data.listUnsubscribed.filter(
+        (id): id is number => typeof id === "number" && Number.isInteger(id)
+      )
+    : [];
+
+  return { emailBlacklisted, listIds, listUnsubscribed };
+}
+
+async function fetchWithTimeout(
+  fetchImpl: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<{ ok: true; response: Response } | { ok: false; isTimeout: boolean }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetchImpl(url, {
+      ...init,
+      signal: controller.signal,
+    });
+    return { ok: true, response };
+  } catch (error) {
+    const isTimeout =
+      error instanceof Error &&
+      (error.name === "AbortError" || error.name === "TimeoutError");
+    return { ok: false, isTimeout };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function mapCommonBrevoFailure(
+  status: number,
+  brevoCode: string | null,
+  operation: "contact_lookup" | "doi_create",
+  logError: (message: string, meta?: Record<string, unknown>) => void
+): EarlyAccessResponse {
+  if (status === 401 || status === 403) {
+    logError("[early-access] Brevo authentication or permission error", {
+      operation,
+      status,
+      code: brevoCode,
+    });
+    return { status: 503, body: { error: SERVICE_UNAVAILABLE_MESSAGE } };
+  }
+
+  if (status === 429) {
+    logError("[early-access] Brevo rate limit reached", {
+      operation,
+      status,
+      code: brevoCode,
+    });
+    return { status: 429, body: { error: RATE_LIMITED_MESSAGE } };
+  }
+
+  logError("[early-access] Brevo request returned an unexpected error", {
+    operation,
+    status,
+    code: brevoCode,
+  });
+  return { status: 502, body: { error: UPSTREAM_ERROR_MESSAGE } };
 }
 
 export async function handleEarlyAccessSubmission({
@@ -166,7 +338,11 @@ export async function handleEarlyAccessSubmission({
   if (typeof body.website === "string" && body.website.trim().length > 0) {
     return {
       status: 200,
-      body: { ok: true, message: CONFIRMATION_SUCCESS_MESSAGE },
+      body: {
+        ok: true,
+        state: "confirmation_sent",
+        message: CONFIRMATION_SUCCESS_MESSAGE,
+      },
     };
   }
 
@@ -188,12 +364,94 @@ export async function handleEarlyAccessSubmission({
   }
 
   const { config } = configResult;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  let response: Response;
-  try {
-    response = await fetchImpl(BREVO_DOI_ENDPOINT, {
+  // Step 1: Check existing contact state so already-confirmed or unsubscribed
+  // contacts are handled honestly without misleading "check your inbox" copy.
+  // Contacts who are brand-new OR awaiting DOI confirmation are not yet in
+  // Brevo Contacts and return 404 (document_not_found).
+  const lookupUrl = `${BREVO_CONTACTS_BASE_URL}/${encodeURIComponent(normalizedEmail)}?identifierType=email_id`;
+  const lookupResult = await fetchWithTimeout(
+    fetchImpl,
+    lookupUrl,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "api-key": config.apiKey,
+      },
+    },
+    timeoutMs
+  );
+
+  if (!lookupResult.ok) {
+    logError("[early-access] Brevo contact lookup failed", {
+      operation: "contact_lookup",
+      reason: lookupResult.isTimeout ? "timeout" : "network_error",
+    });
+    return {
+      status: lookupResult.isTimeout ? 504 : 502,
+      body: { error: UPSTREAM_ERROR_MESSAGE },
+    };
+  }
+
+  const lookupResponse = lookupResult.response;
+  if (lookupResponse.status === 200) {
+    let contactJson: unknown;
+    try {
+      contactJson = await lookupResponse.json();
+    } catch {
+      logError("[early-access] Brevo contact lookup returned invalid JSON", {
+        operation: "contact_lookup",
+        status: lookupResponse.status,
+      });
+      return { status: 502, body: { error: UPSTREAM_ERROR_MESSAGE } };
+    }
+
+    const contact = parseBrevoContactRecord(contactJson);
+    if (!contact) {
+      logError("[early-access] Brevo contact lookup returned unexpected shape", {
+        operation: "contact_lookup",
+        status: lookupResponse.status,
+      });
+      return { status: 502, body: { error: UPSTREAM_ERROR_MESSAGE } };
+    }
+
+    const isUnsubscribed =
+      contact.emailBlacklisted ||
+      contact.listUnsubscribed.includes(config.wishlistListId);
+
+    if (isUnsubscribed) {
+      return { status: 409, body: { error: UNSUBSCRIBED_CONTACT_MESSAGE } };
+    }
+
+    if (contact.listIds.includes(config.wishlistListId)) {
+      return {
+        status: 200,
+        body: {
+          ok: true,
+          state: "already_confirmed",
+          message: ALREADY_CONFIRMED_MESSAGE,
+        },
+      };
+    }
+  } else if (lookupResponse.status !== 404) {
+    const brevoCode = await readBrevoErrorCode(lookupResponse);
+    return mapCommonBrevoFailure(
+      lookupResponse.status,
+      brevoCode,
+      "contact_lookup",
+      logError
+    );
+  }
+
+  // Step 2: Initiate Brevo Double Opt-In confirmation email.
+  // Documented success statuses for POST /v3/contacts/doubleOptinConfirmation:
+  //   - 201 Created (new DOI contact initialized)
+  //   - 204 No Content (existing/pending DOI contact updated)
+  const doiResult = await fetchWithTimeout(
+    fetchImpl,
+    BREVO_DOI_ENDPOINT,
+    {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -206,55 +464,44 @@ export async function handleEarlyAccessSubmission({
         redirectionUrl: config.successUrl,
         templateId: config.doiTemplateId,
       }),
-      signal: controller.signal,
-    });
-  } catch (error) {
-    const isTimeout =
-      error instanceof Error &&
-      (error.name === "AbortError" || error.name === "TimeoutError");
+    },
+    timeoutMs
+  );
+
+  if (!doiResult.ok) {
     logError("[early-access] Brevo DOI request failed", {
-      reason: isTimeout ? "timeout" : "network_error",
+      operation: "doi_create",
+      reason: doiResult.isTimeout ? "timeout" : "network_error",
     });
     return {
-      status: isTimeout ? 504 : 502,
+      status: doiResult.isTimeout ? 504 : 502,
       body: { error: UPSTREAM_ERROR_MESSAGE },
     };
-  } finally {
-    clearTimeout(timer);
   }
 
-  if (response.status === 201 || response.status === 204 || response.ok) {
+  const doiResponse = doiResult.response;
+
+  if (doiResponse.status === 201 || doiResponse.status === 204) {
     return {
       status: 201,
-      body: { ok: true, message: CONFIRMATION_SUCCESS_MESSAGE },
+      body: {
+        ok: true,
+        state: "confirmation_sent",
+        message: CONFIRMATION_SUCCESS_MESSAGE,
+      },
     };
   }
 
-  const brevoCode = await readBrevoErrorCode(response);
+  const brevoCode = await readBrevoErrorCode(doiResponse);
 
-  if (response.status === 400 && brevoCode === "duplicate_parameter") {
+  if (doiResponse.status === 400 && brevoCode === "duplicate_parameter") {
     return { status: 409, body: { error: DUPLICATE_CONTACT_MESSAGE } };
   }
 
-  if (response.status === 401 || response.status === 403) {
-    logError("[early-access] Brevo authentication or permission error", {
-      status: response.status,
-      code: brevoCode,
-    });
-    return { status: 503, body: { error: SERVICE_UNAVAILABLE_MESSAGE } };
-  }
-
-  if (response.status === 429) {
-    logError("[early-access] Brevo rate limit reached", {
-      status: response.status,
-      code: brevoCode,
-    });
-    return { status: 429, body: { error: RATE_LIMITED_MESSAGE } };
-  }
-
-  logError("[early-access] Brevo DOI request returned an error", {
-    status: response.status,
-    code: brevoCode,
-  });
-  return { status: 502, body: { error: UPSTREAM_ERROR_MESSAGE } };
+  return mapCommonBrevoFailure(
+    doiResponse.status,
+    brevoCode,
+    "doi_create",
+    logError
+  );
 }

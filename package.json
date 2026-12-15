@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --test-isolation=none lib/brevo-doi.test.ts"
+    "test": "node --test --test-isolation=none lib/brevo-doi.test.ts lib/rate-limit.test.ts"
   },
   "dependencies": {
     "next": "16.5.1",

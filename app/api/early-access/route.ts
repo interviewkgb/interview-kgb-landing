@@ -1,31 +1,50 @@
 /**
  * Early-access Double Opt-In (DOI) subscription endpoint.
  *
- * Delegates validation and Brevo DOI dispatch to `lib/brevo-doi.ts` using
- * `POST https://api.brevo.com/v3/contacts/doubleOptinConfirmation`.
- *
- * Remaining production hardening:
- *   Configure durable rate limiting at the edge (e.g. Vercel Firewall WAF
- *   rate-limiting rule on `/api/early-access`) or backed by a shared store
- *   such as Upstash Redis. In-memory rate limiting is intentionally omitted
- *   because serverless instances do not share memory.
+ * Flow:
+ *   1. Enforce durable Upstash Redis rate limiting when configured
+ *      (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`). When Upstash
+ *      is not configured, enforce rate limiting at the edge via a Vercel
+ *      Firewall WAF rule on `POST /api/early-access` (no in-memory fallback).
+ *   2. Enforce a strict 2 KB request body limit before calling `JSON.parse`.
+ *   3. Validate input, inspect existing contact state in Brevo, and initiate
+ *      Brevo's Double Opt-In confirmation email via `lib/brevo-doi.ts`.
  */
 import { NextResponse } from "next/server";
-import { handleEarlyAccessSubmission } from "@/lib/brevo-doi";
+import {
+  handleEarlyAccessSubmission,
+  readBoundedJsonBody,
+} from "@/lib/brevo-doi";
+import { checkEarlyAccessRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: Request): Promise<NextResponse> {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const rateLimit = await checkEarlyAccessRateLimit({
+    request,
+    env: process.env,
+  });
+
+  if (!rateLimit.allowed) {
     return NextResponse.json(
-      { error: "Invalid request body." },
-      { status: 400 }
+      { error: "Too many requests. Please wait a moment and try again." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rateLimit.retryAfterSeconds),
+        },
+      }
+    );
+  }
+
+  const parsed = await readBoundedJsonBody(request);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.error },
+      { status: parsed.status }
     );
   }
 
   const result = await handleEarlyAccessSubmission({
-    body,
+    body: parsed.body,
     env: process.env,
   });
 

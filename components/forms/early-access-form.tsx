@@ -3,7 +3,11 @@
 import { useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { subscribeEarlyAccess } from "@/lib/early-access";
+import { HoneypotField } from "@/components/forms/honeypot-field";
+import {
+  subscribeEarlyAccess,
+  type SubscribeSuccessState,
+} from "@/lib/early-access";
 
 export interface EarlyAccessFormProps {
   onSuccess?: (email: string) => void;
@@ -27,6 +31,8 @@ export function EarlyAccessForm({
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
+  const [successState, setSuccessState] =
+    useState<SubscribeSuccessState>("confirmation_sent");
   const [successMessage, setSuccessMessage] = useState<string>(
     CONFIRMATION_MESSAGE
   );
@@ -58,6 +64,7 @@ export function EarlyAccessForm({
           return;
         }
 
+        setSuccessState(result.state ?? "confirmation_sent");
         setSuccessMessage(result.message ?? CONFIRMATION_MESSAGE);
         setStatus("success");
         onSuccess?.(email);
@@ -90,7 +97,9 @@ export function EarlyAccessForm({
           aria-live="polite"
         >
           <p className="font-semibold text-accent-brass">
-            Confirm your email address
+            {successState === "already_confirmed"
+              ? "You're already on the Wishlist"
+              : "Confirm your email address"}
           </p>
           <p className="mt-1 text-xs text-neutral-300 leading-relaxed">
             {successMessage}
@@ -101,21 +110,11 @@ export function EarlyAccessForm({
 
     return (
       <form onSubmit={handleSubmit} className="w-full" noValidate>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
-        >
-          <label htmlFor={`${inputId}-website`}>Website</label>
-          <input
-            id={`${inputId}-website`}
-            name="website"
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
-          />
-        </div>
+        <HoneypotField
+          id={`${inputId}-website`}
+          value={website}
+          onChange={setWebsite}
+        />
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <label htmlFor={inputId} className="sr-only">
@@ -179,21 +178,11 @@ export function EarlyAccessForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
-      >
-        <label htmlFor={`${inputId}-website`}>Website</label>
-        <input
-          id={`${inputId}-website`}
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-        />
-      </div>
+      <HoneypotField
+        id={`${inputId}-website`}
+        value={website}
+        onChange={setWebsite}
+      />
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor={inputId}
