@@ -2,9 +2,9 @@
  * Vimeo walkthrough embed URL builder.
  *
  * Reads the public embed URL from `NEXT_PUBLIC_VIMEO_WALKTHROUGH_EMBED_URL`,
- * preserves the unlisted privacy hash (`h=...`) and Vimeo parameters, and
- * ensures the player opens paused with normal playback controls and audio
- * intact (never forcing `autoplay` or `muted`).
+ * preserves any privacy hash (`h=...`) and Vimeo parameters, and enforces
+ * click-to-play audio parameters (`autoplay=1`, `muted=0`) when the
+ * walkthrough modal is explicitly opened by a visitor.
  */
 
 const ALLOWED_VIMEO_HOST = "player.vimeo.com";
@@ -27,10 +27,9 @@ export function buildVimeoPlaybackUrl(
   if (url.hostname !== ALLOWED_VIMEO_HOST) return null;
   if (!/^\/video\/\d+\/?$/.test(url.pathname)) return null;
 
-  // Never force autoplay or mute; open paused with normal controls so the
-  // visitor explicitly presses Play with audio preserved.
-  url.searchParams.delete("autoplay");
-  url.searchParams.delete("muted");
+  // Autoplay with audio on explicit click; never force silent autoplay.
+  url.searchParams.set("autoplay", "1");
+  url.searchParams.set("muted", "0");
 
   return url.toString();
 }

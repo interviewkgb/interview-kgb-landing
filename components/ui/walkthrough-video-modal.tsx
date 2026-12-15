@@ -17,8 +17,8 @@ export interface WalkthroughVideoModalProps {
  * ("Watch Walkthrough") and Dossier ("Product Walkthrough") entry points.
  *
  * - Mounts the Vimeo iframe ONLY after an explicit click (`isOpen === true`).
- * - Opens paused with normal playback controls so the visitor explicitly
- *   presses Play with audio, fullscreen, and picture-in-picture preserved.
+ * - Autoplays unmuted (`autoplay=1&muted=0`) on explicit user click while
+ *   preserving normal playback controls, fullscreen, and picture-in-picture.
  * - Never loads `player.vimeo.com/api/player.js` globally.
  * - Preserves the true 16:9 (1920x1080) aspect ratio inside ProjectorScene.
  * - Unmounts the iframe immediately on close to stop playback and restores
@@ -58,7 +58,7 @@ export function WalkthroughVideoModal({
           <iframe
             src={playbackUrl}
             title="Interview KGB Product Walkthrough"
-            allow="fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
             loading="eager"
