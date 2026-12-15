@@ -1,35 +1,51 @@
 /**
- * Integration boundary for the Founder's Early-Access list.
+ * Client-side integration boundary for the InterviewKGB Founding Beta
+ * Double Opt-In signup flow.
  *
- * The form layer calls subscribeEarlyAccess(). The implementation lives in
- * app/api/early-access/route.ts and can be swapped for a CRM/email provider
- * (e.g. ConvertKit, Mailchimp, Resend) without touching the form component.
- *
- * The success UI is shown only when the backend genuinely accepts the
- * subscription — it is never faked locally.
+ * Calls `app/api/early-access/route.ts`, which initiates Brevo's Double Opt-In
+ * confirmation email. The success UI is shown only when the backend genuinely
+ * accepts the DOI request.
  */
 export interface SubscribeResult {
   ok: boolean;
+  message?: string;
   error?: string;
 }
 
+export interface SubscribeOptions {
+  website?: string;
+}
+
 export async function subscribeEarlyAccess(
-  email: string
+  email: string,
+  options: SubscribeOptions = {}
 ): Promise<SubscribeResult> {
   const response = await fetch("/api/early-access", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({
+      email,
+      website: options.website ?? "",
+    }),
   });
 
-  const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  const body = (await response.json().catch(() => ({}))) as Record<
+    string,
+    unknown
+  >;
 
   if (!response.ok) {
     return {
       ok: false,
-      error: typeof body.error === "string" ? body.error : "Subscription failed.",
+      error:
+        typeof body.error === "string"
+          ? body.error
+          : "Unable to process your signup right now. Please try again shortly.",
     };
   }
 
-  return { ok: true };
+  return {
+    ok: true,
+    message: typeof body.message === "string" ? body.message : undefined,
+  };
 }

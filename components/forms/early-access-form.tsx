@@ -13,6 +13,8 @@ export interface EarlyAccessFormProps {
 }
 
 const EMAIL_ERROR = "Please enter a valid email address.";
+const CONFIRMATION_MESSAGE =
+  "Check your inbox for a confirmation email. You must confirm your email address before joining the InterviewKGB Founding Beta Wishlist.";
 
 export function EarlyAccessForm({
   onSuccess,
@@ -21,14 +23,18 @@ export function EarlyAccessForm({
   reassurance,
 }: EarlyAccessFormProps = {}) {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
+  const [successMessage, setSuccessMessage] = useState<string>(
+    CONFIRMATION_MESSAGE
+  );
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
   const isValidEmail = (value: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 
   const handleSubmit = useCallback(
     async (event: React.FormEvent) => {
@@ -44,7 +50,7 @@ export function EarlyAccessForm({
       setError(null);
 
       try {
-        const result = await subscribeEarlyAccess(email);
+        const result = await subscribeEarlyAccess(email, { website });
 
         if (!result.ok) {
           setStatus("error");
@@ -52,6 +58,7 @@ export function EarlyAccessForm({
           return;
         }
 
+        setSuccessMessage(result.message ?? CONFIRMATION_MESSAGE);
         setStatus("success");
         onSuccess?.(email);
       } catch {
@@ -59,11 +66,12 @@ export function EarlyAccessForm({
         setError("Something went wrong. Please try again.");
       }
     },
-    [email, onSuccess]
+    [email, website, onSuccess]
   );
 
   const handleReset = useCallback(() => {
     setEmail("");
+    setWebsite("");
     setStatus("idle");
     setError(null);
     setTouched(false);
@@ -82,10 +90,10 @@ export function EarlyAccessForm({
           aria-live="polite"
         >
           <p className="font-semibold text-accent-brass">
-            You&apos;re on the Founding Beta list.
+            Confirm your email address
           </p>
-          <p className="mt-1 text-xs text-neutral-300">
-            We&apos;ll reach out to <span className="font-mono text-white">{email}</span> with priority onboarding details.
+          <p className="mt-1 text-xs text-neutral-300 leading-relaxed">
+            {successMessage}
           </p>
         </div>
       );
@@ -93,6 +101,21 @@ export function EarlyAccessForm({
 
     return (
       <form onSubmit={handleSubmit} className="w-full" noValidate>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+        >
+          <label htmlFor={`${inputId}-website`}>Website</label>
+          <input
+            id={`${inputId}-website`}
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <label htmlFor={inputId} className="sr-only">
@@ -156,6 +179,21 @@ export function EarlyAccessForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+      >
+        <label htmlFor={`${inputId}-website`}>Website</label>
+        <input
+          id={`${inputId}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor={inputId}
@@ -222,16 +260,14 @@ export function EarlyAccessForm({
 
       {status === "success" && (
         <div
-          className="flex items-start gap-2 rounded-lg border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-2.5 text-xs text-accent-brass"
+          className="flex items-start gap-2 rounded-lg border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-2.5 text-xs text-accent-brass leading-relaxed"
           role="status"
+          aria-live="polite"
         >
           <span aria-hidden="true" className="font-bold">
             ✓
           </span>
-          <span>
-            You&apos;re on the Founding Beta list. We&apos;ll reach out with
-            priority onboarding details.
-          </span>
+          <span>{successMessage}</span>
         </div>
       )}
     </form>
