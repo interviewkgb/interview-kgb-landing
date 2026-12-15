@@ -33,7 +33,9 @@ function formatSpotsBadge(
 
   return {
     label:
-      spots.remainingSpots === 1 ? "1 Spot" : `${spots.remainingSpots} Spots`,
+      spots.remainingSpots === 1
+        ? "1 Spot left"
+        : `${spots.remainingSpots} Spots left`,
     tone: "brass",
   };
 }
@@ -217,7 +219,7 @@ export function EarlyAccessCard({
         onSoldOut={handleSoldOutTransition}
       />
 
-      <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
+      <p className="mt-4 text-xs text-neutral-400 leading-relaxed">
         Free during beta. Limited to 50 early testers. No payment required.
       </p>
     </div>

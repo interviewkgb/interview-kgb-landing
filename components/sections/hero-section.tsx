@@ -80,23 +80,8 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          {/* Top Scarcity Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-1 font-mono text-[11px] font-medium text-accent-brass">
-            <span className="relative inline-flex h-2 w-2 shrink-0">
-              <span
-                aria-hidden="true"
-                className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-brass opacity-60 motion-reduce:animate-none"
-              />
-              <span
-                aria-hidden="true"
-                className="relative inline-flex h-2 w-2 rounded-full bg-accent-brass"
-              />
-            </span>
-            <span>Free during beta. Limited to 50 early testers.</span>
-          </div>
-
           {/* Main Headline */}
-          <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
+          <h1 className="max-w-4xl text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white">
             You don&apos;t need to learn 500 interview questions.{" "}
             <span className="text-accent-crimson-light">You need the right 25.</span>
           </h1>
@@ -133,6 +118,21 @@ export function HeroSection() {
               <span>Watch Walkthrough</span>
             </button>
           </div>
+
+          {/* Supporting Beta Scarcity Statement */}
+          <p className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-accent-brass/30 bg-accent-brass/10 px-3.5 py-1 font-mono text-[11px] font-medium text-accent-brass">
+            <span className="relative inline-flex h-2 w-2 shrink-0">
+              <span
+                aria-hidden="true"
+                className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-brass opacity-60 motion-reduce:animate-none"
+              />
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-2 w-2 rounded-full bg-accent-brass"
+              />
+            </span>
+            <span>Free during beta. Limited to 50 early testers.</span>
+          </p>
 
           {/* Product-First Interactive Demo Above the Fold */}
           <div
