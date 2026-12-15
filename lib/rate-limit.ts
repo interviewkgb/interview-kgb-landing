@@ -1,19 +1,26 @@
 /**
  * Durable serverless rate limiter backed by Upstash Redis REST API.
  *
+ * Trusted client IP extraction on Vercel:
+ *   When deployed on Vercel (`process.env.VERCEL === "1"`), Vercel's edge
+ *   network overwrites `x-real-ip` and `x-vercel-forwarded-for` with the
+ *   public client IP observed at the edge (stripping untrusted client-supplied
+ *   values). Generic `x-forwarded-for` is intentionally ignored so spoofed
+ *   leftmost entries are never trusted.
+ *
+ *   Outside Vercel (when `VERCEL !== "1"`), forwarding headers cannot be
+ *   assumed to come from trusted infrastructure, so client-supplied IP headers
+ *   are not trusted. When no trusted IP is available, per-IP rate limiting is
+ *   skipped cleanly rather than collapsing all visitors into a shared
+ *   `"unknown"` bucket.
+ *
  * Why no in-memory fallback:
  *   Serverless runtimes (such as Vercel Functions) do not share process memory
  *   across concurrent or cold-started instances. An in-memory Map/LRU limiter
  *   is ineffective in production and is intentionally omitted.
- *
- * Production options:
- *   1. Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for
- *      application-level durable fixed-window rate limiting across all regions.
- *   2. And/or configure a Vercel Firewall WAF rate-limit rule on
- *      `POST /api/early-access` at the edge (free/zero function invocations on
- *      blocked requests).
  */
 import { createHash } from "node:crypto";
+import { isIP } from "node:net";
 
 export const DEFAULT_RATE_LIMIT_MAX_REQUESTS = 10;
 export const DEFAULT_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
@@ -84,23 +91,58 @@ export function parseUpstashConfig(
   }
 }
 
-export function extractClientIdentifier(request: Request): string {
+export function isTrustedVercelRuntime(
+  env: Record<string, string | undefined> = process.env
+): boolean {
+  return env.VERCEL === "1";
+}
+
+function parseStrictIp(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  return isIP(trimmed) !== 0 ? trimmed : null;
+}
+
+/**
+ * Extracts a trusted client IP address only when running behind Vercel's edge
+ * network (`VERCEL === "1"`).
+ *
+ * - Prefers `x-real-ip` (single IP overwritten by Vercel's edge).
+ * - Falls back to `x-vercel-forwarded-for` (overwritten by Vercel's edge; if
+ *   multiple hops exist, inspects only the rightmost edge-appended IP).
+ * - Never trusts arbitrary `x-forwarded-for` or unverified headers outside
+ *   Vercel.
+ * - Returns `null` when no trusted IP is available so callers never fall back
+ *   to a shared `"unknown"` rate-limit key.
+ */
+export function extractTrustedClientIp(
+  request: Request,
+  env: Record<string, string | undefined> = process.env
+): string | null {
+  if (!isTrustedVercelRuntime(env)) {
+    return null;
+  }
+
+  const realIp = parseStrictIp(request.headers.get("x-real-ip"));
+  if (realIp) {
+    return realIp;
+  }
+
   const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
   if (vercelForwarded) {
-    const first = vercelForwarded.split(",")[0]?.trim();
-    if (first) return first;
+    const hops = vercelForwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = hops[hops.length - 1] ?? null;
+    const validHop = parseStrictIp(rightmost);
+    if (validHop) {
+      return validHop;
+    }
   }
 
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    const first = forwardedFor.split(",")[0]?.trim();
-    if (first) return first;
-  }
-
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-
-  return "unknown";
+  return null;
 }
 
 export function hashClientIdentifier(identifier: string): string {
@@ -128,7 +170,21 @@ export async function checkEarlyAccessRateLimit({
     };
   }
 
-  const clientHash = hashClientIdentifier(extractClientIdentifier(request));
+  const trustedClientIp = extractTrustedClientIp(request, env);
+  if (!trustedClientIp) {
+    logError("[early-access] Skipping per-IP rate limit: no trusted client IP", {
+      onVercel: isTrustedVercelRuntime(env),
+    });
+    return {
+      enforced: false,
+      allowed: true,
+      limit: maxRequests,
+      remaining: maxRequests,
+      retryAfterSeconds: 0,
+    };
+  }
+
+  const clientHash = hashClientIdentifier(trustedClientIp);
   const redisKey = `${keyPrefix}:${clientHash}`;
 
   const controller = new AbortController();
@@ -192,7 +248,12 @@ export async function checkEarlyAccessRateLimit({
     const remaining = Math.max(0, maxRequests - count);
     const retryAfterSeconds = allowed
       ? 0
-      : Math.max(1, Math.ceil((Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : windowMs) / 1000));
+      : Math.max(
+          1,
+          Math.ceil(
+            (Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : windowMs) / 1000
+          )
+        );
 
     return {
       enforced: true,
