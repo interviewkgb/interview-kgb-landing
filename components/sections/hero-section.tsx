@@ -88,9 +88,10 @@ export function HeroSection() {
 
           {/* Subheadline */}
           <p className="mt-3.5 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-300">
-            Stop guessing what your next interview will cover. Discover the
-            questions most likely to come up based on company-specific research
-            and real candidate experiences.
+            Stop guessing what your next interview will cover. Our agents go
+            undercover in the company&rsquo;s digital footprint, extract
+            intelligence from candidate reports, and identify the questions most
+            likely to appear in your interview interrogation.
           </p>
 
           {/* Compact Action Row */}
