@@ -20,6 +20,13 @@ describe("buildVimeoPlaybackUrl", () => {
     assert.equal(parsed.searchParams.has("muted"), false);
   });
 
+  it("supports public/embeddable Vimeo URLs without an h privacy hash", () => {
+    const raw =
+      "https://player.vimeo.com/video/1255607095?autopause=0&player_id=0&app_id=58479";
+    const result = buildVimeoPlaybackUrl(raw);
+    assert.equal(result, raw);
+  });
+
   it("strips autoplay and muted params so playback is never forced or muted", () => {
     const rawWithMuted =
       "https://player.vimeo.com/video/1255378839?h=35c4ddcd02&autoplay=1&muted=1";
