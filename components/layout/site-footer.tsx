@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AgentMark } from "@/components/brand/agent-mark";
 
 const FOOTER_LINKS = [
   { href: "#the-dossier", label: "The Dossier" },
@@ -17,7 +16,33 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <div className="flex items-center gap-2.5">
-              <AgentMark size={20} className="text-white" />
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-neutral-300"
+              >
+                <path
+                  d="M11.6 3L16 4.6L20.4 3L21.9 8.5H10.1L11.6 3Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M8.5 10.4H23.5L25.5 12.6H6.5L8.5 10.4Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M10.6 14.2H21.4L20.6 17.1H17.2L16.6 15.2H15.4L14.8 17.1H11.4L10.6 14.2Z"
+                  fill="currentColor"
+                />
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M7.4 15.2L16 22L24.6 15.2L22.6 22L27.8 23.8L28.8 29H3.2L4.2 23.8L9.4 22L7.4 15.2ZM16 23.2L17.1 25L16 27.6L14.9 25L16 23.2Z"
+                  fill="currentColor"
+                />
+              </svg>
               <span className="text-base font-semibold tracking-tight text-white">
                 Interview<span className="text-accent-crimson">KGB</span>
               </span>
