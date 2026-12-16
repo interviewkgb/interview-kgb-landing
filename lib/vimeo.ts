@@ -34,9 +34,19 @@ export function buildVimeoPlaybackUrl(
   return url.toString();
 }
 
+export const DEFAULT_FIELD_PROOF_VIMEO_EMBED_URL =
+  "https://player.vimeo.com/video/1255676550?h=30916d58d5&autopause=0&player_id=0&app_id=58479";
+
 export function getWalkthroughVimeoUrl(
   envValue: string | undefined = process.env
     .NEXT_PUBLIC_VIMEO_WALKTHROUGH_EMBED_URL
+): string | null {
+  return buildVimeoPlaybackUrl(envValue);
+}
+
+export function getFieldProofVimeoUrl(
+  envValue: string | undefined = process.env
+    .NEXT_PUBLIC_VIMEO_OPINIONS_EMBED_URL || DEFAULT_FIELD_PROOF_VIMEO_EMBED_URL
 ): string | null {
   return buildVimeoPlaybackUrl(envValue);
 }

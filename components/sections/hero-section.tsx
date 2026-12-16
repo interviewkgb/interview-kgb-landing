@@ -15,6 +15,18 @@ export function HeroSection() {
     setIsVideoOpen(false);
   }, []);
 
+  const handleScrollToFieldProof = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>) => {
+      const target = document.getElementById("field-proof");
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", "#field-proof");
+      }
+    },
+    []
+  );
+
   return (
     <section
       id="hero"
@@ -148,6 +160,41 @@ export function HeroSection() {
             />
             <ZephyrInvestigationDemo />
           </div>
+
+          {/* Lightweight above-the-fold social proof trigger */}
+          <a
+            href="#field-proof"
+            onClick={handleScrollToFieldProof}
+            className="group mt-5 inline-flex items-center gap-2.5 rounded-full border border-neutral-800/90 bg-neutral-950/85 px-4 py-1.5 text-xs text-neutral-300 transition-all hover:border-accent-brass/45 hover:bg-neutral-900 hover:text-white"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent-crimson/50 bg-accent-crimson/15 text-accent-brass transition-transform group-hover:scale-105"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-2.5 w-2.5 translate-x-[0.5px]"
+              >
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </span>
+            <span>
+              <span className="font-semibold text-white">
+                &ldquo;80% was exactly as we found&rdquo;
+              </span>
+              <span className="hidden sm:inline text-neutral-400">
+                {" "}
+                · Watch 3 real engineer opinions
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="font-mono text-[11px] text-accent-brass"
+            >
+              ↓
+            </span>
+          </a>
         </div>
       </div>
 

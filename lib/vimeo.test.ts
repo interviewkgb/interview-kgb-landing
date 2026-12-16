@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { buildVimeoPlaybackUrl, getWalkthroughVimeoUrl } from "./vimeo.ts";
+import {
+  buildVimeoPlaybackUrl,
+  getFieldProofVimeoUrl,
+  getWalkthroughVimeoUrl,
+} from "./vimeo.ts";
 
 describe("buildVimeoPlaybackUrl", () => {
   it("preserves the unlisted privacy hash and enforces autoplay=1 and muted=0", () => {
@@ -58,5 +62,19 @@ describe("buildVimeoPlaybackUrl", () => {
     );
     assert.equal(buildVimeoPlaybackUrl("javascript:alert(1)"), null);
     assert.equal(getWalkthroughVimeoUrl(""), null);
+  });
+
+  it("builds the default 9:16 field proof Vimeo playback URL with privacy hash intact", () => {
+    const result = getFieldProofVimeoUrl();
+    assert.ok(result);
+    const parsed = new URL(result);
+    assert.equal(parsed.origin, "https://player.vimeo.com");
+    assert.equal(parsed.pathname, "/video/1255676550");
+    assert.equal(parsed.searchParams.get("h"), "30916d58d5");
+    assert.equal(parsed.searchParams.get("autopause"), "0");
+    assert.equal(parsed.searchParams.get("player_id"), "0");
+    assert.equal(parsed.searchParams.get("app_id"), "58479");
+    assert.equal(parsed.searchParams.get("autoplay"), "1");
+    assert.equal(parsed.searchParams.get("muted"), "0");
   });
 });

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
+import { FieldProofSection } from "@/components/sections/field-proof-section";
 import { ProblemSection } from "@/components/sections/problem-section";
 import { SunTzuQuoteSection } from "@/components/sections/sun-tzu-quote-section";
 import { MiniKgbInvestigationRoadmap } from "@/components/sections/mini-kgb-investigation-roadmap";
@@ -33,6 +34,7 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1 w-full">
         <HeroSection />
+        <FieldProofSection />
         <DossierSection />
         <ComparisonSection />
         <SunTzuQuoteSection />
