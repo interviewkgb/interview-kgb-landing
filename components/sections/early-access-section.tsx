@@ -12,9 +12,9 @@ const BENEFITS = [
       "paid per tokens usage — pay only for the tokens your investigations actually use.",
   },
   {
-    lead: "Earn free briefings",
+    lead: "Earn free credits",
     detail:
-      "submit anonymized questions after your real interview to unlock free credits.",
+      "help us improve Interview KGB by submitting anonymized interview answers and recommending the app.",
   },
   {
     lead: "Priority onboarding",
