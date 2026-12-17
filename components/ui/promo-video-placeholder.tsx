@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Link from "next/link";
+import { AnchorLink } from "@/components/ui/anchor-link";
 import { WalkthroughVideoModal } from "@/components/ui/walkthrough-video-modal";
 import { ProjectorScreen } from "@/components/projector/projector-screen";
 
@@ -23,23 +23,11 @@ export function PromoVideoPlaceholder({
     setIsVideoOpen(false);
   }, []);
 
-  const scrollToDossier = useCallback(() => {
-    const target =
-      document.getElementById("sample-dossier") ??
-      document.getElementById("the-dossier");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", "#sample-dossier");
-    }
-  }, []);
-
   const handlePreviewDossierClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
       event.stopPropagation();
-      scrollToDossier();
     },
-    [scrollToDossier]
+    []
   );
 
   return (
@@ -74,13 +62,13 @@ export function PromoVideoPlaceholder({
                 See how scattered company research becomes a ranked interview
                 briefing
               </p>
-              <Link
+              <AnchorLink
                 href="#sample-dossier"
                 onClick={handlePreviewDossierClick}
                 className="mt-1.5 inline-block font-mono text-[10px] text-neutral-400 transition-colors hover:text-accent-brass"
               >
                 Try the interactive demo above ↑
-              </Link>
+              </AnchorLink>
             </div>
           </div>
         </div>

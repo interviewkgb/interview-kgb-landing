@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AnchorLink } from "@/components/ui/anchor-link";
 import { SectionIndex } from "@/components/brand/section-index";
 import { EvidenceBadge } from "@/components/visual/evidence-badge";
 import { GridBackground } from "@/components/visual/grid-background";
@@ -87,13 +87,13 @@ export function DossierSection() {
               Free during beta · Limited to 50 early testers.
             </span>
           </p>
-          <Link
+          <AnchorLink
             href="#early-access"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black shadow-sm transition-colors hover:bg-neutral-200"
           >
             <span>Get Free Beta Access</span>
             <span aria-hidden="true">→</span>
-          </Link>
+          </AnchorLink>
         </div>
       </div>
     </Reveal>

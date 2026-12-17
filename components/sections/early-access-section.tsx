@@ -29,14 +29,14 @@ async function LiveEarlyAccessCard() {
 
 export function EarlyAccessSection() {
   return (
-    <Reveal
-      id="early-access"
-      className="relative overflow-hidden border-b border-neutral-900 bg-[#040504] py-24 lg:py-32"
-    >
+    <Reveal className="relative overflow-hidden border-b border-neutral-900 bg-[#040504] py-24 lg:py-32">
       <GridBackground tone="brass" size={64} withSpotlight />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-accent-crimson/25 bg-[#080909] p-6 sm:p-10 lg:p-14 shadow-[0_32px_100px_rgba(0,0,0,0.85)]">
+        <div
+          id="early-access"
+          className="relative overflow-hidden rounded-2xl border border-accent-crimson/25 bg-[#080909] p-6 sm:p-10 lg:p-14 shadow-[0_32px_100px_rgba(0,0,0,0.85)]"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-brass/70 to-transparent"

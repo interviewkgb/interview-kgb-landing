@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AnchorLink } from "@/components/ui/anchor-link";
 
 const FOOTER_LINKS = [
   { href: "#the-dossier", label: "The Report" },
@@ -64,12 +64,12 @@ export function SiteFooter() {
             <ul className="space-y-2 text-xs text-neutral-400">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <AnchorLink
                     href={link.href}
                     className="transition-colors hover:text-white"
                   >
                     {link.label}
-                  </Link>
+                  </AnchorLink>
                 </li>
               ))}
             </ul>
@@ -83,13 +83,13 @@ export function SiteFooter() {
               Become one of the first 50 Interview KGB beta testers. Free beta
               access and priority onboarding.
             </p>
-            <Link
+            <AnchorLink
               href="#early-access"
               className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
             >
               <span>Get Free Beta Access</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </AnchorLink>
           </div>
         </div>
 
@@ -98,18 +98,18 @@ export function SiteFooter() {
             &copy; 2026 Interview KGB. All rights reserved.
           </p>
           <div className="flex items-center gap-5 text-xs text-neutral-500">
-            <a
+            <AnchorLink
               href="#early-access"
               className="hover:text-neutral-300 transition-colors"
             >
               Founding Beta
-            </a>
-            <a
+            </AnchorLink>
+            <AnchorLink
               href="#faq"
               className="hover:text-neutral-300 transition-colors"
             >
               FAQ &amp; Disclosures
-            </a>
+            </AnchorLink>
           </div>
         </div>
       </div>

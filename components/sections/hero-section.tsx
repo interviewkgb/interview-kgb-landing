@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { AnchorLink } from "@/components/ui/anchor-link";
 import { GridBackground } from "@/components/visual/grid-background";
 import { ZephyrInvestigationDemo } from "@/components/dossier/zephyr-investigation-demo";
 import { WalkthroughVideoModal } from "@/components/ui/walkthrough-video-modal";
@@ -14,18 +14,6 @@ export function HeroSection() {
   const closeModal = useCallback(() => {
     setIsVideoOpen(false);
   }, []);
-
-  const handleScrollToFieldProof = useCallback(
-    (event: React.MouseEvent<HTMLAnchorElement>) => {
-      const target = document.getElementById("field-proof");
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.history.replaceState(null, "", "#field-proof");
-      }
-    },
-    []
-  );
 
   return (
     <section
@@ -104,13 +92,13 @@ export function HeroSection() {
 
           {/* Compact Action Row */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <Link
+            <AnchorLink
               href="#early-access"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
             >
               <span>Get Free Beta Access</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </AnchorLink>
             <button
               ref={walkthroughButtonRef}
               type="button"
@@ -162,9 +150,8 @@ export function HeroSection() {
           </div>
 
           {/* Lightweight above-the-fold social proof trigger */}
-          <a
+          <AnchorLink
             href="#field-proof"
-            onClick={handleScrollToFieldProof}
             className="group mt-5 inline-flex items-center gap-2.5 rounded-full border border-neutral-800/90 bg-neutral-950/85 px-4 py-1.5 text-xs text-neutral-300 transition-all hover:border-accent-brass/45 hover:bg-neutral-900 hover:text-white"
           >
             <span
@@ -194,7 +181,7 @@ export function HeroSection() {
             >
               ↓
             </span>
-          </a>
+          </AnchorLink>
         </div>
       </div>
 
