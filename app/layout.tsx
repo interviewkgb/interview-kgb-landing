@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     default: "Interview KGB — Interview Intelligence for Software Engineers",
   },
   description:
-    "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Join the Founding Beta—limited to 50 early testers.",
+    "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Wave 1 (50 free spots) filled in <24h—join Wave 2 for pay-per-report founding pricing.",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Interview KGB",
     title: "Interview KGB — Interview Intelligence for Software Engineers",
     description:
-      "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Join the Founding Beta—limited to 50 early testers.",
+      "AI-powered interview intelligence for experienced software engineers. Turn company research and candidate-reported experiences into ranked interview briefings. Wave 1 (50 free spots) filled in <24h—join Wave 2 for pay-per-report founding pricing.",
   },
 };
 

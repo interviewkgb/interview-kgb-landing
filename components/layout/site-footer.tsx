@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { href: "#the-difference", label: "The Difference" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#faq", label: "FAQ" },
-  { href: "#early-access", label: "Get Free Beta Access" },
+  { href: "#early-access", label: "Join Wave 2 Early Access" },
 ];
 
 export function SiteFooter() {
@@ -52,8 +52,8 @@ export function SiteFooter() {
               for Software Engineers.
             </p>
             <p className="mt-3 max-w-md text-xs text-neutral-500 leading-relaxed">
-              Founding beta for Interview KGB. Free during beta—limited to 50
-              early testers.
+              Wave 1 (50 free spots) filled in &lt;24 hours. Wave 2 Founding
+              Access is now open.
             </p>
           </div>
 
@@ -77,17 +77,17 @@ export function SiteFooter() {
 
           <div className="md:col-span-3">
             <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">
-              Founding Beta
+              Wave 2 Early Access
             </h3>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              Become one of the first 50 Interview KGB beta testers. Free beta
-              access and priority onboarding.
+              Wave 1 filled in &lt;24 hours. Reserve Wave 2 Founding Member
+              pricing—pay per report, no subscriptions.
             </p>
             <AnchorLink
               href="#early-access"
               className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-neutral-200"
             >
-              <span>Get Free Beta Access</span>
+              <span>Join Wave 2 Early Access</span>
               <span aria-hidden="true">→</span>
             </AnchorLink>
           </div>
@@ -102,7 +102,7 @@ export function SiteFooter() {
               href="#early-access"
               className="hover:text-neutral-300 transition-colors"
             >
-              Founding Beta
+              Wave 2 Early Access
             </AnchorLink>
             <AnchorLink
               href="#faq"

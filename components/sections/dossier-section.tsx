@@ -84,14 +84,15 @@ export function DossierSection() {
           <p className="text-sm text-neutral-300">
             Want a briefing like this for your next target company?{" "}
             <span className="font-mono text-xs text-accent-brass">
-              Free during beta · Limited to 50 early testers.
+              Wave 1 (50 free spots) filled in &lt;24h · Join Wave 2 for
+              pay-per-report founding pricing.
             </span>
           </p>
           <AnchorLink
             href="#early-access"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black shadow-sm transition-colors hover:bg-neutral-200"
           >
-            <span>Get Free Beta Access</span>
+            <span>Join Wave 2 Early Access</span>
             <span aria-hidden="true">→</span>
           </AnchorLink>
         </div>

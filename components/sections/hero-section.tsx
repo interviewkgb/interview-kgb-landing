@@ -96,7 +96,7 @@ export function HeroSection() {
               href="#early-access"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-2.5 text-sm font-semibold text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
             >
-              <span>Get Free Beta Access</span>
+              <span>Join Wave 2 Early Access</span>
               <span aria-hidden="true">→</span>
             </AnchorLink>
             <button
@@ -129,7 +129,10 @@ export function HeroSection() {
                 className="relative inline-flex h-2 w-2 rounded-full bg-accent-brass"
               />
             </span>
-            <span>Free during beta. Limited to 50 early testers.</span>
+            <span>
+              Wave 1 (50 free spots) filled in &lt;24 hours. Join Wave 2 for
+              pay-per-report founding pricing (no subscriptions).
+            </span>
           </p>
 
           {/* Product-First Interactive Demo Above the Fold */}

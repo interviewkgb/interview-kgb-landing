@@ -887,7 +887,7 @@ export function MiniKgbInvestigationRoadmap() {
               href="#early-access"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-all hover:bg-neutral-200"
             >
-              <span>Get Free Beta Access</span>
+              <span>Join Wave 2 Early Access</span>
               <span aria-hidden="true">→</span>
             </AnchorLink>
           </div>

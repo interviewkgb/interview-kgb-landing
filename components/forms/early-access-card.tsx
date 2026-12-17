@@ -28,7 +28,7 @@ function formatSpotsBadge(
   }
 
   if (spots.soldOut || spots.remainingSpots <= 0) {
-    return { label: "SOLD OUT", tone: "crimson" };
+    return { label: "WAVE 2 OPEN", tone: "brass" };
   }
 
   return {
@@ -134,7 +134,7 @@ export function EarlyAccessCard({
 
         <div className="mb-5 flex items-center justify-between gap-3 border-b border-accent-brass/20 pb-3.5">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent-brass">
-            PAID EARLY ACCESS
+            WAVE 2 · FOUNDING ACCESS
           </span>
           <span
             data-testid="beta-spots-badge"
@@ -145,12 +145,13 @@ export function EarlyAccessCard({
           </span>
         </div>
 
-        <div className="mb-5 rounded-lg border border-accent-crimson/40 bg-accent-crimson/10 px-4 py-3">
+        <div className="mb-5 rounded-lg border border-accent-brass/30 bg-accent-brass/[0.08] px-4 py-3">
           <p className="text-sm font-bold text-white">
-            Free Founding Beta is full.
+            Wave 1 full in 24 hours · Wave 2 opening soon
           </p>
           <p className="mt-0.5 text-xs text-neutral-300 leading-relaxed">
-            We&apos;ve reached our limit of 50 free early testers.
+            Founding Member rate: ~$15/report (50% off future public pricing).
+            No monthly subscriptions.
           </p>
         </div>
 
@@ -160,20 +161,18 @@ export function EarlyAccessCard({
             aria-live="polite"
             className="mb-4 rounded-lg border border-accent-brass/40 bg-accent-brass/10 px-3.5 py-2.5 text-xs text-accent-brass leading-relaxed"
           >
-            The final Free Founding Beta spot was just taken. Your email has
-            been kept below—submit explicitly if you&apos;d like to join the
-            Paid Early Access interest list.
+            The final Wave 1 free spot was just claimed. Your email has been
+            kept below—submit explicitly to reserve your Wave 2 Founding Spot.
           </div>
         )}
 
         <div className="mb-5 space-y-1.5">
           <p className="text-sm font-semibold text-white">
-            Still interested in InterviewKGB?
+            Reserve Founding Member Pricing
           </p>
           <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-            Leave your email to join our Paid Early Access interest list.
-            We&apos;ll contact you with details when paid access becomes
-            available.
+            Leave your email to get priority onboarding as Wave 2 opens in small
+            batches.
           </p>
         </div>
 
@@ -181,13 +180,13 @@ export function EarlyAccessCard({
           key="paid-early-access"
           mode="paid"
           initialEmail={preservedEmail}
-          submitLabel="Join Paid Early Access List"
+          submitLabel="Reserve My Founding Spot"
           onFreeBetaAvailable={handleFreeBetaReopened}
         />
 
         <p className="mt-4 text-xs text-neutral-400 leading-relaxed">
-          No payment is required now. Joining this list does not commit you to
-          purchasing.
+          No credit card required. You&apos;ll only pay when you run an
+          investigation.
         </p>
       </div>
     );
@@ -200,7 +199,7 @@ export function EarlyAccessCard({
     >
       <div className="mb-5 flex items-center justify-between gap-3 border-b border-neutral-800/80 pb-3.5">
         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-brass">
-          Founding Beta Access
+          Wave 2 · Founding Access
         </span>
         <span
           data-testid="beta-spots-badge"
@@ -214,13 +213,14 @@ export function EarlyAccessCard({
       <EarlyAccessForm
         key="free-beta"
         mode="free"
-        submitLabel="Get Free Beta Access"
+        submitLabel="Reserve My Founding Spot"
         onSuccess={handleFreeSignupSuccess}
         onSoldOut={handleSoldOutTransition}
       />
 
       <p className="mt-4 text-xs text-neutral-400 leading-relaxed">
-        Free during beta. Limited to 50 early testers. No payment required.
+        No credit card required. You&apos;ll only pay when you run an
+        investigation.
       </p>
     </div>
   );

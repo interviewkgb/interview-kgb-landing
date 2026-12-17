@@ -37,8 +37,8 @@ export const FAQS: FAQ[] = [
   },
   {
     id: "faq-launch",
-    question: "How does the Founding Beta work—and what happens after?",
+    question: "How does Wave 2 Early Access work—and how is it priced?",
     answer:
-      "We're onboarding up to 50 early testers for free beta access and priority onboarding. Founding testers can use Interview KGB for free during the beta, share feedback to shape the roadmap, and will receive advance notice and founding-tester terms before any paid plans begin.",
+      "Wave 1 (all 50 free beta spots) filled in under 24 hours. Because every deep investigation runs live research agents and LLM analysis across 15 sources, Wave 2 uses fair pay-as-you-go pricing—~$15 per company briefing (50% off future public pricing), with no monthly subscriptions. You can also earn free briefing credits by submitting anonymized questions after your real interview. Original Wave 1 founding testers keep their free beta access.",
   },
 ];

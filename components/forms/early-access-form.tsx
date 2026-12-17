@@ -220,7 +220,7 @@ export function EarlyAccessForm({
 
   const resolvedSubmitLabel =
     submitLabel ??
-    (mode === "paid" ? "Join Paid Early Access List" : "Get Free Beta Access");
+    (mode === "paid" ? "Reserve My Founding Spot" : "Join Wave 2 Early Access");
 
   const isValidEmail = (value: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
