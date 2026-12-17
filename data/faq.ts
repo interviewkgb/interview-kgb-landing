@@ -33,7 +33,7 @@ export const FAQS: FAQ[] = [
     id: "faq-vs-chatgpt",
     question: "How is it different from ChatGPT?",
     answer:
-      "Interview KGB combines a structured company research process, candidate experiences, engineering signals and job requirements into an organized intelligence dossier.",
+      "Interview KGB combines a structured company research process, candidate experiences, engineering signals and job requirements into an organized intelligence report.",
   },
   {
     id: "faq-launch",

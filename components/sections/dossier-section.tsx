@@ -27,7 +27,7 @@ export function DossierSection() {
           <div className="lg:col-span-6">
             <SectionIndex
               index="01"
-              label="The Intelligence Dossier"
+              label="The Intelligence Report"
               tone="brass"
               meta="Sample Briefing"
             />

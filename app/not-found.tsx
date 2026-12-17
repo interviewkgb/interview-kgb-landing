@@ -21,7 +21,7 @@ const RECOVERY_LINKS = [
 ];
 
 const FOOTER_LINKS = [
-  { href: "/#the-dossier", label: "The Dossier" },
+  { href: "/#the-dossier", label: "The Report" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#the-difference", label: "The Difference" },
   { href: "/#testimonials", label: "Testimonials" },
@@ -161,7 +161,7 @@ export default function NotFound() {
                   href="/#sample-dossier"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/70 px-5 py-3 text-sm font-medium text-neutral-200 transition-colors hover:border-neutral-700 hover:bg-neutral-900 hover:text-white"
                 >
-                  <span>Explore sample dossier</span>
+                  <span>Explore sample report</span>
                 </Link>
               </div>
 

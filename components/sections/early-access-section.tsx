@@ -64,7 +64,7 @@ export function EarlyAccessSection() {
 
               <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
                 Join the founding beta to get full access to company-specific
-                interview dossiers while we refine the product with experienced
+                interview reports while we refine the product with experienced
                 engineers.
               </p>
 
