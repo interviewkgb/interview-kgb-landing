@@ -6,7 +6,6 @@ import {
   UNSUBSCRIBED_CONTACT_MESSAGE,
 } from "./brevo-doi.ts";
 import {
-  FREE_BETA_STILL_OPEN_MESSAGE,
   PAID_ALREADY_CONFIRMED_MESSAGE,
   PAID_ALREADY_FREE_BETA_MESSAGE,
   PAID_CONFIRMATION_SUCCESS_MESSAGE,
@@ -86,14 +85,14 @@ describe("parsePaidEarlyAccessConfig", () => {
 });
 
 describe("handlePaidEarlyAccessSubmission", () => {
-  it("rejects Paid Early Access signup with 409 when Free Founding Beta still has spots", async () => {
-    let doiCalled = false;
-    const mockFetch: typeof fetch = async (input) => {
+  it("routes Wave 2 / Paid Early Access signups directly to list 4 without querying list 3 capacity", async () => {
+    const calledUrls: string[] = [];
+    const mockFetch: typeof fetch = async (input, init) => {
       const url = String(input);
-      if (isListContactsUrl(url)) {
-        return makeListContactsResponse(48);
+      calledUrls.push(url);
+      if (init?.method === "GET") {
+        return makeNotFoundLookup();
       }
-      doiCalled = true;
       return new Response(null, { status: 201 });
     };
 
@@ -103,13 +102,15 @@ describe("handlePaidEarlyAccessSubmission", () => {
       fetchImpl: mockFetch,
     });
 
-    assert.equal(doiCalled, false);
-    assert.equal(result.status, 409);
-    assert.deepEqual(result.body, {
-      error: FREE_BETA_STILL_OPEN_MESSAGE,
-      freeBetaAvailable: true,
-      remainingSpots: 2,
-    });
+    assert.equal(result.status, 201);
+    assert.equal(
+      calledUrls.some((url) => isListContactsUrl(url)),
+      false
+    );
+    assert.equal(
+      calledUrls.includes(BREVO_DOI_ENDPOINT),
+      true
+    );
   });
 
   it("adds Paid Early Access lead exclusively to list 4 using paid template and paid confirmation URL when Free Beta is full", async () => {

@@ -3,13 +3,12 @@
  * interest signups (exclusively Brevo list ID 4).
  *
  * Isolation guarantees:
- *   1. Independently verifies Free Founding Beta (list ID 3) is SOLD OUT on the
- *      server before accepting Paid Early Access registrations.
- *   2. Rejects configuration if `BREVO_PAID_EARLY_ACCESS_LIST_ID` matches
+ *   1. Rejects configuration if `BREVO_PAID_EARLY_ACCESS_LIST_ID` matches
  *      `BREVO_WISHLIST_LIST_ID` or if `BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID`
  *      matches `BREVO_DOI_TEMPLATE_ID`.
- *   3. Always passes `includeListIds: [paidListId]` only — never adds paid
+ *   2. Always passes `includeListIds: [paidListId]` only — never adds paid
  *      leads to list ID 3 and never moves/removes existing contacts.
+ *   3. Preserves existing Free Founding Beta (list ID 3) members untouched.
  *   4. Uses a dedicated DOI confirmation template and redirect page
  *      (`/paid-early-access-confirmation-success`).
  */
@@ -23,7 +22,6 @@ import {
   normalizeEmail,
   parsePositiveInteger,
 } from "./brevo-doi.ts";
-import { FOUNDING_BETA_CAPACITY, fetchBetaSpots } from "./brevo-spots.ts";
 
 export const PAID_CONFIRMATION_PATH = "/paid-early-access-confirmation-success";
 
@@ -293,7 +291,6 @@ export async function handlePaidEarlyAccessSubmission({
   env = process.env,
   fetchImpl = fetch,
   timeoutMs = DEFAULT_BREVO_TIMEOUT_MS,
-  capacity = FOUNDING_BETA_CAPACITY,
   logError = (message, meta) => console.error(message, meta ?? ""),
 }: PaidEarlyAccessSubmissionOptions): Promise<PaidEarlyAccessResponse> {
   if (!isPlainRecord(body)) {
@@ -335,34 +332,7 @@ export async function handlePaidEarlyAccessSubmission({
 
   const { config } = configResult;
 
-  // Step 1: Independently verify on the server that Free Founding Beta is sold out.
-  const freeSpots = await fetchBetaSpots({
-    env,
-    fetchImpl,
-    timeoutMs,
-    capacity,
-    logError,
-  });
-
-  if (!freeSpots.ok) {
-    return {
-      status: freeSpots.reason === "timeout" ? 504 : 503,
-      body: { error: SERVICE_UNAVAILABLE_MESSAGE },
-    };
-  }
-
-  if (!freeSpots.data.soldOut) {
-    return {
-      status: 409,
-      body: {
-        error: FREE_BETA_STILL_OPEN_MESSAGE,
-        freeBetaAvailable: true,
-        remainingSpots: freeSpots.data.remainingSpots,
-      },
-    };
-  }
-
-  // Step 2: Inspect existing Brevo contact state while preserving list isolation.
+  // Step 1: Inspect existing Brevo contact state while preserving list isolation.
   const lookupUrl = `${BREVO_CONTACTS_BASE_URL}/${encodeURIComponent(normalizedEmail)}?identifierType=email_id`;
   const lookupResult = await fetchWithTimeout(
     fetchImpl,

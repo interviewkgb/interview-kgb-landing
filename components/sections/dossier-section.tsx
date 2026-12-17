@@ -85,7 +85,7 @@ export function DossierSection() {
             Want a briefing like this for your next target company?{" "}
             <span className="font-mono text-xs text-accent-brass">
               Wave 1 (50 free spots) filled in &lt;24h · Join Wave 2 for
-              pay-per-report founding pricing.
+              pay-per-tokens founding pricing.
             </span>
           </p>
           <AnchorLink

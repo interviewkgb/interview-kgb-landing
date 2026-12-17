@@ -15,7 +15,7 @@
  */
 import { connection, NextResponse } from "next/server";
 import {
-  handleEarlyAccessSubmission,
+  BETA_SOLD_OUT_MESSAGE,
   readBoundedJsonBody,
 } from "@/lib/brevo-doi";
 import { fetchBetaSpots } from "@/lib/brevo-spots";
@@ -77,13 +77,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  const result = await handleEarlyAccessSubmission({
-    body: parsed.body,
-    env: process.env,
-  });
-
-  return NextResponse.json(result.body, {
-    status: result.status,
-    headers: NO_STORE_HEADERS,
-  });
+  // Wave 1 (Brevo list ID 3) is permanently closed to new signups so every new
+  // Wave 2 registration routes exclusively to `/api/paid-early-access` (list ID 4).
+  return NextResponse.json(
+    { error: BETA_SOLD_OUT_MESSAGE, soldOut: true },
+    { status: 409, headers: NO_STORE_HEADERS }
+  );
 }

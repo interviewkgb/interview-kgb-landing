@@ -233,7 +233,7 @@ export default function NotFound() {
               </h2>
               <p className="text-xs text-neutral-400 leading-relaxed">
                 Wave 1 filled in &lt;24 hours. Reserve Wave 2 Founding Member
-                pricing—pay per report, no subscriptions.
+                pricing—pay-per-tokens, no subscriptions.
               </p>
               <Link
                 href="/#early-access"

@@ -39,6 +39,6 @@ export const FAQS: FAQ[] = [
     id: "faq-launch",
     question: "How does Wave 2 Early Access work—and how is it priced?",
     answer:
-      "Wave 1 (all 50 free beta spots) filled in under 24 hours. Because every deep investigation runs live research agents and LLM analysis across 15 sources, Wave 2 uses fair pay-as-you-go pricing—~$15 per company briefing (50% off future public pricing), with no monthly subscriptions. You can also earn free briefing credits by submitting anonymized questions after your real interview. Original Wave 1 founding testers keep their free beta access.",
+      "Wave 1 (all 50 free beta spots) filled in under 24 hours. Because every deep investigation runs live research agents and LLM analysis across 15 sources, Wave 2 uses fair pay-per-tokens usage pricing—you only pay for the tokens your investigations actually use, with no monthly subscriptions. You can also earn free briefing credits by submitting anonymized questions after your real interview. Original Wave 1 founding testers keep their free beta access.",
   },
 ];

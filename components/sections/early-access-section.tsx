@@ -1,18 +1,15 @@
-import { Suspense } from "react";
-import { connection } from "next/server";
 import { EarlyAccessCard } from "@/components/forms/early-access-card";
 import { AgentWatermark } from "@/components/brand/agent-mark";
 import { SectionIndex } from "@/components/brand/section-index";
 import { DossierCornerReticles } from "@/components/visual/dossier-frame";
 import { GridBackground } from "@/components/visual/grid-background";
 import { Reveal } from "@/components/ui/reveal";
-import { fetchBetaSpots } from "@/lib/brevo-spots";
 
 const BENEFITS = [
   {
     lead: "No monthly subscriptions",
     detail:
-      "pay only per company briefing (Founding rate: ~$15/report, 50% off future public pricing).",
+      "paid per tokens usage — pay only for the tokens your investigations actually use.",
   },
   {
     lead: "Earn free briefings",
@@ -25,16 +22,6 @@ const BENEFITS = [
       "we're letting users in small batches so report quality stays high.",
   },
 ];
-
-async function LiveEarlyAccessCard() {
-  // Opt into per-request dynamic rendering under Next.js 16 Cache Components
-  // so remaining beta spots are fetched live from Brevo on every page load
-  // and full browser refresh—never baked into a stale static build snapshot.
-  await connection();
-  const result = await fetchBetaSpots({ env: process.env });
-
-  return <EarlyAccessCard initialSpots={result.ok ? result.data : null} />;
-}
 
 export function EarlyAccessSection() {
   return (
@@ -107,9 +94,7 @@ export function EarlyAccessSection() {
             </div>
 
             <div className="lg:col-span-5">
-              <Suspense fallback={<EarlyAccessCard initialSpots={null} isLoading />}>
-                <LiveEarlyAccessCard />
-              </Suspense>
+              <EarlyAccessCard />
             </div>
           </div>
         </div>

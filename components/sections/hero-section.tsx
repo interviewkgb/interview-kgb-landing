@@ -131,7 +131,7 @@ export function HeroSection() {
             </span>
             <span>
               Wave 1 (50 free spots) filled in &lt;24 hours. Join Wave 2 for
-              pay-per-report founding pricing (no subscriptions).
+              pay-per-tokens founding pricing (no subscriptions).
             </span>
           </p>
 
