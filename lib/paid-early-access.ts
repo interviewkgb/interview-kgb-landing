@@ -1,41 +1,66 @@
 /**
- * Brevo Double Opt-In (DOI) integration for InterviewKGB Paid Early Access
- * interest signups (exclusively Brevo list ID 4).
+ * Brevo single opt-in + instant welcome email integration for InterviewKGB
+ * Wave 2 / Paid Early Access signups (exclusively Brevo list ID 4).
+ *
+ * Flow:
+ *   1. Validates payload, honeypot, and email format.
+ *   2. Inspects existing Brevo contact state (`GET /v3/contacts/{email}`):
+ *      - Preserves existing Wave 1 / Free Founding Beta (list ID 3) members
+ *        untouched.
+ *      - Handles already-subscribed Wave 2 (list ID 4) contacts gracefully
+ *        without erroring or resending duplicate welcome emails.
+ *      - Respects blocklisted / unsubscribed contacts.
+ *   3. Immediately adds/updates the contact into Brevo list ID 4 via
+ *      `POST /v3/contacts` with `updateEnabled: true` (no DOI verification
+ *      step or confirmation click required).
+ *   4. Immediately sends a plain-text welcome email from Patryk via
+ *      `POST /v3/smtp/email`. If the welcome email fails after the contact was
+ *      added to list ID 4, logs the failure gracefully without failing signup.
  *
  * Isolation guarantees:
- *   1. Rejects configuration if `BREVO_PAID_EARLY_ACCESS_LIST_ID` matches
- *      `BREVO_WISHLIST_LIST_ID` or if `BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID`
- *      matches `BREVO_DOI_TEMPLATE_ID`.
- *   2. Always passes `includeListIds: [paidListId]` only — never adds paid
- *      leads to list ID 3 and never moves/removes existing contacts.
- *   3. Preserves existing Free Founding Beta (list ID 3) members untouched.
- *   4. Uses a dedicated DOI confirmation template and redirect page
- *      (`/paid-early-access-confirmation-success`).
+ *   - Rejects configuration if `BREVO_PAID_EARLY_ACCESS_LIST_ID` matches
+ *     `BREVO_WISHLIST_LIST_ID`.
+ *   - Always passes `listIds: [paidListId]` only — never adds Wave 2 leads to
+ *     list ID 3 and never moves/removes existing contacts.
  */
 import {
   BREVO_CONTACTS_BASE_URL,
-  BREVO_DOI_ENDPOINT,
   DEFAULT_BREVO_TIMEOUT_MS,
-  DUPLICATE_CONTACT_MESSAGE,
   UNSUBSCRIBED_CONTACT_MESSAGE,
   isValidEmail,
   normalizeEmail,
   parsePositiveInteger,
 } from "./brevo-doi.ts";
 
-export const PAID_CONFIRMATION_PATH = "/paid-early-access-confirmation-success";
+export const BREVO_SMTP_EMAIL_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 
-export const PAID_CONFIRMATION_SUCCESS_MESSAGE =
-  "Check your inbox for a Paid Early Access confirmation email. Confirm your email address to join the InterviewKGB Paid Early Access interest list.";
+export const DEFAULT_BREVO_SENDER_EMAIL = "hello@interviewkgb.com";
+export const DEFAULT_BREVO_SENDER_NAME = "InterviewKGB";
+
+export const WAVE_2_WELCOME_SUBJECT =
+  "You're on the InterviewKGB Wave 2 list";
+
+export const WAVE_2_WELCOME_TEXT_CONTENT = [
+  "Hey,",
+  "",
+  "Patryk here — thanks for reserving a Wave 2 Founding spot on InterviewKGB.",
+  "",
+  "We're onboarding Wave 1 testers right now and opening Wave 2 in small batches with simple usage-based pricing (no subscriptions).",
+  "",
+  "Quick question while you wait: which company and role are you targeting next? Hit reply and let me know — I read every response and it helps us prioritize what we build next.",
+  "",
+  "— Patryk",
+  "Founder, InterviewKGB",
+].join("\n");
+
+export const PAID_SUBSCRIBED_SUCCESS_MESSAGE =
+  "You're in! Your Wave 2 Founding spot is reserved. Watch your inbox for a quick note from Patryk.";
 
 export const PAID_ALREADY_CONFIRMED_MESSAGE =
-  "This email address is already confirmed on the InterviewKGB Paid Early Access interest list. No new confirmation email was sent.";
+  "You're already on the InterviewKGB Wave 2 Founding list. Watch your inbox for onboarding updates as Wave 2 opens.";
 
 export const PAID_ALREADY_FREE_BETA_MESSAGE =
-  "This email address is already confirmed on the Free Founding Beta Wishlist. You already have free beta access—no Paid Early Access signup is needed.";
-
-export const FREE_BETA_STILL_OPEN_MESSAGE =
-  "Free Founding Beta spots are still available. Please join the Free Founding Beta Wishlist instead.";
+  "This email address is already confirmed on the Wave 1 Free Founding Beta list. You already have free beta access—no Wave 2 signup is needed.";
 
 const INVALID_EMAIL_MESSAGE = "Please enter a valid email address.";
 const INVALID_BODY_MESSAGE = "Invalid request body.";
@@ -50,8 +75,8 @@ export interface PaidEarlyAccessConfig {
   apiKey: string;
   freeListId: number;
   paidListId: number;
-  paidDoiTemplateId: number;
-  paidSuccessUrl: string;
+  senderEmail: string;
+  senderName: string;
 }
 
 export type PaidConfigResult =
@@ -59,7 +84,7 @@ export type PaidConfigResult =
   | { ok: false; invalidVars: string[]; reason?: string };
 
 export type PaidEarlyAccessSuccessState =
-  | "confirmation_sent"
+  | "subscribed"
   | "already_confirmed"
   | "already_free_beta";
 
@@ -77,8 +102,6 @@ export type PaidEarlyAccessResponse =
       status: number;
       body: {
         error: string;
-        freeBetaAvailable?: boolean;
-        remainingSpots?: number;
       };
     };
 
@@ -87,7 +110,6 @@ export interface PaidEarlyAccessSubmissionOptions {
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
-  capacity?: number;
   logError?: (message: string, meta?: Record<string, unknown>) => void;
 }
 
@@ -99,32 +121,6 @@ interface BrevoContactState {
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function parseHttpUrl(raw: string | undefined): URL | null {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function resolvePaidSuccessUrl(
-  env: Record<string, string | undefined>
-): string | null {
-  const explicit = parseHttpUrl(env.BREVO_PAID_EARLY_ACCESS_SUCCESS_URL);
-  if (explicit) return explicit.toString();
-
-  const freeUrl = parseHttpUrl(env.BREVO_SUCCESS_URL);
-  if (!freeUrl) return null;
-
-  return new URL(PAID_CONFIRMATION_PATH, freeUrl.origin).toString();
 }
 
 export function parsePaidEarlyAccessConfig(
@@ -144,28 +140,25 @@ export function parsePaidEarlyAccessConfig(
     invalidVars.push("BREVO_PAID_EARLY_ACCESS_LIST_ID");
   }
 
-  const paidDoiTemplateId = parsePositiveInteger(
-    env.BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID
-  );
-  if (paidDoiTemplateId === null) {
-    invalidVars.push("BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID");
+  const rawSenderEmail =
+    typeof env.BREVO_SENDER_EMAIL === "string"
+      ? env.BREVO_SENDER_EMAIL.trim()
+      : "";
+  const senderEmail = rawSenderEmail || DEFAULT_BREVO_SENDER_EMAIL;
+  if (!isValidEmail(senderEmail)) {
+    invalidVars.push("BREVO_SENDER_EMAIL");
   }
 
-  const paidSuccessUrl = resolvePaidSuccessUrl(env);
-  if (paidSuccessUrl === null) {
-    invalidVars.push(
-      env.BREVO_PAID_EARLY_ACCESS_SUCCESS_URL
-        ? "BREVO_PAID_EARLY_ACCESS_SUCCESS_URL"
-        : "BREVO_SUCCESS_URL"
-    );
-  }
+  const rawSenderName =
+    typeof env.BREVO_SENDER_NAME === "string"
+      ? env.BREVO_SENDER_NAME.trim()
+      : "";
+  const senderName = rawSenderName || DEFAULT_BREVO_SENDER_NAME;
 
   if (
     invalidVars.length > 0 ||
     freeListId === null ||
-    paidListId === null ||
-    paidDoiTemplateId === null ||
-    paidSuccessUrl === null
+    paidListId === null
   ) {
     return { ok: false, invalidVars };
   }
@@ -178,23 +171,14 @@ export function parsePaidEarlyAccessConfig(
     };
   }
 
-  const freeTemplateId = parsePositiveInteger(env.BREVO_DOI_TEMPLATE_ID);
-  if (freeTemplateId !== null && paidDoiTemplateId === freeTemplateId) {
-    return {
-      ok: false,
-      invalidVars: ["BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID"],
-      reason: "paid_template_matches_free_template",
-    };
-  }
-
   return {
     ok: true,
     config: {
       apiKey,
       freeListId,
       paidListId,
-      paidDoiTemplateId,
-      paidSuccessUrl,
+      senderEmail,
+      senderName,
     },
   };
 }
@@ -257,7 +241,7 @@ async function fetchWithTimeout(
 function mapCommonBrevoFailure(
   status: number,
   brevoCode: string | null,
-  operation: "contact_lookup" | "doi_create",
+  operation: "contact_lookup" | "contact_create",
   logError: (message: string, meta?: Record<string, unknown>) => void
 ): PaidEarlyAccessResponse {
   if (status === 401 || status === 403) {
@@ -286,6 +270,73 @@ function mapCommonBrevoFailure(
   return { status: 502, body: { error: UPSTREAM_ERROR_MESSAGE } };
 }
 
+async function sendWave2WelcomeEmail({
+  config,
+  recipientEmail,
+  fetchImpl,
+  timeoutMs,
+  logError,
+}: {
+  config: PaidEarlyAccessConfig;
+  recipientEmail: string;
+  fetchImpl: typeof fetch;
+  timeoutMs: number;
+  logError: (message: string, meta?: Record<string, unknown>) => void;
+}): Promise<void> {
+  const emailResult = await fetchWithTimeout(
+    fetchImpl,
+    BREVO_SMTP_EMAIL_ENDPOINT,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "api-key": config.apiKey,
+      },
+      body: JSON.stringify({
+        sender: {
+          name: config.senderName,
+          email: config.senderEmail,
+        },
+        replyTo: {
+          name: config.senderName,
+          email: config.senderEmail,
+        },
+        to: [{ email: recipientEmail }],
+        subject: WAVE_2_WELCOME_SUBJECT,
+        textContent: WAVE_2_WELCOME_TEXT_CONTENT,
+      }),
+    },
+    timeoutMs
+  );
+
+  if (!emailResult.ok) {
+    logError(
+      "[paid-early-access] Welcome email failed after contact was added to Brevo list",
+      {
+        operation: "welcome_email",
+        reason: emailResult.isTimeout ? "timeout" : "network_error",
+      }
+    );
+    return;
+  }
+
+  const emailResponse = emailResult.response;
+  if (emailResponse.status === 201 || emailResponse.status === 202) {
+    return;
+  }
+
+  const brevoCode = await readBrevoErrorCode(emailResponse);
+  logError(
+    "[paid-early-access] Welcome email returned non-success status after contact was added to Brevo list",
+    {
+      operation: "welcome_email",
+      status: emailResponse.status,
+      code: brevoCode,
+    }
+  );
+}
+
 export async function handlePaidEarlyAccessSubmission({
   body,
   env = process.env,
@@ -303,8 +354,8 @@ export async function handlePaidEarlyAccessSubmission({
       status: 200,
       body: {
         ok: true,
-        state: "confirmation_sent",
-        message: PAID_CONFIRMATION_SUCCESS_MESSAGE,
+        state: "subscribed",
+        message: PAID_SUBSCRIBED_SUCCESS_MESSAGE,
       },
     };
   }
@@ -424,10 +475,10 @@ export async function handlePaidEarlyAccessSubmission({
     );
   }
 
-  // Step 3: Trigger Brevo Double Opt-In exclusively for Paid Early Access list ID 4.
-  const doiResult = await fetchWithTimeout(
+  // Step 2: Immediately add/update contact in Brevo List #4 (single opt-in).
+  const createResult = await fetchWithTimeout(
     fetchImpl,
-    BREVO_DOI_ENDPOINT,
+    BREVO_CONTACTS_BASE_URL,
     {
       method: "POST",
       headers: {
@@ -437,49 +488,65 @@ export async function handlePaidEarlyAccessSubmission({
       },
       body: JSON.stringify({
         email: normalizedEmail,
-        includeListIds: [config.paidListId],
-        redirectionUrl: config.paidSuccessUrl,
-        templateId: config.paidDoiTemplateId,
+        listIds: [config.paidListId],
+        updateEnabled: true,
       }),
     },
     timeoutMs
   );
 
-  if (!doiResult.ok) {
-    logError("[paid-early-access] Brevo DOI request failed", {
-      operation: "doi_create",
-      reason: doiResult.isTimeout ? "timeout" : "network_error",
+  if (!createResult.ok) {
+    logError("[paid-early-access] Brevo contact creation failed", {
+      operation: "contact_create",
+      reason: createResult.isTimeout ? "timeout" : "network_error",
     });
     return {
-      status: doiResult.isTimeout ? 504 : 502,
+      status: createResult.isTimeout ? 504 : 502,
       body: { error: UPSTREAM_ERROR_MESSAGE },
     };
   }
 
-  const doiResponse = doiResult.response;
+  const createResponse = createResult.response;
 
-  if (doiResponse.status === 201 || doiResponse.status === 204) {
+  if (createResponse.status === 201 || createResponse.status === 204) {
+    // Step 3: Send plain-text welcome email; never fail signup if email dispatch errors.
+    await sendWave2WelcomeEmail({
+      config,
+      recipientEmail: normalizedEmail,
+      fetchImpl,
+      timeoutMs,
+      logError,
+    });
+
     return {
       status: 201,
       body: {
         ok: true,
-        state: "confirmation_sent",
-        message: PAID_CONFIRMATION_SUCCESS_MESSAGE,
+        state: "subscribed",
+        message: PAID_SUBSCRIBED_SUCCESS_MESSAGE,
         email: normalizedEmail,
       },
     };
   }
 
-  const brevoCode = await readBrevoErrorCode(doiResponse);
+  const brevoCode = await readBrevoErrorCode(createResponse);
 
-  if (doiResponse.status === 400 && brevoCode === "duplicate_parameter") {
-    return { status: 409, body: { error: DUPLICATE_CONTACT_MESSAGE } };
+  if (createResponse.status === 400 && brevoCode === "duplicate_parameter") {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        state: "already_confirmed",
+        message: PAID_ALREADY_CONFIRMED_MESSAGE,
+        email: normalizedEmail,
+      },
+    };
   }
 
   return mapCommonBrevoFailure(
-    doiResponse.status,
+    createResponse.status,
     brevoCode,
-    "doi_create",
+    "contact_create",
     logError
   );
 }

@@ -24,8 +24,8 @@ export interface EarlyAccessFormProps {
 const EMAIL_ERROR = "Please enter a valid email address.";
 const FREE_CONFIRMATION_MESSAGE =
   "Check your inbox for a confirmation email. You must confirm your email address before joining the InterviewKGB Founding Beta Wishlist.";
-const PAID_CONFIRMATION_MESSAGE =
-  "Check your inbox for a Paid Early Access confirmation email. Confirm your email address to join the InterviewKGB Paid Early Access interest list.";
+const PAID_SUBSCRIBED_MESSAGE =
+  "You're in! Your Wave 2 Founding spot is reserved. Watch your inbox for a quick note from Patryk.";
 
 function ConfirmationSuccessPanel({
   mode,
@@ -50,26 +50,27 @@ function ConfirmationSuccessPanel({
   const isAlreadyConfirmed = state === "already_confirmed";
   const isAlreadyFreeBeta = state === "already_free_beta";
   const isExistingMember = isAlreadyConfirmed || isAlreadyFreeBeta;
+  const isWave2Subscribed = isPaid && !isExistingMember;
 
   const eyebrow = isAlreadyFreeBeta
-    ? "Founding Beta Wishlist"
-    : isAlreadyConfirmed
-      ? isPaid
-        ? "Paid Early Access Interest List"
-        : "Founding Beta Wishlist"
-      : isPaid
-        ? "Paid Early Access · Double Opt-In"
+    ? "Wave 1 · Founding Beta"
+    : isPaid
+      ? "Wave 2 · Founding Access"
+      : isAlreadyConfirmed
+        ? "Founding Beta Wishlist"
         : "Action Required · Double Opt-In";
 
   const heading = isAlreadyFreeBeta
-    ? "ALREADY IN FREE BETA"
+    ? "ALREADY IN WAVE 1"
     : isAlreadyConfirmed
-      ? "ALREADY CONFIRMED"
-      : "CHECK YOUR INBOX";
+      ? isPaid
+        ? "ALREADY RESERVED"
+        : "ALREADY CONFIRMED"
+      : isPaid
+        ? "YOU'RE IN!"
+        : "CHECK YOUR INBOX";
 
-  const subheading = isPaid
-    ? "Your Paid Early Access confirmation email is on its way."
-    : "Your confirmation email is on its way.";
+  const showCheckmarkIcon = isExistingMember || isWave2Subscribed;
 
   return (
     <div
@@ -102,7 +103,7 @@ function ConfirmationSuccessPanel({
               : "border-accent-crimson/65 bg-accent-crimson/20 shadow-[0_0_24px_rgba(225,29,46,0.35)]"
           )}
         >
-          {isExistingMember ? (
+          {showCheckmarkIcon ? (
             <svg
               className="h-5 w-5 text-accent-brass"
               viewBox="0 0 24 24"
@@ -149,23 +150,37 @@ function ConfirmationSuccessPanel({
             </span>{" "}
             {message}
           </p>
+        ) : isWave2Subscribed ? (
+          <>
+            <p className="text-sm sm:text-base font-medium text-neutral-100 leading-relaxed">
+              {message}
+            </p>
+
+            <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
+              Reserved for{" "}
+              <span className="inline-block rounded border border-accent-brass/45 bg-black/80 px-2 py-0.5 font-mono text-xs font-semibold text-white break-all">
+                {email}
+              </span>
+            </p>
+
+            <p className="mt-3.5 border-t border-neutral-800/90 pt-3 text-xs text-neutral-300 leading-relaxed">
+              No extra confirmation step needed—hit reply on Patryk&apos;s email
+              anytime to share the company and role you&apos;re targeting next.
+            </p>
+          </>
         ) : (
           <>
             <p className="text-sm sm:text-base font-semibold text-accent-brass">
-              {subheading}
+              Your confirmation email is on its way.
             </p>
 
             <p className="mt-2.5 text-sm text-neutral-100 leading-relaxed">
-              We sent a{" "}
-              {isPaid ? "Paid Early Access confirmation link" : "confirmation link"}{" "}
-              to{" "}
+              We sent a confirmation link to{" "}
               <span className="inline-block rounded border border-accent-brass/45 bg-black/80 px-2 py-0.5 font-mono text-xs sm:text-sm font-semibold text-white break-all">
                 {email}
               </span>
-              . Click the link in that email to confirm your address and{" "}
-              {isPaid
-                ? "join the InterviewKGB Paid Early Access interest list. No payment is required at this stage."
-                : "secure your place on the InterviewKGB Founding Beta Wishlist."}
+              . Click the link in that email to confirm your address and secure
+              your place on the InterviewKGB Founding Beta Wishlist.
             </p>
 
             <p className="mt-3.5 border-t border-neutral-800/90 pt-3 text-xs text-neutral-300 leading-relaxed">
@@ -204,19 +219,14 @@ export function EarlyAccessForm({
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
-  const [successState, setSuccessState] =
-    useState<SubscribeSuccessState>("confirmation_sent");
+  const [successState, setSuccessState] = useState<SubscribeSuccessState>(
+    mode === "paid" ? "subscribed" : "confirmation_sent"
+  );
   const [successMessage, setSuccessMessage] = useState<string>(
-    mode === "paid" ? PAID_CONFIRMATION_MESSAGE : FREE_CONFIRMATION_MESSAGE
+    mode === "paid" ? PAID_SUBSCRIBED_MESSAGE : FREE_CONFIRMATION_MESSAGE
   );
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
-
-  useEffect(() => {
-    if (initialEmail && status === "idle") {
-      setEmail(initialEmail);
-    }
-  }, [initialEmail, status]);
 
   const resolvedSubmitLabel =
     submitLabel ??
@@ -262,11 +272,13 @@ export function EarlyAccessForm({
 
         const confirmedAddress = result.email ?? email.trim().toLowerCase();
         setSubmittedEmail(confirmedAddress);
-        setSuccessState(result.state ?? "confirmation_sent");
+        setSuccessState(
+          result.state ?? (mode === "paid" ? "subscribed" : "confirmation_sent")
+        );
         setSuccessMessage(
           result.message ??
             (mode === "paid"
-              ? PAID_CONFIRMATION_MESSAGE
+              ? PAID_SUBSCRIBED_MESSAGE
               : FREE_CONFIRMATION_MESSAGE)
         );
         setStatus("success");

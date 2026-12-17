@@ -1,14 +1,16 @@
 /**
- * Paid Early Access Double Opt-In (DOI) signup endpoint.
+ * Wave 2 / Paid Early Access single opt-in signup endpoint.
  *
  * POST /api/paid-early-access:
  *   1. Enforces the same durable Upstash Redis rate limiting (HTTPS-only,
  *      trusted Vercel IP extraction) used by `/api/early-access`.
  *   2. Enforces a strict 2 KB request body limit before calling `JSON.parse`.
- *   3. Independently verifies Free Founding Beta (list ID 3) is SOLD OUT.
- *   4. Triggers Brevo's DOI flow exclusively for Paid Early Access list ID 4
- *      (`BREVO_PAID_EARLY_ACCESS_LIST_ID`) and Paid Early Access template
- *      (`BREVO_PAID_EARLY_ACCESS_DOI_TEMPLATE_ID`).
+ *   3. Immediately adds the contact to Brevo List #4
+ *      (`BREVO_PAID_EARLY_ACCESS_LIST_ID`) via `POST /v3/contacts`
+ *      (`updateEnabled: true`), handling already-subscribed emails gracefully.
+ *   4. Sends an instant plain-text welcome email via `POST /v3/smtp/email`
+ *      from `BREVO_SENDER_EMAIL` (`hello@interviewkgb.com`), failing open if
+ *      the welcome email fails after the contact was added to List #4.
  */
 import { NextResponse } from "next/server";
 import { readBoundedJsonBody } from "@/lib/brevo-doi";

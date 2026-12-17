@@ -7,6 +7,7 @@
  * is shown only when the backend genuinely accepts the request.
  */
 export type SubscribeSuccessState =
+  | "subscribed"
   | "confirmation_sent"
   | "already_confirmed"
   | "already_free_beta";
@@ -113,6 +114,7 @@ async function postSignup(
   }
 
   const state: SubscribeSuccessState | undefined =
+    body.state === "subscribed" ||
     body.state === "confirmation_sent" ||
     body.state === "already_confirmed" ||
     body.state === "already_free_beta"
