@@ -14,7 +14,7 @@ const BENEFITS = [
   {
     lead: "Earn free credits",
     detail:
-      "help us improve Interview KGB by submitting anonymized interview answers and recommending the app.",
+      "help us improve Interview KGB by submitting anonymized interview answers and recommending the system.",
   },
   {
     lead: "Priority onboarding",

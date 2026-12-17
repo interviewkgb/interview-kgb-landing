@@ -39,6 +39,6 @@ export const FAQS: FAQ[] = [
     id: "faq-launch",
     question: "How does Wave 2 Early Access work—and how is it priced?",
     answer:
-      "Wave 1 (all 50 free beta spots) filled in under 24 hours. Because every deep investigation runs live research agents and LLM analysis across 15 sources, Wave 2 uses fair pay-per-tokens usage pricing—you only pay for the tokens your investigations actually use, with no monthly subscriptions. You can also earn free credits by helping us improve Interview KGB—submit anonymized interview answers or recommend the app. Original Wave 1 founding testers keep their free beta access.",
+      "Wave 1 (all 50 free beta spots) filled in under 24 hours. Because every deep investigation runs live research agents and LLM analysis across 15 sources, Wave 2 uses fair pay-per-tokens usage pricing—you only pay for the tokens your investigations actually use, with no monthly subscriptions. You can also earn free credits by helping us improve Interview KGB—submit anonymized interview answers or recommend the system. Original Wave 1 founding testers keep their free beta access.",
   },
 ];
